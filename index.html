@@ -1,0 +1,1168 @@
+<!doctype html><html lang="zh-Hant-HK"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="game-version" content="2026.12.02-v1"><meta name="theme-color" content="#170807"><title>孔明借箭｜霧江十萬箭 · 三國演義 RPG</title><style>
+:root{--ink:#0f0b0a;--ink2:#1a1210;--lac:#2a0f0c;--lac2:#3d1510;--crim:#a3271f;--crim2:#c8392c;--gold:#d8b45a;--gold2:#f3dd9c;--gold3:#8a6a2a;--paper:#efe3c4;--paper2:#d9c79c;--jade:#2f8a66;--jade2:#8fe0bb;--qin:#1d1b24;--text:#f3e8cf;--muted:#b9a88a;--rose:#e79a86;--sky:#9fb7d9;
+--serif:"Songti TC","Noto Serif TC","Source Han Serif TC","STSong","PMingLiU",serif;--sans:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--text);font:17px/1.6 var(--sans);background:var(--ink) radial-gradient(ellipse 90% 60% at 50% -10%,#4a1a12 0%,transparent 70%) no-repeat;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;z-index:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cpath d='M0 45 q15 -20 30 0 t30 0 t30 0 t30 0' fill='none' stroke='%23d8b45a' stroke-width='1.2'/%3E%3Cpath d='M-30 15 q15 -20 30 0 t30 0 t30 0 t30 0 t30 0' fill='none' stroke='%23d8b45a' stroke-width='1.2'/%3E%3C/svg%3E")}
+button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.hidden{display:none!important}.small{font-size:14px}.muted{color:var(--muted)}.gold{color:var(--gold2)}
+a{color:var(--gold2)}
+/* ---------- 框 ---------- */
+.frame{position:relative;background:linear-gradient(160deg,#2b1210 0%,#1a0d0b 55%,#140a09 100%);border:2px solid var(--gold);box-shadow:0 0 0 1px #000,inset 0 0 0 1px #000,inset 0 0 0 3px #d8b45a33,0 10px 30px #0008}
+.frame::before{content:"";position:absolute;inset:-7px;pointer-events:none;background:linear-gradient(var(--gold2),var(--gold2)) top left/16px 3px,linear-gradient(var(--gold2),var(--gold2)) top left/3px 16px,linear-gradient(var(--gold2),var(--gold2)) top right/16px 3px,linear-gradient(var(--gold2),var(--gold2)) top right/3px 16px,linear-gradient(var(--gold2),var(--gold2)) bottom left/16px 3px,linear-gradient(var(--gold2),var(--gold2)) bottom left/3px 16px,linear-gradient(var(--gold2),var(--gold2)) bottom right/16px 3px,linear-gradient(var(--gold2),var(--gold2)) bottom right/3px 16px;background-repeat:no-repeat}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border:1px solid #d8b45a88;background:linear-gradient(#3a1611,#220c0a);color:var(--gold2);font-weight:600;letter-spacing:.04em;box-shadow:inset 0 1px #ffffff14,0 2px 0 #000;transition:transform .12s,background .15s,border-color .15s;text-decoration:none}
+.btn:hover:not(:disabled){border-color:var(--gold2);background:linear-gradient(#52201a,#2c100d);transform:translateY(-1px)}
+.btn.gold{background:linear-gradient(#f6e3a1,#d8b45a 55%,#a9822f);color:#2a120c;border-color:#fff3c4;text-shadow:0 1px #fff6}
+.btn.gold:hover:not(:disabled){background:linear-gradient(#fff0bf,#e7c46a 55%,#b48c36)}
+.btn.ghost{background:transparent}
+.btn.small{padding:6px 11px;font-size:14px}
+.eyebrow{font-size:12px;letter-spacing:.22em;color:var(--gold);font-weight:700}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+kbd{font:600 13px var(--sans);border:1px solid #d8b45a88;padding:0 5px;border-radius:3px;color:var(--gold2)}
+/* ---------- 頂欄 ---------- */
+.topbar{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 3vw;background:linear-gradient(#2c0d0a,#170807);border-bottom:2px solid var(--gold);box-shadow:0 1px 0 #000,0 4px 20px #0009}
+.brand{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.seal{display:grid;place-items:center;width:42px;height:42px;background:radial-gradient(circle at 35% 30%,#d64a3b,#8e1e17);color:var(--gold2);font:900 25px var(--serif);border:2px solid var(--gold);box-shadow:0 0 0 2px #000,2px 3px 0 2px #000;transform:rotate(-4deg)}
+.logo{font:900 30px/1 var(--serif);letter-spacing:.16em;background:linear-gradient(#fff4c9,#e6c56c 50%,#a9802c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #000)}
+.brand small{display:block;color:var(--muted);font-size:12px;letter-spacing:.2em;margin-top:4px}
+.toolbar{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.tb{padding:7px 12px;font-size:14px;background:#00000040;border:1px solid #d8b45a66;color:var(--gold2);transition:background .15s}
+.tb:hover{background:#d8b45a22;border-color:var(--gold2)}
+.tb b{display:inline-block;min-width:1.4em;margin-left:4px;padding:0 5px;background:var(--crim);color:#fff;font-size:12px;border-radius:9px}
+.teacher-toggle{display:inline-flex;gap:8px;align-items:center}.switch-track{width:32px;height:18px;border:1px solid #d8b45a99;border-radius:12px;position:relative;background:#140a09;flex-shrink:0}.switch-track:after{content:"";position:absolute;width:12px;height:12px;background:#9d8c6a;border-radius:50%;left:2px;top:2px;transition:left .15s}.teacher-toggle[aria-checked="true"] .switch-track{background:#2f6a4f}.teacher-toggle[aria-checked="true"] .switch-track:after{left:16px;background:#c4f2c9}
+.teacher-banner{position:relative;z-index:4;max-width:1500px;margin:10px auto 0;padding:10px 18px;border:1px solid var(--gold);background:#2b3a22;color:#f5e1aa;font-size:14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+/* ---------- 版面 ---------- */
+main{position:relative;z-index:1;max-width:1500px;margin:auto;padding:18px 3vw 10px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start}
+.layout>*{min-width:0}
+/* ---------- 舞台 ---------- */
+.stage{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;border:3px solid var(--gold);box-shadow:0 0 0 2px #000,0 0 0 5px #6b4a1c,0 0 0 6px #000,0 18px 40px #000b}
+.stage canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:manipulation}
+.hud-loc{position:absolute;top:12px;left:12px;padding:6px 16px 7px 14px;background:linear-gradient(90deg,#8e1e17f2,#5e1410e6 80%,#5e141000);border-left:4px solid var(--gold2);pointer-events:none;max-width:60%}
+.hud-loc span{display:block;font-size:11px;letter-spacing:.2em;color:var(--gold2);opacity:.85}
+.hud-loc b{font:800 19px/1.3 var(--serif);letter-spacing:.08em;color:#fff6dc;text-shadow:0 2px 0 #000}
+.hud-chap{position:absolute;top:12px;right:12px;text-align:right;pointer-events:none}
+.hud-chap span{display:inline-block;font-size:12px;letter-spacing:.12em;color:#000;background:var(--gold);padding:2px 9px;font-weight:800}
+.pips{display:flex;gap:4px;justify-content:flex-end;margin-top:6px}
+.pip{width:9px;height:9px;transform:rotate(45deg);background:#00000088;border:1px solid #d8b45a88}
+.pip.done{background:var(--gold)}.pip.now{background:var(--crim2);border-color:#fff;box-shadow:0 0 8px var(--crim2)}
+.hud-hint{position:absolute;left:12px;bottom:10px;font-size:12px;color:#f3e8cfcc;background:#000a;padding:4px 10px;border-left:2px solid var(--gold);pointer-events:none}
+.hud-act{position:absolute;right:12px;bottom:10px;display:flex;gap:8px}
+.act{display:flex;align-items:center;gap:7px;padding:6px 13px 6px 6px;border:2px solid var(--gold);background:#120807e6;color:var(--gold2);font-weight:700;font-size:14px;border-radius:24px;box-shadow:0 2px 0 #000}
+.act i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--crim);color:#fff;font-style:normal;font-weight:900;border:1px solid var(--gold2)}
+.act:hover{background:#3a1611}
+.act.near{animation:pulse 1.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 4px #d8b45a55,0 2px 0 #000}}
+/* 標題 */
+.title-screen{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:4% 6%;background-size:cover;background-position:center 30%;background-color:#140a09}
+.title-screen::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0605f2 0%,#0b0605c4 38%,#0b060533 70%,#0b060500),linear-gradient(0deg,#0b0605cc,transparent 40%)}
+.title-screen>*{position:relative}
+.title-screen .kicker{font-size:13px;letter-spacing:.35em;color:var(--gold);font-weight:700}
+.title-logo{margin:10px 0 6px;font:900 clamp(56px,8.4vw,118px)/1 var(--serif);letter-spacing:.14em;background:linear-gradient(#fff6d2 10%,#f0d27c 45%,#b08530 80%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #000) drop-shadow(0 0 24px #000)}
+.title-sub{font:600 clamp(15px,1.7vw,20px)/1.8 var(--serif);color:#f3e8cf;max-width:30em;margin:6px 0 22px;text-shadow:0 2px 4px #000}
+.title-btns{display:flex;flex-direction:column;gap:10px;min-width:240px}
+.title-btns .btn{padding:12px 22px;font-size:18px;justify-content:flex-start}
+.title-btns .btn::before{content:"▶";font-size:12px;opacity:0;margin-right:4px;transition:opacity .15s}
+.title-btns .btn:hover::before,.title-btns .btn:focus-visible::before{opacity:1}
+.title-note{margin-top:16px;font-size:12px;color:#d9c9a6aa;letter-spacing:.05em}
+/* 結局插畫 */
+.ending-art{position:absolute;inset:0;z-index:2;background-size:cover;background-position:center 30%}
+.ending-art::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b0605ee,transparent 55%)}
+.ending-art div{position:absolute;left:5%;bottom:8%;z-index:1}
+.ending-art span{font-size:13px;letter-spacing:.3em;color:var(--gold2)}
+.ending-art h2{margin:4px 0 0;font:900 clamp(34px,5vw,64px)/1.15 var(--serif);letter-spacing:.14em;color:#fff3c9;text-shadow:0 4px 0 #000}
+/* 觸控 */
+.touch-controls{display:none;margin-top:12px;padding:10px 12px;align-items:center;justify-content:space-between;gap:12px}
+.touch-dpad{display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,44px);gap:5px}
+.touch-dpad button{padding:0;font-size:20px;touch-action:none;user-select:none;-webkit-user-select:none;background:#2a100d;border:1px solid #d8b45a88;color:var(--gold2);border-radius:8px}
+.touch-dpad button:first-child{grid-column:2}.touch-dpad button:nth-child(2){grid-column:1}
+.touch-dpad button.held{background:var(--gold);color:#2a120c}
+.touch-actions{display:flex;gap:10px}
+.touch-actions .act{white-space:nowrap;min-height:52px;padding:6px 16px 6px 8px;font-size:15px}
+.touch-actions .act i{width:34px;height:34px;font-size:18px}
+/* ---------- 軍議面板 ---------- */
+.command{margin-top:22px;padding:22px 26px 24px}
+.cmd-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.cmd-tag{display:inline-flex;align-items:center;gap:8px;font:800 15px var(--serif);letter-spacing:.14em;color:#fff3c9}
+.cmd-tag::before{content:"";width:10px;height:10px;transform:rotate(45deg);background:var(--crim2);border:1px solid var(--gold2)}
+.cmd-tools{display:flex;gap:6px;flex-wrap:wrap}
+.prompt{font:700 23px/1.7 var(--serif);margin:4px 0 18px;color:#fff6dc;letter-spacing:.02em}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.choice{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;padding:16px 16px 18px;font-size:17px;line-height:1.65;color:var(--text);background:linear-gradient(170deg,#3b1813,#1d0c0a 70%);border:1px solid #d8b45a77;box-shadow:inset 0 3px 0 #d8b45a,0 4px 0 #000;transition:transform .14s,box-shadow .14s,border-color .14s}
+.choice:hover:not(:disabled){transform:translateY(-3px);border-color:var(--gold2);box-shadow:inset 0 3px 0 var(--gold2),0 7px 0 #000,0 0 18px #d8b45a33}
+.choice .num{display:grid;place-items:center;width:30px;height:30px;background:var(--crim);border:1px solid var(--gold2);color:#fff;font:900 16px var(--serif);transform:rotate(45deg)}
+.choice .num b{transform:rotate(-45deg)}
+.choice:disabled{opacity:1;cursor:default}
+.choice.answer-match{border-color:var(--jade2);background:linear-gradient(170deg,#1d4a39,#0f241c 75%);box-shadow:inset 0 3px 0 var(--jade2),0 4px 0 #000,0 0 20px #8fe0bb33}
+.choice.answer-different{border-color:var(--rose);background:linear-gradient(170deg,#4a1f1a,#22100d 75%);box-shadow:inset 0 3px 0 var(--rose),0 4px 0 #000}
+.choice.correct-option{border-color:#8fe0bb99;box-shadow:inset 0 3px 0 #8fe0bb99,0 4px 0 #000}
+.choice.dim{opacity:.55}
+.answer-indicator{display:block;font-weight:800;font-size:14px;margin-top:6px}
+.answer-match .answer-indicator{color:var(--jade2)}.answer-different .answer-indicator{color:#ffc0a5}.correct-option .answer-indicator{color:var(--jade2)}
+.trans{margin:0 0 16px;padding:14px 18px;background:#00000055;border-left:3px solid var(--gold)}
+.quote{font:600 21px/1.85 var(--serif);color:var(--gold2)}
+.branch-notice{margin-top:14px;border-left:3px solid var(--rose);padding:10px 14px;background:#3b1d18;color:#f6d6c3;font-size:15px;line-height:1.8}
+.cmd-hint{margin-top:14px;font-size:14px;color:var(--muted)}
+/* 戰果 */
+.verdict{display:flex;gap:18px;align-items:center;margin:20px 0 14px;padding:16px 20px;border:1px solid}
+.verdict.match{border-color:var(--jade2);background:linear-gradient(90deg,#1d4a39,#10251d)}
+.verdict.diff{border-color:var(--rose);background:linear-gradient(90deg,#4a1f1a,#23110e)}
+.stamp{flex-shrink:0;display:grid;place-items:center;width:74px;height:74px;font:900 28px/1 var(--serif);border:4px double currentColor;border-radius:8px;transform:rotate(-8deg);writing-mode:vertical-rl;letter-spacing:.05em}
+.verdict.match .stamp{color:#d23a2c;background:#f6ead0}.verdict.diff .stamp{color:#6b6156;background:#d9cfbd}
+.verdict h3{margin:0;font:800 21px var(--serif)}.verdict.match h3{color:var(--jade2)}.verdict.diff h3{color:#ffc0a5}
+.verdict p{margin:4px 0 0;font-size:16px}
+.gain{display:inline-block;margin-left:8px;padding:1px 8px;background:var(--gold);color:#2a120c;font-weight:800;font-size:13px}
+.canon-correction{padding:12px 16px;border:1px solid #8fe0bb88;background:#16302a;line-height:1.8;font-size:16px;margin:12px 0}
+.canon-correction b{color:var(--jade2)}
+.fx{margin:12px 0;padding:2px 0 2px 16px;border-left:3px solid var(--gold3);line-height:1.8}
+.fx small{color:var(--muted)}
+.chronicle{margin:16px 0;padding:16px 20px;background:var(--paper);color:#3a2618;border:1px solid #8a6a2a;box-shadow:inset 0 0 30px #b8995c55;font:17px/1.9 var(--serif)}
+.chronicle .eyebrow{color:#8e1e17}
+.chronicle p{margin:6px 0 0}
+details.lore{margin:12px 0;padding:12px 16px;background:#00000040;border:1px solid #d8b45a44}
+details.lore summary{cursor:pointer;color:var(--gold2);font-weight:700}
+details.lore p{line-height:1.8}
+.nextrow{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.badge{display:inline-block;padding:4px 10px;background:#00000066;border:1px solid #d8b45a66;color:var(--gold2);font-size:13px}
+.side-invite{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:16px 0;padding:14px 18px;border:1px dashed var(--gold);background:#d8b45a14}
+.side-invite b{color:var(--gold2);font:800 18px var(--serif)}
+/* ---------- 側欄 ---------- */
+.side{padding:18px;display:flex;flex-direction:column;gap:16px}
+.general{position:relative;aspect-ratio:4/4.3;overflow:hidden;border:1px solid var(--gold);background:#120807}
+.general img,.general svg{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block}
+.general .plate{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(transparent,#0b0605f0 45%)}
+.general .plate b{font:900 26px var(--serif);letter-spacing:.14em;color:#fff3c9;text-shadow:0 2px 0 #000}
+.general .plate span{display:inline-block;margin-left:8px;padding:1px 8px;background:var(--crim);color:#fff;font-size:12px;vertical-align:5px;border:1px solid var(--gold)}
+.general .fac{position:absolute;top:10px;right:10px;width:40px;height:40px;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#d64a3b,#8e1e17);border:2px solid var(--gold);color:var(--gold2);font:900 22px var(--serif);border-radius:50%}
+.stats{display:flex;flex-direction:column;gap:10px}
+.stat{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center}
+.stat i{display:grid;place-items:center;width:34px;height:34px;font:900 19px var(--serif);font-style:normal;border:2px solid currentColor;transform:rotate(45deg)}
+.stat i b{transform:rotate(-45deg)}
+.stat.wis{color:#8fe0bb}.stat.cou{color:#f0c35a}.stat.har{color:#9fb7f0}
+.stat .segs{display:flex;gap:3px}
+.stat .segs span{flex:1;height:12px;background:#00000080;border:1px solid #ffffff22;transform:skewX(-18deg)}
+.stat .segs span.on{background:currentColor;box-shadow:0 0 8px currentColor}
+.stat small{color:var(--muted);font-size:12px}.stat em{font-style:normal;font-weight:800;font-size:15px}
+.stat .lbl{font-size:12px;color:var(--muted);margin-bottom:3px}
+.side h4{margin:0 0 8px;font:800 14px var(--serif);letter-spacing:.2em;color:var(--gold)}
+.items{display:flex;gap:6px;flex-wrap:wrap}
+.item{font-size:13px;border:1px solid #d8b45a55;padding:5px 9px;color:var(--gold2);background:#00000040}
+.item.badge-on{border-color:var(--gold);background:#d8b45a22}
+.mission{width:100%}
+.bag-row{display:flex;flex-wrap:wrap;gap:8px}
+.bag-h{margin:12px 0 8px!important}
+.bag-item{position:relative;width:52px;height:52px;padding:4px;background:radial-gradient(circle at 50% 35%,#3d1814,#160a08);border:1px solid #d8b45a88;box-shadow:inset 0 0 0 1px #000,0 2px 0 #000;transition:transform .12s,border-color .12s}
+.bag-item svg{width:100%;height:100%;display:block}
+.bag-item:hover,.bag-item:focus-visible{border-color:var(--gold2);transform:translateY(-2px)}
+.bag-item>b{position:absolute;right:-5px;bottom:-5px;min-width:20px;padding:0 4px;background:var(--crim);border:1px solid var(--gold2);color:#fff;font-size:11px;line-height:18px;border-radius:9px}
+.bag-item.locked svg{filter:grayscale(1) brightness(.35)}
+.bag-item.locked::after{content:"？";position:absolute;inset:0;display:grid;place-items:center;font:900 20px var(--serif);color:#b9a88a}
+.bag-item .tip{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%) translateY(4px);z-index:6;width:max-content;max-width:190px;padding:7px 10px;background:#0b0605f2;border:1px solid var(--gold);color:#e8dcc0;font-size:12px;line-height:1.5;text-align:left;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .12s,transform .12s;box-shadow:0 4px 12px #000a}
+.bag-item .tip strong{display:block;color:var(--gold2);font-size:14px;margin-bottom:2px}
+.bag-item:hover .tip,.bag-item:focus .tip,.bag-item.show .tip{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.side .sep{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+/* ---------- 對話窗 ---------- */
+.talk{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;padding:0 3vw max(22px,env(safe-area-inset-bottom));background:linear-gradient(transparent 35%,#000a 100%)}
+.talk-box{position:relative;width:100%;max-width:1120px;min-height:200px;padding:26px 30px 16px 300px}
+.talk-portrait{position:absolute;left:18px;bottom:0;width:260px;height:330px;pointer-events:none;display:flex;align-items:flex-end}
+.talk-portrait img,.talk-portrait svg{width:100%;height:100%;object-fit:cover;object-position:center top;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent);filter:drop-shadow(0 0 12px #000)}
+.talk-portrait.duo{gap:0}.talk-portrait.duo>*{width:50%}
+.talk-portrait.enter{animation:pin .35s ease-out}
+@keyframes pin{from{opacity:0;transform:translateX(-24px)}}
+.talk-name{position:absolute;top:-20px;left:286px;padding:5px 22px;background:linear-gradient(#b52c22,#7d1a14);border:2px solid var(--gold);color:#fff3c9;font:900 20px var(--serif);letter-spacing:.16em;box-shadow:0 3px 0 #000}
+.talk-name small{font:600 12px var(--sans);letter-spacing:.05em;margin-left:8px;color:var(--gold2)}
+.talk-tag{position:absolute;top:10px;right:16px;font-size:12px;font-weight:700;padding:2px 9px;border:1px solid;letter-spacing:.05em}
+.tag-Y{color:#8fe0bb;border-color:#8fe0bb88;background:#0f2a20}.tag-A{color:#f0c35a;border-color:#f0c35a88;background:#2e2410}.tag-F{color:#f2a99a;border-color:#f2a99a88;background:#341714}
+.talk-text{margin:14px 0 8px;min-height:3.6em;font:500 23px/1.75 var(--serif);color:#fff6dc;cursor:pointer;white-space:pre-wrap}
+.talk-text .cursor{display:inline-block;margin-left:6px;color:var(--gold);animation:blink 1s steps(2) infinite;font-size:16px}
+@keyframes blink{50%{opacity:0}}
+.talk-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.talk-bar .btns{display:flex;gap:6px;flex-wrap:wrap}
+.talk-bar .btn{padding:5px 11px;font-size:13px}
+.talk-bar .btn.on{background:var(--gold);color:#2a120c}
+.talk-label{position:absolute;top:-34px;right:0;font-size:12px;letter-spacing:.2em;color:var(--gold2);background:#000c;padding:3px 10px;border:1px solid #d8b45a66}
+.talk.narr .talk-box{padding-left:40px;background:linear-gradient(#efe3c4,#e1cf9f);color:#3a2618;border-color:#8a6a2a}
+.talk.narr .talk-text{color:#3a2618;text-align:center;font-weight:600}
+.talk.narr .talk-name,.talk.narr .talk-portrait{display:none}
+.talk.narr .talk-bar{color:#6b5130}
+.talk.narr .talk-bar .btn{background:#f6ecd3;color:#5a3a1c;border-color:#8a6a2a}
+.talk.narr .talk-bar .btn.on{background:#8a6a2a;color:#fff}
+.talk.thought .talk-box{background:linear-gradient(160deg,#1d2433,#111622);border-color:#9fb7d9}
+.talk.thought .talk-text{color:#d6e2f5;font-style:italic}
+.talk.thought .talk-name{background:linear-gradient(#4b5d80,#2c3852);border-color:#9fb7d9}
+.talk.thought .talk-portrait{opacity:.75;filter:saturate(.5)}
+.talk.record .talk-text{font:700 24px/1.8 var(--serif);color:#3a2618;background:repeating-linear-gradient(90deg,#e8d6a8 0 46px,#d9c28d 46px 48px);padding:10px 18px;border:1px solid #8a6a2a;box-shadow:inset 0 0 18px #8a6a2a55}
+.talk-log{position:absolute;bottom:calc(100% + 40px);left:0;right:0;max-height:50vh;overflow:auto;padding:16px 20px}
+.talk-log p{margin:0 0 10px;line-height:1.7;font-size:16px}.talk-log b{color:var(--gold2);margin-right:6px}
+.talk-log .narr{color:#e6d6ae;font-style:italic}.talk-log .thought{color:#c9d6ec;font-style:italic}
+.talk-log small{margin-left:6px;font-size:11px;color:var(--muted)}
+.motive-btn{border-color:#8fe0bb!important;color:#8fe0bb!important}
+.motive-btn.new{animation:moglow 1.2s infinite;background:linear-gradient(#1d4a39,#0f241c)!important}
+@keyframes moglow{50%{box-shadow:0 0 0 3px #8fe0bb55,0 0 14px #8fe0bb88}}
+.motive-panel{position:absolute;bottom:calc(100% + 40px);left:0;right:0;max-height:min(62vh,560px);overflow:auto;padding:16px 20px;z-index:3}
+.mo-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.mo-head .eyebrow{color:#8fe0bb}.mo-head b{font:800 16px var(--serif);color:var(--gold2)}
+.mo-quote{margin:8px 0 12px;font:700 20px/1.8 var(--serif);color:var(--gold2)}
+.mo-chain{display:grid;grid-template-columns:1fr auto 1fr auto 1.2fr auto .9fr;gap:6px;align-items:stretch}
+.mo-chain>span{align-self:center;color:var(--gold);font-size:12px}
+.mo-chain>div{padding:9px 11px;background:#00000066;border:1px solid #d8b45a44}
+.mo-chain>div.key{border-color:#8fe0bb;background:#0f2a20}
+.mo-chain i{display:block;font-style:normal;font-weight:800;font-size:12px;letter-spacing:.15em;color:var(--gold)}
+.mo-chain .key i{color:#8fe0bb}
+.mo-chain p{margin:4px 0 0;font-size:15px;line-height:1.6}
+.mo-tech{margin:10px 0 4px;font-size:14px;color:var(--muted)}
+.mo-tip{margin:4px 0 0;font-size:13px;color:#8fe0bb}
+.mo-card{margin-bottom:12px}.book-tabs{margin-top:0}
+/* ---------- 切入演出 ---------- */
+.cutin{position:fixed;inset:0;z-index:60;display:grid;place-items:center;overflow:hidden;background:#000a;cursor:pointer}
+.ci-band{position:absolute;left:-10%;right:-10%;top:50%;height:44%;transform:translateY(-50%) skewY(-7deg);background:linear-gradient(90deg,#5e1410,#b52c22 40%,#7d1a14);border-top:4px solid var(--gold2);border-bottom:4px solid var(--gold2);box-shadow:0 0 0 3px #000,0 0 60px #000;animation:band .45s cubic-bezier(.2,.9,.3,1)}
+.ci-band.match{background:linear-gradient(90deg,#0d3a2a,#1f8a5e 40%,#14563e)}
+.ci-band::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(100deg,transparent 0 40px,#ffffff10 40px 44px);animation:speed .6s linear infinite}
+@keyframes band{from{transform:translateY(-50%) skewY(-7deg) translateX(-110%)}}
+@keyframes speed{to{background-position:-88px 0}}
+.cutin{--ph:min(78vh,52vw)}
+.ci-portrait{position:absolute;left:2%;top:calc(50% - var(--ph)/2);height:var(--ph);aspect-ratio:4/5;animation:ciin .5s .1s both cubic-bezier(.2,.9,.3,1)}
+.ci-portrait img,.ci-portrait svg{width:100%;height:100%;object-fit:cover;object-position:center top;-webkit-mask-image:radial-gradient(ellipse 62% 70% at 50% 42%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 62% 70% at 50% 42%,#000 62%,transparent 100%)}
+@keyframes ciin{from{opacity:0;transform:translateX(-80px)}}
+.ci-text{position:relative;justify-self:start;margin-left:calc(var(--ph)*.8 + 2%);padding-right:5%;animation:ciin .45s .22s both}
+.ci-text span{display:block;font:900 clamp(18px,2.6vw,28px) var(--serif);letter-spacing:.5em;color:var(--gold2);text-shadow:0 2px 0 #000}
+.ci-text b{display:block;margin-top:8px;font:900 clamp(22px,3.4vw,42px)/1.4 var(--serif);color:#fff;text-shadow:0 3px 0 #000,0 0 20px #000}
+.ci-stamp{position:absolute;right:9%;top:16%;display:grid;place-items:center;width:clamp(110px,15vw,170px);aspect-ratio:1;font:900 clamp(38px,5.6vw,66px)/1.05 var(--serif);border:7px double;border-radius:12px;writing-mode:vertical-rl;animation:stamp .4s cubic-bezier(.3,1.6,.5,1) both}
+.ci-stamp.match{color:#d23a2c;background:#f6ead0ee;border-color:#d23a2c}.ci-stamp.diff{color:#5d544a;background:#d9cfbdee;border-color:#5d544a}
+@keyframes stamp{from{opacity:0;transform:scale(2.4) rotate(-20deg)}to{transform:scale(1) rotate(-9deg)}}
+/* 章節卡 */
+.chapter-card{position:fixed;inset:0;z-index:55;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at center,#3a120e 0%,#0b0605 70%);cursor:pointer;animation:fade .5s both}
+.chapter-card.out{animation:fadeout .5s both}
+@keyframes fade{from{opacity:0}}@keyframes fadeout{to{opacity:0}}
+.chapter-card .no{font:800 18px var(--serif);letter-spacing:.6em;color:var(--gold)}
+.chapter-card h2{margin:12px 0;font:900 clamp(54px,9vw,120px)/1.1 var(--serif);letter-spacing:.2em;background:linear-gradient(#fff6d2,#e6c56c 50%,#a9802c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 0 #000);animation:rise .9s .15s both}
+.chapter-card p{font:600 19px/1.8 var(--serif);color:#e8dcc0;max-width:30em;margin:0 auto;padding:0 20px;animation:rise .9s .35s both}
+.chapter-card .rule{width:min(420px,70vw);height:2px;margin:18px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.chapter-card small{display:block;margin-top:26px;font-size:12px;color:#b9a88a99;letter-spacing:.2em}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+/* ---------- 彈窗 ---------- */
+.overlay{position:fixed;inset:0;z-index:50;overflow:auto;padding:5vh 4vw;background:#070302e0;backdrop-filter:blur(4px);overscroll-behavior:contain}
+.modal{max-width:960px;margin:auto;padding:26px 30px}
+.modal-head{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #d8b45a55}
+.modal-head h2{margin:0;font:900 26px var(--serif);letter-spacing:.1em;color:#fff3c9}
+.modal p,.modal li{line-height:1.8}
+.modal h3{color:var(--gold2);font-family:var(--serif)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{padding:18px;background:#00000050;border:1px solid #d8b45a55;border-top:3px solid var(--gold)}
+.card h3{margin:4px 0 10px;font-size:19px}
+.card blockquote{margin:10px 0;color:var(--gold2);font:600 18px/1.8 var(--serif)}
+.card p{font-size:16px}
+.map-ch{margin:18px 0 6px;font:800 18px var(--serif);color:var(--gold2)}
+.map-row{display:flex;flex-wrap:wrap;gap:8px}
+.map-row .btn{font-weight:500}
+.map-row .btn.seen{border-color:var(--gold2)}
+select{background:#140a09;border:1px solid #d8b45a88;padding:9px;max-width:100%}
+textarea{width:100%;min-height:110px;background:#0b0605;border:1px solid #d8b45a66;padding:12px;line-height:1.6}
+.identity-field{display:block;margin:16px 0}.identity-field input{display:block;width:100%;padding:11px;margin-top:6px;background:#0b0605;border:1px solid #d8b45a88;font-size:18px}
+#teacherError{color:#ffc0a5;min-height:1.5em}
+.toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:70;max-width:90vw;padding:12px 22px;background:linear-gradient(#2b1210,#170807);border:2px solid var(--gold);color:var(--gold2);font-weight:600;box-shadow:0 0 0 1px #000,0 8px 24px #000a;animation:toast .3s}
+@keyframes toast{from{opacity:0;transform:translate(-50%,-10px)}}
+/* ---------- 小遊戲 ---------- */
+.mini-intro{font:600 18px/1.8 var(--serif);color:#f3e8cf}
+.mini-status{min-height:1.8em;font-weight:700;color:var(--gold2);text-align:center;margin:10px 0}
+.stealth{display:grid;gap:2px;margin:14px auto;max-width:620px;padding:8px;background:#0b0605;border:2px solid var(--gold3)}
+.stealth .c{position:relative;aspect-ratio:1;display:grid;place-items:center;font:900 clamp(12px,2.4vw,20px) var(--serif);padding:0;border:0;min-width:0;min-height:0;background:#6b5a3c;box-shadow:inset 0 -2px #4f412a;color:#2a120c}
+.stealth .c.w{background:repeating-linear-gradient(45deg,#2a2622 0 6px,#34302a 6px 12px);box-shadow:inset 0 0 0 1px #000}
+.stealth .c.g{background:#3f6b3a;box-shadow:inset 0 -3px #2c4d28;color:#a8d89a}
+.stealth .c.goal{background:var(--gold);color:#5e1410}
+.stealth .c.start{background:#8a7a5c}
+.stealth .c.eye::after{content:"";position:absolute;inset:0;background:#e0303066;box-shadow:inset 0 0 0 1px #ff6a5a88}
+.stealth .c.eye.g::after{background:#e0303026}
+.stealth .c.guard{background:#1d1b24;color:#f0c35a}
+.stealth .c.me{background:var(--jade2);color:#0f2a20;box-shadow:0 0 0 2px #fff,0 0 12px var(--jade2);z-index:1}
+.stealth .c.caught{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.legend{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:4px;font-style:normal}
+.mini-pad{display:flex;justify-content:center;gap:12px;align-items:center;flex-wrap:wrap}
+.mini-pad .touch-dpad{display:grid}
+.duel{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin:10px 0}
+.duel .who{text-align:center}.duel .who .pf{width:120px;height:150px;margin:auto;overflow:hidden;border:2px solid var(--gold)}.duel .who .pf img,.duel .who .pf svg{width:100%;height:100%;object-fit:cover;object-position:center top}
+.duel .who b{display:block;margin-top:6px;font:800 17px var(--serif)}
+.duel .vs{font:900 34px var(--serif);color:var(--crim2);text-shadow:0 2px 0 #000}
+.hearts{display:flex;gap:4px;justify-content:center;margin-top:4px}.hearts span{width:16px;height:16px;transform:rotate(45deg);background:var(--crim2);border:1px solid var(--gold2)}.hearts span.off{background:#00000080}
+.gauge{position:relative;height:34px;margin:14px 0;background:linear-gradient(90deg,#3a1611,#1a0d0b);border:2px solid var(--gold);overflow:hidden}
+.gauge .zone{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#d8b45a66,#f3dd9c,#d8b45a66)}
+.gauge .needle{position:absolute;top:-2px;bottom:-2px;width:6px;margin-left:-3px;background:#fff;box-shadow:0 0 10px #fff,0 0 0 1px #000}
+.big-act{display:block;margin:8px auto;padding:14px 34px;font:900 21px var(--serif);letter-spacing:.2em}
+.record-paper{margin:10px 0;padding:14px 18px;font:700 22px/1.8 var(--serif);color:#3a2618;background:repeating-linear-gradient(90deg,#e8d6a8 0 46px,#d9c28d 46px 48px);border:1px solid #8a6a2a}
+.record-paper mark{background:#d23a2c;color:#fff;padding:0 4px}
+.slots{display:inline-flex;gap:4px;vertical-align:middle}.slots span{display:inline-grid;place-items:center;min-width:2.4em;height:1.6em;border-bottom:3px solid #8a6a2a;color:#8e1e17}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+.tiles .btn{font:800 20px var(--serif);padding:10px 18px}
+.tiles .btn.wrong{animation:shake .4s;border-color:var(--rose)}
+.memory{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}
+.memory .btn{min-height:76px;font:700 17px/1.6 var(--serif);text-align:left;justify-content:flex-start;padding:12px 16px}
+.memory .btn.done{background:linear-gradient(#f6e3a1,#d8b45a);color:#2a120c}
+.memory .btn.wrong{animation:shake .4s;border-color:var(--rose)}
+.memory .btn em{font-style:normal;font-size:12px;margin-left:auto;padding-left:10px;opacity:.8}
+.music-play{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.music-play .btn{flex-direction:column;padding:16px 30px;font-size:17px}.music-play .btn span{font-size:42px;line-height:1.2}
+/* ---------- 結局 / 戰報 ---------- */
+.end-card{margin:20px 0;padding:26px;line-height:1.9;background:#00000055;border:1px solid var(--gold)}
+.end-seal{float:right;margin:0 0 10px 20px;width:90px;text-align:center;font:900 58px var(--serif);color:#d23a2c;background:#f6ead0;border:5px double #d23a2c;border-radius:8px;transform:rotate(-6deg)}
+.ending-kind{display:inline-block;font-size:14px;font-weight:700;padding:5px 12px;border:1px solid var(--jade2);color:var(--jade2);background:#0f2a20}
+.end-lead{font:700 25px/1.8 var(--serif);color:var(--gold2)}
+.evidence-split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.evidence-split article{background:#00000055;padding:16px;border-top:2px solid var(--jade2)}
+.evidence-split article:last-child{border-top-color:var(--rose)}
+.evidence-split h3{margin:0;font-size:17px;color:var(--jade2)}.evidence-split article:last-child h3{color:var(--rose)}
+.evidence-split p{font-size:15px}
+.end-truth{background:#00000055;padding:16px;border-top:2px solid var(--jade2);margin-top:18px}.end-truth h3{margin:0;font-size:17px;color:var(--jade2)}.end-truth p{font-size:15px}
+.interpretation{border-left:3px solid var(--gold);padding:8px 18px;background:#00000040;line-height:1.9}
+.history-rule{padding:12px 14px;border:1px solid #d8b45a66;font-size:15px}
+.end-card.dream{box-shadow:0 0 0 1px #c9a2ff55,0 0 40px #9b6bff33}
+.end-card.dream .ending-kind{border-color:#c9a2ff;color:#ead7ff;background:#2a1640}
+.end-card.dream .end-seal{color:#7b3fd0;border-color:#7b3fd0;background:#f3eaff}
+.history-rule.dream-rule{border:1px solid #c9a2ff;background:linear-gradient(90deg,#2a164099,#140a0900);color:#f3eaff;line-height:1.7}
+.history-rule.dream-rule b:first-child{color:#e3c8ff;font-size:16px}
+.dream-hint{margin:10px 0 0;color:#c9b6e6;font-size:14px;font-style:italic}
+.timeline{border-left:2px solid var(--gold);padding-left:24px;margin:24px 0}
+.timeline article{margin:0 0 26px}.timeline article>span{color:var(--gold);font-size:14px}.timeline h3{margin:6px 0}.timeline small{color:var(--muted)}
+.settlement-tools{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.settlement-tools h2{margin:4px 0;font:900 24px var(--serif);color:#fff3c9}
+.report-card{max-width:880px;margin:18px auto;background:#140a09;border:3px solid var(--gold);box-shadow:0 0 0 2px #000,0 10px 0 #000;overflow:hidden;color:var(--text)}
+.report-reminder{display:flex;gap:14px;align-items:center;padding:14px 22px;background:linear-gradient(#f6e3a1,#d8b45a);color:#2a120c}
+.report-reminder b{display:block;font-size:19px}.report-reminder span:not(.camera-icon){display:block;font-size:14px}
+.camera-icon{font-size:32px}
+.report-art{position:relative;height:290px}.report-art>img{width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}
+.art-shade{position:absolute;inset:0;background:linear-gradient(transparent 30%,#0b0605f0)}
+.report-art-title{position:absolute;bottom:18px;left:24px;right:20px}
+.report-art-title>span{color:var(--gold2);font-size:13px;letter-spacing:.12em}
+.report-art-title h2{font:900 46px/1.2 var(--serif);color:#fff3c9;margin:4px 0;letter-spacing:.14em;text-shadow:0 3px 0 #000}
+.report-art-title p{margin:0;font-size:14px;color:#e8dcc0}
+.report-inner{padding:20px 24px 16px}
+.report-identity{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px;overflow-wrap:anywhere}
+.report-identity>span{color:var(--muted);font-size:14px;white-space:nowrap}
+.report-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.report-stat{padding:12px 16px;background:#00000066;border-top:3px solid currentColor;color:#8fe0bb}.report-stat.cou{color:#f0c35a}.report-stat.har{color:#9fb7f0}
+.report-stat>span{font:800 20px var(--serif)}.report-stat small{font-size:13px;font-weight:400}
+.report-stat strong{display:block;font-size:44px;line-height:1.2}.report-stat strong small{color:var(--muted);font-size:19px}
+.stat-track{height:5px;background:#0006;margin-top:8px}.stat-track i{display:block;height:100%;background:currentColor}
+.report-accuracy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:14px 0 18px;font-size:15px}
+.report-accuracy b{color:var(--jade2)}.report-accuracy>span{color:var(--rose)}
+.unlock-heading{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}.unlock-heading>span{font-size:14px;color:var(--muted)}
+.report-unlocks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.unlock{border:1px solid var(--gold);padding:10px;display:flex;align-items:center;gap:8px;background:#d8b45a1c}
+.unlock>span{font:900 22px var(--serif);color:var(--gold2)}.unlock b{font-size:14px}.unlock small{display:block;font-size:12px;color:var(--jade2)}
+.unlock.locked{border-color:#ffffff22;background:#0004;color:#8a7d68}.unlock.locked>span,.unlock.locked small{color:#7a6e5c}
+.ending-collection{display:flex;flex-wrap:wrap;column-gap:18px;row-gap:4px;margin:14px 0;font-size:14px;color:#8a7d68}.ending-collection .earned{color:var(--gold2)}
+.report-history{border-top:1px solid #d8b45a44;margin-top:16px;padding-top:14px}.report-history b{color:var(--gold2)}.report-history p{font-size:16px;line-height:1.85;margin:8px 0}.report-history small{color:var(--muted)}
+.report-foot{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);border-top:1px solid #d8b45a44;padding-top:10px;margin-top:10px}
+.report-source{color:#8a7d68;font-size:11px!important;line-height:1.6;margin:8px 0 0!important}
+.report-mode .modal{max-width:950px;padding:16px}
+.capture-actions{display:flex;align-items:center;gap:12px;font-size:14px;margin:10px 0;flex-wrap:wrap}
+.saved-report-image{width:100%;max-width:650px;height:auto;display:block;margin:18px auto}
+footer.foot{position:relative;z-index:1;max-width:1500px;margin:auto;display:flex;justify-content:space-between;gap:12px;padding:14px 3vw 26px;font-size:12px;color:#8a7d68}
+/* ---------- 人物名鑑卡 ---------- */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:12px 0}
+.card-slot{padding:0;border:0;background:none;display:block;transition:transform .15s}
+button.card-slot:hover{transform:translateY(-4px) rotate(-1deg)}
+.tcard{position:relative;aspect-ratio:2/3;overflow:hidden;border-radius:8px;background:#120807;border:3px solid #b08a3a;box-shadow:0 0 0 1px #000,inset 0 0 0 2px #000,0 6px 14px #000a;container-type:inline-size;text-align:left;color:#fff}
+.tcard.qin{border-color:#8a8794}
+.tcard.s5{border-color:#f3dd9c;box-shadow:0 0 0 1px #000,inset 0 0 0 2px #000,0 0 18px #d8b45a66,0 6px 14px #000a}
+.tc-art,.tc-art img,.tc-art svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 15%}
+.tcard.fallback .tc-art img{object-position:center 20%}
+.tc-sheen{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff22 45%,transparent 60%);background-size:250% 100%;mix-blend-mode:screen;pointer-events:none}
+.tcard.s5 .tc-sheen{animation:sheen 4s linear infinite}
+@keyframes sheen{from{background-position:150% 0}to{background-position:-100% 0}}
+.tc-top{position:absolute;top:4%;left:5%;right:5%;display:flex;justify-content:space-between;align-items:center}
+.tc-seal{display:grid;place-items:center;width:17cqw;height:17cqw;border-radius:50%;font:900 10cqw/1 var(--serif);color:#f3dd9c;background:radial-gradient(circle at 35% 30%,#d64a3b,#7d1a14);border:2px solid #f3dd9c;box-shadow:0 2px 4px #000}
+.qin .tc-seal{background:radial-gradient(circle at 35% 30%,#4a4656,#141218)}
+.tc-star{font-size:8.5cqw;color:#ffd75a;text-shadow:0 0 3px #000,0 1px 0 #000;letter-spacing:-.05em}
+.tc-name{position:absolute;top:18%;right:4%;padding:2.5cqw 1.5cqw;writing-mode:vertical-rl;background:linear-gradient(90deg,#000000cc,#2a0c09dd);border:1px solid #d8b45a;border-radius:2px}
+.qin .tc-name{background:linear-gradient(90deg,#000000cc,#1d1b24dd);border-color:#a9a6b4}
+.tc-name b{font:900 11.5cqw/1.05 var(--serif);letter-spacing:.08em;color:#fff3c9;text-shadow:0 2px 0 #000}
+.tc-foot{position:absolute;left:0;right:0;bottom:0;padding:16cqw 5cqw 4cqw;background:linear-gradient(transparent,#0b0605e6 30%,#0b0605)}
+.tc-role{font-size:6cqw;color:#e8dcc0;margin-bottom:2cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc-stats{display:flex;gap:2cqw}
+.tc-stats span{flex:1;display:flex;align-items:center;justify-content:center;gap:1.5cqw;padding:1cqw 0;background:#00000099;border:1px solid #ffffff33;border-radius:3px}
+.tc-stats i{font:900 6.5cqw var(--serif);font-style:normal}.tc-stats b{font:900 9cqw/1 var(--sans)}
+.tc-stats .st0{color:#8fe0bb}.tc-stats .st1{color:#f0c35a}.tc-stats .st2{color:#9fb7f0}
+.tc-skill{margin-top:2.5cqw;display:flex;align-items:center;gap:2cqw;padding:1.5cqw 2.5cqw;background:linear-gradient(90deg,#8e1e17,#5e1410);border:1px solid #d8b45a;border-radius:3px}
+.qin .tc-skill{background:linear-gradient(90deg,#3a3646,#1d1b24)}
+.tc-skill i{font-style:normal;font-size:5.5cqw;color:#f3dd9c;padding:0 1.5cqw;border:1px solid #f3dd9c88}
+.tc-skill b{font:800 7.5cqw var(--serif);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tcard.locked{display:grid;place-items:center;align-content:center;gap:6px;background:repeating-linear-gradient(45deg,#1a0d0b 0 10px,#140a09 10px 20px);border-color:#4a3a30}
+.tcard.locked span{font:900 46px var(--serif);color:#5a4a3a}.tcard.locked small{color:#8a7d68;font-size:12px}
+.card-detail{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:22px;align-items:start}
+.card-back h3{margin:6px 0}.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+/* ---------- 舌戰 ---------- */
+.duel-list{display:flex;flex-direction:column;gap:10px}
+.duel-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:#00000055;border:1px solid #d8b45a66;border-left:4px solid var(--crim2)}
+.duel-item.locked{opacity:.55}.duel-item b{display:block;font:800 19px var(--serif);color:#fff3c9}.duel-item small{color:var(--muted)}
+.duel-item>div:last-child{display:flex;gap:8px;align-items:center}
+.duel-vs{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-bottom:6px}
+.dv{text-align:center}.dv b{display:block;margin-top:4px;font:800 16px var(--serif)}
+.dv-pf{width:96px;height:120px;margin:auto;overflow:hidden;border:2px solid var(--gold);background:#000}
+.dv-pf img,.dv-pf svg{width:100%;height:100%;object-fit:cover;object-position:center top}
+.dv-pf.hit{animation:shake .4s;box-shadow:0 0 0 3px #e0482f,0 0 18px #e0482f}
+.dv-mid{font:900 26px/1.1 var(--serif);color:var(--crim2);text-shadow:0 2px 0 #000;text-align:center}
+.foe-bar{height:10px;margin:6px auto 0;max-width:140px;background:#0008;border:1px solid var(--gold)}
+.foe-bar i{display:block;height:100%;background:linear-gradient(90deg,#e0482f,#f0c35a);transition:width .4s}
+.duel-round{font-size:12px;letter-spacing:.2em;color:var(--gold);text-align:center;margin:4px 0}
+.atk,.said{position:relative;margin:8px 0;padding:12px 16px;border:1px solid #d8b45a55;background:#00000066}
+.atk b,.said b{font:800 15px var(--serif);color:var(--gold2)}.atk .talk-tag{position:static;margin-left:8px;vertical-align:2px}
+.atk p,.said p{margin:6px 0 0;font:600 18px/1.7 var(--serif)}
+.said{border-color:#8fe0bb88;background:#0f2a20aa}
+.duel-q{margin:12px 0 6px;font-weight:800;color:#fff3c9}
+.duel-opts{display:flex;flex-direction:column;gap:8px}
+.duel-opt{justify-content:flex-start;text-align:left;font-weight:500;line-height:1.6;padding:10px 14px}
+.duel-opt kbd{flex-shrink:0;margin-right:6px}
+.duel-end{text-align:center;padding:8px 0}.duel-end h3{font:900 26px var(--serif);color:var(--gold2);margin:8px 0}
+.duel-end.lose h3{color:var(--rose)}
+.finisher{margin:6px auto;padding:14px 18px;max-width:640px;background:linear-gradient(90deg,#5e1410,#b52c22,#5e1410);border:2px solid var(--gold2);animation:pop .45s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes pop{from{opacity:0;transform:scale(1.6)}}
+.finisher span{font:900 14px var(--serif);letter-spacing:.5em;color:#f3dd9c}.finisher p{margin:6px 0 0;font:800 21px/1.6 var(--serif);color:#fff}
+@media(max-width:700px){.card-grid{grid-template-columns:repeat(2,1fr);gap:10px}.card-detail{grid-template-columns:1fr}.card-detail .tcard{max-width:300px;margin:auto}.dv-pf{width:70px;height:88px}.atk p,.said p{font-size:16px}.duel-item{flex-direction:column;align-items:stretch}}
+/* ---------- 偏好 ---------- */
+.large{font-size:20px}.large .prompt{font-size:27px}.large .choice{font-size:20px}.large .talk-text{font-size:27px}.large .fx,.large .chronicle{font-size:19px}
+.motion-off *,.motion-off *::before,.motion-off *::after{animation-duration:.001s!important;animation-delay:0s!important;transition:none!important}
+/* ---------- 響應式 ---------- */
+@media(max-width:1180px){.layout{grid-template-columns:minmax(0,1fr) 280px}.side{padding:14px}.general .plate b{font-size:22px}}
+@media(max-width:900px){
+ .layout{grid-template-columns:1fr}
+ .side{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:start}
+ .side .general{grid-row:span 3;aspect-ratio:4/5}
+ .side .sep{display:none}
+ .talk-box{padding-left:210px}.talk-portrait{width:180px;height:240px}.talk-name{left:196px}
+}
+@media(max-width:700px){
+ body{font-size:16px}
+ .topbar{flex-wrap:wrap;padding:8px 12px;gap:8px}
+ .logo{font-size:24px}.seal{width:36px;height:36px;font-size:21px}.brand small{font-size:11px}
+ .toolbar{width:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:2px;scrollbar-width:none}
+ .toolbar::-webkit-scrollbar{display:none}.tb{white-space:nowrap;padding:6px 10px;font-size:13px}
+ main{padding:12px 12px 6px}
+ .stage{aspect-ratio:16/10}
+ .stage.is-title{aspect-ratio:auto;height:min(78vh,560px)}
+ .title-screen{padding:24px 20px;justify-content:flex-end;background-position:62% 30%}
+ .title-screen::before{background:linear-gradient(0deg,#0b0605f5 0%,#0b0605cc 45%,#0b060522 80%)}
+ .title-btns{width:100%}
+ .hud-loc{top:6px;left:6px;padding:3px 10px 4px 8px}.hud-loc b{font-size:15px}.hud-loc span{font-size:9px}
+ .hud-chap{top:6px;right:6px}.hud-chap span{font-size:10px;padding:1px 6px}.pips{display:none}
+ .hud-hint,.hud-act{display:none}
+ .touch-controls{display:flex}
+ .command{padding:16px 16px 18px;margin-top:16px}
+ .prompt{font-size:19px}
+ .choices{grid-template-columns:1fr;gap:10px}
+ .choice{flex-direction:row;padding:12px 14px;font-size:16px}
+ .choice .num{flex-shrink:0;width:26px;height:26px;font-size:14px;margin:2px 4px 0 2px}
+ .side{grid-template-columns:110px 1fr;padding:12px;gap:10px}
+ .general .plate{padding:18px 8px 6px}.general .plate b{font-size:16px;letter-spacing:.06em}.general .plate span{display:block;margin:2px 0 0;width:max-content;font-size:10px;vertical-align:0}.general .fac{width:28px;height:28px;font-size:15px;top:6px;right:6px}
+ .talk{padding:0 8px max(10px,env(safe-area-inset-bottom))}
+ .talk-box{padding:30px 14px 10px 14px;min-height:0}
+ .talk-portrait{left:auto;right:8px;bottom:calc(100% - 6px);width:110px;height:140px}
+ .talk-name{left:12px;top:-18px;font-size:17px;padding:4px 14px}
+ .talk-tag{top:8px;right:10px;font-size:11px;padding:1px 6px}
+ .talk-text{font-size:19px;margin-top:6px}
+ .talk-label{display:none}
+ .motive-panel{bottom:calc(100% + 150px);max-height:52vh;padding:12px}
+ .mo-chain{grid-template-columns:1fr}.mo-chain>span{transform:rotate(90deg);justify-self:center}
+ .mo-quote{font-size:17px}
+ .talk.narr .talk-box{padding-left:14px}
+ .talk-bar .btns{width:100%;justify-content:flex-end}
+ .cutin{--ph:min(46vh,62vw)}.ci-portrait{left:-4%}.ci-text{margin-left:calc(var(--ph)*.62)}.ci-stamp{top:10%;right:5%}
+ .cards,.evidence-split,.memory{grid-template-columns:1fr}
+ .modal{padding:18px 14px}.overlay{padding:12px 8px}
+ .modal-head h2{font-size:20px}
+ .verdict{gap:12px;padding:12px}.stamp{width:56px;height:56px;font-size:20px}
+ .report-art{height:190px}.report-art-title h2{font-size:32px}
+ .report-stats{gap:6px}.report-stat{padding:8px}.report-stat strong{font-size:32px}.report-stat>span{font-size:16px}.report-stat small{font-size:11px}
+ .report-unlocks{grid-template-columns:repeat(2,1fr)}
+ .duel .who .pf{width:84px;height:105px}
+ .end-seal{width:64px;font-size:40px}.end-lead{font-size:21px}
+ footer.foot{flex-direction:column}
+}
+.stage.is-title+.touch-controls{display:none!important}
+@media(pointer:coarse){.touch-controls{display:flex}.hud-hint{display:none}button{min-height:44px}.choice{min-height:56px}}
+@media(max-width:380px){.touch-dpad{grid-template-columns:repeat(3,40px)}.touch-actions .act{padding:6px 10px 6px 6px;font-size:13px}}
+
+/* 班級彩蛋 */
+.report-art{position:relative}
+.seal-4d{position:absolute;top:14px;right:16px;z-index:3;width:58px;height:58px;display:flex;align-items:center;justify-content:center;text-align:center;font:900 17px/1.15 var(--serif);color:#c0322a;background:#f6ead0e8;border:3px double #c0322a;border-radius:4px;transform:rotate(-5deg);box-shadow:0 2px 8px #0008}
+.name-slip{margin:14px 0;padding:12px 16px 12px 18px;background:repeating-linear-gradient(90deg,#3a2a17 0 26px,#33240f 26px 28px);border-left:3px solid #d8b45a;color:#f3e2b0;font-family:var(--serif)}
+.name-slip span{font-size:12px;letter-spacing:.25em;color:#d8b45a}.name-slip p{margin:4px 0 0;font-size:17px}
+.report-slip{margin:8px 0 0;color:#e8d29a;font-family:var(--serif);font-weight:700}
+.card-slot.egg .tcard{box-shadow:0 0 0 2px #7cc8ee,0 0 18px #7cc8ee66}
+
+/* ---------------- 孔明借箭 新增 ---------------- */
+.tcard.shu{border-color:#3f9a72}.tcard.shu .tc-seal{background:#1f5a44}
+.ending-art.no-art,.title-screen.no-art{background:radial-gradient(120% 90% at 70% 30%,#4a5a6a 0,#1a2230 55%,#0c1018 100%)}
+.title-screen.no-art::after{content:"箭";position:absolute;right:6%;bottom:2%;font:900 min(42vw,360px)/1 var(--serif);color:#e8dcc014;pointer-events:none}
+.ending-art.no-art::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,#ffffff08 0 20px,#0000 20px 46px)}
+.art-fallback{position:absolute;inset:0;display:grid;place-items:center end;padding-right:8%;background:linear-gradient(180deg,#33424f,#141a22)}
+.art-fallback span{font:900 220px/1 var(--serif);color:#e8dcc022}
+.talk-yuan{margin:-2px 0 8px;padding:6px 10px;border-left:3px solid var(--gold);background:#00000033;font:500 15px/1.6 var(--serif);color:#d9c79a;letter-spacing:.04em}
+.talk.narr .talk-yuan{color:#6a4a2a;background:#0000000d}
+.pip.st0{border-color:#8fe0bb}.pip.st1{border-color:#f0c35a}.pip.st2{border-color:#ff8a70}.pip.st3{border-color:#9fb7f0}
+.map-ch.st0{color:#8fe0bb}.map-ch.st1{color:#f0c35a}.map-ch.st2{color:#ff8a70}.map-ch.st3{color:#9fb7f0}
+.para-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.para-pair article{background:#00000044;border:1px solid #d8b45a44;padding:12px 16px}
+.para-pair h3{margin:0 0 6px;color:var(--gold2);font-size:16px}
+.para-pair p{margin:0;line-height:1.9}.para-yuan{font-family:var(--serif);font-size:18px}
+.mystery-list{display:grid;gap:12px;margin:12px 0}
+.card.mystery{border-left:4px solid #6a7aa0}.card.mystery.open{border-left-color:#f0c35a}.card.mystery.solved{border-left-color:#8fe0bb}
+.card.mystery .solve{color:#8fe0bb;font-weight:700}
+.side-invite.ws{border-color:#9fb7f0}
+.ws-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.ws-sec{margin:16px 0;padding:14px 16px;background:#00000033;border:1px solid #d8b45a44}
+.ws-sec h3{margin:0 0 4px;color:var(--gold2)}.ws-q{margin:0 0 10px;color:#d9c79a}
+.ws-item{padding:10px 0;border-top:1px dashed #d8b45a33}.ws-item.locked{opacity:.55}
+.ws-item p{margin:4px 0;line-height:2.2}
+.ws-label{display:inline-block;min-width:4.5em;padding:2px 10px;margin-right:6px;background:#7d1a14;color:#f3dd9c;font-size:14px}
+.ws-quote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--gold);font-family:var(--serif);color:#f3e2b0}
+.ws-item select{font:inherit;font-size:16px;padding:3px 6px;margin:0 3px;background:#fff8e6;color:#2a1a10;border:2px solid #d8b45a;border-radius:4px;max-width:100%}
+.ws-item select.ok{border-color:#2f8a66;background:#e2f6ea}.ws-item select.bad{border-color:#c8392c;background:#fde4df}
+.ws-msg{font-weight:700;color:var(--gold2)}
+.ws.project{font-size:22px}.ws.project .ws-item select{font-size:21px}.ws.project .ws-q{font-size:20px}
+.mini-canvas{width:100%;max-width:640px;display:block;margin:8px auto;border:2px solid #d8b45a;image-rendering:pixelated;background:#24364a}
+.arrow-hud{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center}
+.arrow-hud div{background:#00000055;border:1px solid #d8b45a44;padding:6px 4px}
+.arrow-hud span{display:block;font-size:12px;color:#b9a88a}.arrow-hud b{font-size:18px;color:#f3dd9c}
+.mini-ctrl{justify-content:center}
+.mini-result{margin:12px 0;padding:14px 18px;border:2px solid #c8392c;background:#2a0c09cc;text-align:center}
+.mini-result.win{border-color:#2f8a66;background:#0f2a20cc}.mini-result h3{margin:0 0 6px;color:var(--gold2)}
+.plot-list{display:grid;gap:10px;margin:10px 0}
+.plot-row{padding:10px 14px;background:#00000040;border:2px solid #d8b45a33}
+.plot-row p{margin:0 0 6px;font-family:var(--serif);font-size:17px}
+.plot-row.ok{border-color:#2f8a66}.plot-row.bad{border-color:#c8392c}
+@media (max-width:700px){.para-pair{grid-template-columns:1fr}.arrow-hud{grid-template-columns:repeat(3,1fr)}.talk-yuan{font-size:13px}}
+@media print{body *{visibility:hidden}#overlay,#overlay .ws,#overlay .ws *{visibility:visible}#overlay{position:absolute;inset:0;background:#fff}#overlay .ws{position:absolute;left:0;top:0;width:100%;color:#000}.ws-sec{background:none;border:1px solid #999}.ws-label{background:#eee;color:#000}.ws-q,.ws-quote{color:#333}}
+
+</style></head><body>
+<header class="topbar"><div class="brand"><span class="seal">箭</span><div><span class="logo">孔明借箭</span><small>三國演義 · 第四十六回</small></div></div><nav class="toolbar" aria-label="遊戲選單"><button class="tb" id="bookBtn">人物札記<b id="bookCount">0</b></button><button class="tb" id="cardsBtn">人物名鑑<b id="cardCount">0</b></button><button class="tb" id="wsBtn">工作紙</button><button class="tb" id="mapBtn">情節地圖</button><button class="tb" id="soundBtn" aria-pressed="false">音效：關</button><button class="tb" id="settingsBtn">設定</button><button class="tb" id="fullBtn">全螢幕</button><button class="tb teacher-toggle" id="teacherToggle" role="switch" aria-checked="false" aria-label="教師模式"><span class="switch-track" aria-hidden="true"></span><span id="teacherLabel">教師模式</span></button></nav></header>
+<div id="teacherBanner" class="teacher-banner hidden" role="status">教師示範中 · 全部段落、札記及工作紙已解鎖 · 不寫入學生進度 <button class="btn small" id="teacherMap">選擇關卡</button></div>
+<main><div class="layout"><div>
+<div class="stage is-title" id="stage"><canvas id="world" width="640" height="360" role="img" aria-label="戰國場景"></canvas>
+<div class="hud-loc"><span id="locationEn">ZHAO · WARRING STATES</span><b id="location">赤壁之戰前夕</b></div>
+<div class="hud-chap"><span id="chapterKicker">序章</span><div class="pips" id="progress" aria-label="故事進度"></div></div>
+<div class="hud-hint" id="worldhint">WASD／方向鍵移動 · C 對話 · E 探查 · 1–3 作答</div>
+<div class="hud-act"><button class="act" id="talkBtn"><i>C</i><span id="talkLabel">走近角色</span></button><button class="act" id="inspectBtn"><i>E</i>探查</button></div>
+<div id="endingArt" class="ending-art hidden"></div>
+<div id="cover" class="title-screen"><div class="kicker">羅貫中 · 三國演義 · 第四十六回</div><h1 class="title-logo">孔明借箭</h1><p class="title-sub">三日之限，十萬枝箭，一江大霧。<br>八段情節，讀懂孔明、周瑜、魯肅與曹操。</p><div class="title-btns"><button class="btn gold" id="startBtn">開始故事</button><button class="btn" id="resumeBtn">繼續故事</button></div><p class="title-note">建議開啟音效 · 進度自動儲存在此瀏覽器</p></div>
+</div>
+<div class="touch-controls frame" aria-label="觸控操作"><div class="touch-dpad"><button data-walk="ArrowUp" aria-label="向上移動">▲</button><button data-walk="ArrowLeft" aria-label="向左移動">◀</button><button data-walk="ArrowDown" aria-label="向下移動">▼</button><button data-walk="ArrowRight" aria-label="向右移動">▶</button></div><div class="touch-actions"><button class="act" id="touchTalk"><i>C</i>對話</button><button class="act" id="touchInspect"><i>E</i>探查</button></div></div>
+<section class="command frame" id="dialogue" aria-live="polite"><div class="cmd-head"><span class="cmd-tag" id="speaker">序章</span><div class="cmd-tools"><button class="btn small" id="replayBtn">重看對話</button><button class="btn small" id="readBtn">朗讀</button><button class="btn small" id="translateBtn">原文／語譯</button></div></div><h2 class="prompt" id="prompt">曹操八十萬大軍壓境，孫劉聯手抗曹。</h2><div id="translation" class="trans hidden"></div><div id="choices" class="choices"></div><div id="feedback"></div></section>
+</div>
+<aside class="side frame"><div class="general" id="general"></div>
+<div><h4>領悟 · 情節 · 人物 · 手法</h4><div class="stats" id="stats"></div></div>
+<div class="sep"></div>
+<div><h4>行囊 · 信物</h4><div class="bag" id="inventory"></div></div>
+<div><button class="btn mission" id="missionBtn">探查 · 此地的線索</button></div>
+</aside></div></main>
+<footer class="foot"><span>羅貫中《三國演義》第四十六回〈用奇謀孔明借箭〉</span><span>進度自動儲存</span></footer>
+<div id="talk" class="talk hidden" role="dialog" aria-modal="true" aria-label="角色對話"><div class="talk-box frame"><div class="talk-label" id="talkHeading"></div><div class="talk-portrait" id="talkPortrait"></div><div class="talk-name" id="talkSpeaker"></div><span class="talk-tag" id="talkTag"></span><div class="talk-text" id="talkText" aria-live="off"></div><p class="talk-yuan hidden" id="talkYuan"></p><div class="talk-bar"><span id="talkProgress"></span><div class="btns"><button class="btn motive-btn hidden" id="talkMotive">◈ 話外之意</button><button class="btn" id="talkLog">記錄</button><button class="btn" id="talkListen">朗讀</button><button class="btn" id="talkAuto" aria-pressed="false">自動</button><button class="btn" id="talkSkip">略過</button><button class="btn gold" id="talkNext">下一句 ▼</button></div></div><div class="talk-log frame hidden" id="talkLogBox"></div><div class="motive-panel frame hidden" id="motivePanel" role="region" aria-label="話外之意"></div></div></div>
+<div id="cutin" class="cutin hidden" aria-hidden="true"></div>
+<div id="overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal frame"><div class="modal-head"><h2 id="modalTitle"></h2><button class="btn small" id="closeModal">返回遊戲</button></div><div id="modalBody"></div></div></div>
+<div id="toast" class="toast hidden" role="status"></div>
+<script>
+'use strict';
+// 《孔明借箭》（《三國演義》第四十六回）八段＝八幕。c：情節階段（0 開端、1 發展、2 高潮、3 結局，依工作紙甲卷答案劃分）。
+// stat：wis＝情節、cou＝人物、har＝手法。quote 為原文，tr 為參考語譯。
+const N=[
+{c:0,para:1,loc:'江東 · 孔明小舟',scene:'boat',title:'舟中相探',q:'孔明叮囑你：別在周瑜面前說他早已看穿反間計。回到周瑜帳中，你會怎樣做？',o:['只好把剛才的事照實告訴周瑜。','答應孔明，在周瑜面前隻字不提。','加油添醋，說孔明打算向曹操告密。'],a:0,fx:['你的做法和課文一樣：魯肅老實，不懂得在主帥面前隱瞞。也正因為他說了實話，周瑜才起了殺機。','課文中魯肅做不到。他雖然答應了孔明，回見周瑜時仍「只得實說了」——這正是他老實忠厚的地方。','課文沒有這樣寫。魯肅為人忠厚，不會搬弄是非；他甚至勸周瑜不要殺孔明。'],quote:'魯肅應諾而去，回見周瑜，把上項事只得實說了。',tr:'魯肅答應後就離開了，回營謁見周瑜，只好把上述的情形照實說了。',canon:'魯肅雖答應孔明，回見周瑜時仍把事情照實說了；周瑜大驚，決意要殺孔明。',trait:'魯肅 · 老實忠厚',tech:'行動描寫',why:'魯肅答應了孔明，在周瑜面前卻「只得實說」：不擅掩飾，對主帥忠誠。他一說實話，周瑜便起殺機，矛盾由此展開——這就是「開端」。',stat:'cou',gloss:'接入小舟對坐：省略賓語，即「接（魯肅）入小舟對坐」。何喜：疑問句，即「賀甚麼喜」。何由知之：倒裝句，即「由何知之」。應諾：應，粵音「jing3」，答應。',inspect:'「卻說」是章回小說的轉場用語，好比說書人說「話說回來……」。上一回，周瑜用反間計騙過蔣幹，令曹操誤殺水軍都督蔡瑁、張允——孔明說要向周瑜「賀喜」，指的就是這件事。'},
+{c:1,para:2,loc:'江東 · 周瑜中軍帳',scene:'tent',title:'帳下設局',q:'周瑜要你監造十萬枝箭，又問十日之內可否完辦。身為孔明，你會怎樣回應？',o:['十日太緊，請都督寬限一個月。','只消三日便可交箭，願立軍令狀。','造箭非我所長，請都督另請高明。'],a:1,fx:['課文中孔明沒有討價還價。他反而說「若候十日，必誤大事」，主動把期限縮短到三日。','你和課文中的孔明一樣：明知是圈套，仍從容應承，還主動立下軍令狀——自信、冷靜，胸有成竹。','推辭不是孔明的作風；周瑜也早說明「此係公事，先生幸勿推卻」，推辭反而落人口實。'],quote:'怎敢戲都督！願納軍令狀：三日不辦，甘當重罰。',tr:'豈敢戲弄都督呢？我願意立下軍令狀：如果三天內辦不成，情願接受嚴厲的處罰。',canon:'孔明只要三日，並立下軍令狀；周瑜大喜，暗中吩咐工匠故意拖延。',trait:'孔明 · 自信冷靜',tech:'語言描寫',why:'孔明明知周瑜設局，仍主動把十日減為三日並立軍令狀，顯得胸有成竹；周瑜「大喜」，又暗中刁難，可見其陰險。一明一暗，對比鮮明。',stat:'cou',gloss:'即日：古義「近日」，今義「當日」。愚：「我」的謙稱。可完辦否：倒裝句，即「可否完辦」。酬勞：報酬，動詞作名詞。差：粵音「猜」，派遣。明白：古義「明確清楚」。分付：通「吩咐」。',inspect:'周瑜先問「當以何兵器為先」——水戰用弓箭，人人都知道。他故意引孔明說出「弓箭」，再順理成章請他造箭。這個圈套，從第一句問話已經開始。'},
+{c:1,para:3,loc:'江東 · 孔明小舟',scene:'boat',title:'舟中借船',q:'孔明向你借二十隻船（每船三十名軍士）、青布幔和千餘個草束，又叮囑不可再讓周瑜知道。你回報周瑜時會怎樣說？',o:['把借船之事全數稟告，以免違抗都督。','拒絕借船，勸孔明向周瑜認錯求饒。','不提借船，只說孔明不用箭竹、翎毛、膠漆，自有道理。'],a:2,fx:['課文中魯肅這次守住了秘密。他雖然「不解其意」，仍替孔明隱瞞借船一事。','課文中魯肅沒有拒絕，反而「私自撥輕快船二十隻」，一切準備妥當。','和課文一樣：魯肅「果然不提起借船之事」。他不明白孔明的用意，卻願意相助，可見他忠厚而顧全大局。'],quote:'肅允諾，卻不解其意，回報周瑜，果然不提起借船之事。',tr:'魯肅答應，可是卻不明白他的用意，回營報告周瑜時，果真沒提起借船的事。',canon:'魯肅答應並替孔明保密，只說孔明不用造箭的材料；周瑜大為疑惑。',trait:'魯肅 · 忠厚、顧全大局',tech:'行動及心理描寫',why:'上次魯肅「只得實說」，這次卻替孔明保密。他「不解其意」仍願相助，可見忠厚；也因為他不知內情，讀者和他一樣滿腹疑團，懸念得以延續。',stat:'cou',gloss:'只得：只好。各束草千餘個：倒裝句，即「各束千餘個草」。教：粵音「交」，讓。道理：打算。若彼知之：彼，他。',inspect:'箭竹、翎毛、膠漆是造箭的材料：箭竹做箭桿，翎毛做箭羽，膠漆用來黏合。孔明借的卻是船、布幔和草束——他根本不打算「造」箭。'},
+{c:1,para:4,loc:'長江 · 江邊船隊（第三日四更）',scene:'fog',title:'四更霧起',q:'孔明請你同去取箭；你問往哪裏取，他只說「子敬休問，前去便見」。作者這樣寫，對讀者有甚麼作用？',o:['設置懸念，令讀者好奇孔明往哪裏、向誰取箭，因而追看下去。','顯示孔明不信任魯肅，為二人反目埋下伏筆。','表現孔明說話粗魯，不尊重盟友。'],a:0,fx:['正是懸念。前兩日孔明毫無動靜，第三日四更才行動，又不肯說去哪裏——讀者和魯肅一樣好奇，情節變得曲折，吸引人追看。','課文看不出孔明不信任魯肅；兩人一直合作，魯肅最後還「拜服」孔明。','孔明只是賣關子，語氣從容，並非粗魯。作者要的，是令讀者好奇。'],quote:'子敬休問，前去便見。',tr:'您不要問，跟我前往就會知道。',canon:'孔明以長索連起二十隻船，直向北岸進發；江上大霧，對面不相見。',trait:'懸念 · 取箭之謎',tech:'設置懸念',why:'周瑜曾說「子敬休問，來日便見」，孔明也說「子敬休問，前去便見」。兩句相似，前者的計謀最後失敗，後者卻成功——作者以懸念推動情節，也暗暗比較了兩人。',stat:'har',gloss:'更：粵音「耕」，古時夜間的計時單位；四更約凌晨一至三時。是夜：是，這。漫：彌漫、佈滿。',inspect:'「是夜大霧漫天，長江之中，霧氣更甚，對面不相見」是全景式的場面描寫：先寫滿天大霧，再寫江中霧氣更濃，營造神秘而緊張的氣氛。'},
+{c:2,para:5,loc:'長江 · 曹操水寨外（五更）',scene:'fogcamp',title:'擂鼓吶喊',q:'船近曹營，孔明下令擂鼓吶喊。魯肅大驚，孔明卻笑着要酌酒取樂。作者把兩人的反應放在一起寫，用意是甚麼？',o:['說明魯肅比孔明更了解曹軍的實力。','以魯肅的驚慌，反襯孔明的從容自信。','表示孔明輕敵大意，為失敗埋下伏筆。'],a:1,fx:['課文並無此意。結果證明孔明的判斷才對：曹操果然不敢出兵。','正是反襯：魯肅越驚慌，越顯出孔明胸有成竹、從容自信。','孔明不是輕敵，而是早已料定曹操在重霧中不敢出兵；結果借箭成功。'],quote:'吾料曹操於重霧中必不敢出。吾等只顧酌酒取樂，待霧散便回。',tr:'我想曹操在濃霧中，一定不敢出兵。我們只管喝酒作樂，等到霧散了就回去。',canon:'孔明把船頭西尾東一字擺開，擂鼓吶喊；他料定曹操不敢出兵，與魯肅飲酒。',trait:'孔明 · 從容自信',tech:'反襯',why:'同一處境，魯肅「驚曰」，孔明「笑曰」。以魯肅的謹小慎微，反襯孔明的從容自信，人物形象更鮮明。',stat:'har',gloss:'頭西尾東：方位詞作動詞，船頭向西、船尾向東。一帶擺開：帶，名詞作副詞，像帶子一樣排開。倘：如果。如之奈何：怎麼辦。',inspect:'擂鼓吶喊是作勢進攻：二十隻船上鼓聲、喊聲大作，令曹軍以為敵人大舉來襲。船上一排排草束，在大霧中看來就像士兵。'},
+{c:2,para:6,loc:'江北 · 曹操水寨',scene:'camp',title:'霧中放箭',q:'重霧迷江，鼓聲四起，卻看不清敵軍虛實。身為曹操，你會怎樣下令？',o:['傳令水軍全數出寨，迎頭痛擊。','按兵不動，連弓弩也不放，以免暴露位置。','切不可輕動，只撥弓弩手亂箭射之。'],a:2,fx:['課文中的曹操沒有出寨，他擔心「必有埋伏」。','課文中的曹操不但放箭，還調來張遼、徐晃各三千弓弩手助射。','你和課文中的曹操想法一樣——而這正中孔明下懷。曹操小心謹慎，結果反而「送」了十萬多枝箭。'],quote:'重霧迷江，彼軍忽至，必有埋伏，切不可輕動。可撥水軍弓弩手亂箭射之。',tr:'濃霧迷漫江面，敵軍突然前來，一定會有埋伏，千萬不可以輕舉妄動。可以派遣水軍的弓箭手，用亂箭去射殺他們。',canon:'曹操下令放箭，萬餘弓弩手向江中射箭；孔明調轉船頭受箭，日高霧散後收船急回。',trait:'曹操 · 小心謹慎',tech:'行動描寫、側面描寫',why:'曹操的反應正如孔明所料。作者寫曹操的應戰策略，從側面突出孔明料事如神。',stat:'wis',gloss:'重霧迷江：重，濃；迷，彌漫，使變得迷濛。比及：等到。少頃：一會兒。弔：通「掉」，倒轉。頭東尾西：船頭向東、船尾向西。',inspect:'孔明先讓船「頭西尾東」受箭，再「頭東尾西」受箭：兩邊草束都插滿箭，箭數加倍；最後船頭向東，順着向東流的江水撤退，曹軍追之不及。'},
+{c:3,para:7,loc:'長江 · 歸途（日出）',scene:'dawn',title:'回船解謎',q:'魯肅問孔明怎知今日有大霧。你認為孔明敢答應「三日之限」，關鍵是甚麼？',o:['他早已暗中命工匠造好十萬枝箭。','他三日前已算定今日有大霧，可趁霧借箭。','他料定周瑜不敢真的按軍令狀治罪。'],a:1,fx:['課文中孔明一枝箭也沒有造，工匠更被周瑜吩咐故意拖延。','和課文一樣：「亮於三日前已算定今日有大霧，因此敢任三日之限。」孔明通曉天文，並把天文用於軍事。','周瑜正是要藉軍令狀殺他；孔明說周瑜「明白要殺我」，可見他知道周瑜是認真的。'],quote:'亮於三日前已算定今日有大霧，因此敢任三日之限。',tr:'我在三天前就已經算定今天會有大霧，所以敢承擔三天的期限。',canon:'孔明說明自己通曉天文、早已算定大霧；魯肅拜服。',trait:'孔明 · 神機妙算',tech:'語言描寫',why:'孔明自言「為將而不通天文……是庸才也」，揭開借箭的關鍵：三日之限、大霧、曹操多疑，全在他算計之中。懸念至此解開。',stat:'wis',gloss:'明日：古義「他日」，今義「明天」。何以知：倒裝句，即「以何知」。為將：為，粵音「圍」，擔任。是庸才也：判斷句。風流罪過：古義指不相干的罪名。焉：粵音「煙」，怎麼。',inspect:'「不費江東半分之力，已得十萬餘箭。明日即將來射曹軍」——曹操的箭，日後會射回曹軍。「借箭」的「借」字，妙就妙在這裏。'},
+{c:3,para:8,loc:'江東 · 江邊',scene:'shore',title:'吾不如也',q:'周瑜本身也足智多謀。作者最後寫他慨然嘆曰「孔明神機妙算，吾不如也」，主要作用是甚麼？',o:['以聰明的周瑜作陪襯，正襯出孔明更勝一籌、足智多謀。','表現周瑜胸襟廣闊，從此與孔明化敵為友。','說明周瑜已放棄殺孔明的念頭。'],a:0,fx:['正是正襯：連聰明的周瑜也只能甘拜下風，孔明的足智多謀便更加突出。','這一段只寫周瑜自歎不如，看不出他從此改變心意。','課文只寫到周瑜自歎不如，並沒有交代他放棄殺孔明；作者寫這句，重點在突出孔明。'],quote:'孔明神機妙算，吾不如也！',tr:'孔明的神妙計謀，我比不上他啊！',canon:'周瑜已差五百軍在江邊等候搬箭；孔明交出十餘萬枝箭，周瑜大驚，自歎不如。',trait:'周瑜 · 正襯孔明',tech:'正襯',why:'周瑜也是聰明人。他設局要殺孔明，最後卻不得不承認「吾不如也」。以聰明人襯托更聰明的人，就是正襯。',stat:'har',gloss:'差：派遣。備說：詳細地說。慨然：感慨地。',inspect:'周瑜「已差五百軍在江邊等候搬箭」——第2段孔明說過「至第三日，可差五百小軍到江邊搬箭」，此處前後呼應。'}];
+const ENDINGS={"perfect": {"en": "PERFECT END", "title": "七星壇諸葛祭風", "symbol": "風", "lead": "十萬枝箭只是開始——赤壁的東風，正在路上。", "story": "借箭之後，周瑜與黃蓋定下苦肉計，又得龐統獻上連環計，誘曹操把戰船連鎖。萬事俱備，只欠東風。孔明在南屏山築起七星壇「借」來東南風；黃蓋率火船詐降，直衝曹營，連鎖的戰船盡皆起火，曹軍大敗。", "quote": "七星壇諸葛祭風　三江口周瑜縱火", "truth": "「借東風」和「借箭」一樣，是小說的虛構情節。史書記載：赤壁之戰中，周瑜部將黃蓋提出火攻並詐降，孫權、劉備聯軍以火攻大破曹軍。", "lesson": "借箭、苦肉計、連環計、借東風環環相扣：章回小說每回留下伏筆，吸引讀者「且聽下回分解」。", "period": "第四十九回", "kind": "神機妙算", "grade": "八段全對"}, "good": {"en": "GOOD END", "title": "獻密計黃蓋受刑", "symbol": "杖", "lead": "同一回的下半段，另一條妙計正在醞釀。", "story": "借箭之後，周瑜與孔明各在掌心寫字，看誰的破曹之計相同——兩人寫的都是一個「火」字。老將黃蓋願行苦肉計：他在軍中當眾頂撞周瑜，被杖打得皮開肉綻，再派人向曹操獻詐降書，為火攻鋪路。", "quote": "用奇謀孔明借箭　獻密計黃蓋受刑", "truth": "黃蓋提出火攻並向曹操詐降，見於史書；他被周瑜杖打的「苦肉計」，史書並無記載，屬小說虛構。", "lesson": "一回之中，前半寫孔明借箭，後半寫黃蓋受刑；回目用對偶句概括兩件事，是章回小說的特色。", "period": "第四十六回（下半）", "kind": "運籌帷幄", "grade": "答對六至七段"}, "normal": {"en": "NORMAL END", "title": "龐統巧授連環計", "symbol": "環", "lead": "曹營裏，來了一位獻計的客人。", "story": "黃蓋的詐降書由闞澤冒險送到曹營，曹操半信半疑。龐統又假意投靠曹操，見北方士兵不慣乘船、多生疾病，便獻計用鐵環把戰船連鎖起來，船身平穩如在陸地。曹操大喜，卻不知這正是為火攻而設的陷阱。", "quote": "闞澤密獻詐降書　龐統巧授連環計", "truth": "龐統獻連環計是小說虛構；史書只記曹操的戰船首尾相接，黃蓋因此提出火攻。", "lesson": "小說把史書中一句「船艦首尾相接」，鋪展成一整回驚險的情節，可見作者的想像與剪裁。", "period": "第四十七回", "kind": "初識兵機", "grade": "答對四至五段"}, "bad": {"en": "BAD END", "title": "宴長江曹操賦詩", "symbol": "月", "lead": "江上明月之下，曹操以為勝券在握。", "story": "十一月十五日，月明風靜。曹操在大船上大宴文武，橫槊賦詩：「月明星稀，烏鵲南飛。」有人說詩句不吉利，曹操竟一槊把他刺死。戰船已用鐵環連鎖，曹操志得意滿，卻沒察覺危機正一步步逼近。", "quote": "宴長江曹操賦詩　鎖戰船北軍用武", "truth": "《短歌行》確是曹操的作品；但他在赤壁前夕橫槊賦詩、刺死劉馥，都是小說情節。", "lesson": "小說家把真實的詩作放進虛構的場面，令曹操驕傲輕敵的形象更鮮明——這就是「七分事實，三分虛構」。", "period": "第四十八回", "kind": "霧裏看花", "grade": "答對三段或以下"}};
+
+/*SCRIPT_START*/
+// 劇本：每段分「作答前 pre」及「作答後 post（課文中的發展）」。
+// 每行：[說話者, 文字, 依據, 類型?, 備註?, 原文?]
+// 依據：Y＝語譯原句（逐字摘自 source/語譯.txt，刪去語譯內的注釋括號）；A＝依原文改寫；F＝合理發揮（課文沒有，為故事銜接而補）。
+// 類型：narr＝敘事；thought＝心念（括號）；空白＝說出口的對話。原文：對應的原文句子（逐字摘自 source/原文.txt）。
+const TAGS={Y:'語譯原句',A:'依原文改寫',F:'合理發揮'};
+const SCRIPT=[
+{pre:[
+['說書人','看官，上回說到：周瑜用反間計騙過來訪的蔣幹，令曹操誤殺了水軍都督蔡瑁、張允。周瑜正暗自得意，卻擔心有一個人看穿此計——那人便是劉備的軍師，諸葛孔明。','A'],
+['','再說魯肅奉了周瑜的命令，直接來到船上探訪孔明。','Y','narr','','卻說魯肅領了周瑜言語，逕來舟中相探孔明。'],
+['','孔明將他迎入小船，面對面坐下。','Y','narr','','孔明接入小舟對坐。'],
+['魯肅','一連幾天忙於籌辦軍務，沒有聽取您的教誨。','Y','','','連日措辦軍務，有失聽教。'],
+['孔明','就是我也還沒機會向都督賀喜。','Y','','','便是亮亦未與都督賀喜。'],
+['魯肅','賀什麼喜？','Y','','','何喜？'],
+['孔明','公瑾請您來試探我知不知道，就是這件事值得賀喜呢。','Y','','','公瑾使先生來探亮知也不知，便是這件事可賀喜耳。'],
+['','嚇得魯肅變了臉色。','Y','narr','','諕得魯肅失色'],
+['魯肅','您是怎麼知道的？','Y','','','先生何由知之？'],
+['孔明','這項計謀只可以作弄蔣幹。曹操雖然一時被瞞過了，必定馬上就會覺悟，只是不肯承認錯誤罷了。','Y','','','這條計只好弄蔣幹。曹操雖被一時瞞過，必然便省悟，只是不肯認錯耳。'],
+['孔明','現在蔡瑁和張允兩人既然死了，東吳從此沒有憂患，怎麼不值得賀喜呢？','Y','','','今蔡、張兩人既死，江東無患矣，如何不賀喜！'],
+['孔明','我聽說曹操換上毛玠和于禁做水軍都督，就在這兩個人手裡，無論如何，總會斷送了水軍的性命。','Y','','','吾聞曹操換毛玠、于禁為水軍都督，則這兩個手裏，好歹送了水軍性命。'],
+['魯肅','（他……他怎麼全都知道了？）','F','thought'],
+['','魯肅聽了，無言以對，敷衍了一段時間，就辭別孔明回去。','Y','narr','','魯肅聽了，開口不得，把些言語支吾了半晌，別孔明而回。'],
+['孔明','希望子敬在公瑾面前，不要說我預先知道這件事。我只怕公瑾心懷妒忌，又要故意找事來害我。','Y','','','望子敬在公瑾面前勿言亮先知此事。恐公瑾心懷妒忌，又要尋事害亮。'],
+['魯肅','（答應是答應了……可是都督問起來，我該怎麼說？）','F','thought']],
+post:[
+['','魯肅答應後就離開了，回營謁見周瑜，只好把上述的情形照實說了。','Y','narr','','魯肅應諾而去，回見周瑜，把上項事只得實說了。'],
+['周瑜','這個人絕不能讓他活著！我決定要殺了他！','Y','','','此人決不可留！吾決意斬之！'],
+['魯肅','如果殺了孔明，反而會被曹操所恥笑。','Y','','','若殺孔明，卻被曹操笑也。'],
+['周瑜','我自有正大光明的理由殺他，讓他死而無怨。','Y','','','吾自有公道斬之，教他死而無怨。'],
+['魯肅','用什麼正大光明的理由來殺他呢？','Y','','','以何公道斬之？'],
+['周瑜','子敬不要多問，將來就會知道。','Y','','','子敬休問，來日便見。'],
+['說書人','看官，周瑜要用甚麼「正大光明的理由」殺孔明？他偏偏不說——這便是作者埋下的第一個懸念。','F']]},
+{pre:[
+['','第二天，在兵營召集各個將領，並且派人去請孔明前來商議軍事。','Y','narr','','次日，聚眾將於帳下，教請孔明議事。'],
+['','孔明很高興地來了。','Y','narr','','孔明欣然而至。'],
+['周瑜','近日即將與曹軍作戰，在水路兩軍交戰時，應該使用哪種兵器最為優先？','Y','','','即日將與曹軍交戰，水路交兵，當以何兵器為先？'],
+['孔明','大江之中，以使用弓箭最為優先。','Y','','','大江之上，以弓箭為先。'],
+['周瑜','您的看法，非常符合我的心意。可是現在軍中正缺箭，麻煩請您監督製造十萬枝箭，做為抗敵的用具。','Y','','','先生之言，甚合愚意。但今軍中正缺箭用，敢煩先生監造十萬枝箭，以為應敵之具。'],
+['周瑜','這是公事，希望您不要推辭。','Y','','','此係公事，先生幸勿推卻。'],
+['孔明','都督委派我任務，自然應該盡力去做。請問這十萬枝箭，什麼時候要用？','Y','','','都督見委，自當效勞。敢問十萬枝箭，何時要用？'],
+['周瑜','十天之內，能辦得好嗎？','Y','','','十日之內，可完辦否？'],
+['孔明','（十日……工匠在他手下，材料也在他手下。原來如此。）','F','thought']],
+post:[
+['孔明','曹操的部隊這幾天就要攻來，如果等上十天，一定會誤了大事。','Y','','','操軍即日將至，若候十日，必誤大事。'],
+['周瑜','您預料幾天能辦好呢？','Y','','','先生料幾日可完辦？'],
+['孔明','只需要三天，就可以恭敬地奉上十萬枝箭。','Y','','','只消三日，便可拜納十萬枝箭。'],
+['周瑜','軍隊中可沒有戲謔的言辭。','Y','','','軍中無戲言。'],
+['孔明','豈敢戲弄都督呢？我願意立下軍令狀：如果三天內辦不成，情願接受嚴厲的處罰。','Y','','','怎敢戲都督！願納軍令狀：三日不辦，甘當重罰。'],
+['','周瑜非常高興，就叫軍政司的人員，當面收下了軍令狀，並擺下酒宴款待孔明。','Y','narr','','瑜大喜，喚軍政司當面取了文書，置酒相待'],
+['周瑜','等到任務結束後，自然會酬答您的功勞。','Y','','','待軍事畢後，自有酬勞。'],
+['孔明','今天已經來不及了，明天開始造箭。到第三天時，可以差遣五百名小兵到江邊來搬箭。','Y','','','今日已不及，來日造起，至第三日，可差五百小軍到江邊搬箭。'],
+['','孔明喝了幾杯，就告辭回去了。','Y','narr','','飲了數杯，辭去。'],
+['魯肅','這個人莫不是在耍詐吧？','Y','','','此人莫非詐乎？'],
+['周瑜','他自己要來送死，又不是我去逼他。今天他當著眾人的面，明明白白地寫下軍令狀，他就是兩隻胳臂長了翅膀，也飛不走的。','Y','','','他自送死，非我逼他。今明白對眾要了文書，他便兩脅生翅，也飛不去。'],
+['周瑜','我只要吩咐所有軍匠，要他們故意拖延，一切應用物品都不幫他準備齊全。這麼一來，一定會誤了期限。到那時候再來判定他的罪刑，他還有什麼理由可說？','Y','','','我只分付軍匠人等，教他故意遲延，凡應用物件，都不與齊備。如此，必然誤了日期。那時定罪，有何理說？'],
+['周瑜','您現在去探聽一下他的真實情況，再來回報。','Y','','','公今可去探他虛實，卻來回報。'],
+['說書人','看官請看：周瑜的「正大光明的理由」，原來就是這張軍令狀。第一個懸念解開了，第二個懸念又來——三天之內，孔明怎樣變出十萬枝箭？','F']]},
+{pre:[
+['','魯肅奉命前來探訪孔明。','Y','narr','','肅領命來見孔明。'],
+['孔明','我曾經告訴您，不要對公瑾說，他一定會來謀害我的。不料您卻不肯為我保密，今天果真惹出禍來了。','Y','','','吾曾告子敬，休對公瑾說，他必要害我。不想子敬不肯為我隱諱，今日果然又弄出事來。'],
+['孔明','三天之內，怎麼能造得出十萬枝箭呢？只好求您救我了！','Y','','','三日內如何造得十萬箭？子敬只得救我！'],
+['魯肅','你自己惹來的禍，教我如何救你呢？','Y','','','公自取其禍，我如何救得你？'],
+['孔明','希望您能借我二十艘船，每艘船要有三十名士兵，船上都要用青色布做帳幕。各紮一千多個草束，分別擺在船的兩邊。','Y','','','望子敬借我二十隻船，每船要軍士三十人，船上皆用青布為幔，各束草千餘個，分佈兩邊。'],
+['孔明','我自有妙用。第三天保證有十萬枝箭。只是不能再讓公瑾知道了；如果讓他知道，我的計謀就要失敗。','Y','','','吾別有妙用。第三日包管有十萬枝箭。只不可又教公瑾得知；若彼知之，吾計敗矣。'],
+['魯肅','（船、布幔、草束……卻不要造箭的材料。他到底想做甚麼？）','F','thought']],
+post:[
+['','魯肅答應，可是卻不明白他的用意，回營報告周瑜時，果真沒提起借船的事。','Y','narr','','肅允諾，卻不解其意，回報周瑜，果然不提起借船之事'],
+['魯肅','孔明並不用箭竹、翎毛、膠、漆等東西，自然有他的辦法。','Y','','','只言孔明並不用箭竹、翎毛、膠漆等物，自有道理。'],
+['周瑜','姑且看他三天以後，拿什麼來答覆我！','Y','','','且看他三日後如何回覆我！'],
+['說書人','看官，這一回魯肅守住了秘密。他不明白孔明的用意，卻願意相助——讀者也和魯肅一樣，越看越想知道答案。','F']]},
+{pre:[
+['','再說魯肅私下派遣了二十艘輕快的船隻，每艘船上各有三十餘人，以及布幔、草束等東西，全都準備齊全，等候孔明調度應用。','Y','narr','','卻說魯肅私自撥輕快船二十隻，各船三十餘人，並布幔束草等物，盡皆齊備，候孔明調用。'],
+['','第一天，卻不見孔明有任何行動；第二天，也是不見行動。','Y','narr','','第一日卻不見孔明動靜；第二日亦只不動。'],
+['魯肅','（兩天了，一枝箭也沒造。到了第三天，他要拿甚麼交給都督？）','F','thought'],
+['','到了第三天的四更時分，孔明暗中邀請魯肅到船上來。','Y','narr','','至第三日四更時分，孔明密請魯肅到船中。'],
+['魯肅','您召喚我來有何用意？','Y','','','公召我來何意？'],
+['孔明','特地請您來，一同前往取箭。','Y','','','特請子敬同往取箭。'],
+['魯肅','到哪裡去取？','Y','','','何處去取？'],
+['孔明','您不要問，跟我前往就會知道。','Y','','','子敬休問，前去便見。']],
+post:[
+['','於是就下令將二十艘船，用長繩相互連接著，直向北岸駛去。','Y','narr','','遂命將二十隻船，用長索相連，逕望北岸進發。'],
+['','這夜滿天大霧，在長江江面上，霧氣更濃，即使面對著面也看不見。','Y','narr','','是夜大霧漫天，長江之中，霧氣更甚，對面不相見。'],
+['','孔明催促著船隻前進，果然是好大霧！','Y','narr','','孔明促舟前進，果然是好大霧！'],
+['說書人','看官，北岸是誰的地盤？正是曹操的大營！孔明不去造箭，反而帶船直闖敵陣——這便是第三個懸念。','F']]},
+{pre:[
+['','就在夜裡五更的時候，船隻已駛近曹操的水軍營寨。','Y','narr','','當夜五更時候，船已近曹操水寨。'],
+['','孔明下令把船頭朝西船尾朝東，一字排開，就在船上擊鼓大喊。','Y','narr','','孔明教把船隻頭西尾東，一帶擺開，就船上擂鼓吶喊。'],
+['軍士','咚——咚——咚！殺啊——！','F'],
+['魯肅','如果曹兵蜂擁而出，那該怎麼辦？','Y','','','倘曹兵齊出，如之奈何？']],
+post:[
+['孔明','我想曹操在濃霧中，一定不敢出兵。我們只管喝酒作樂，等到霧散了就回去。','Y','','','吾料曹操於重霧中必不敢出。吾等只顧酌酒取樂，待霧散便回。'],
+['魯肅','（喝酒？在曹營門口喝酒？……可是他笑得那麼篤定。）','F','thought'],
+['說書人','看官留意：同一條船上，魯肅「驚曰」，孔明「笑曰」。一驚一笑，孔明的從容便更顯眼了。','F']]},
+{pre:[
+['','再說曹操營寨中，聽到擊鼓吶喊的聲音，毛玠和于禁二人急忙飛快地回報曹操。','Y','narr','','卻說曹操寨中，聽得擂鼓吶喊，毛玠、于禁二人慌忙飛報曹操。'],
+['毛玠','丞相！江上鼓聲震天，南軍殺到寨前了！','F'],
+['于禁','霧太濃了，根本看不清有多少船！','F']],
+post:[
+['曹操','濃霧迷漫江面，敵軍突然前來，一定會有埋伏，千萬不可以輕舉妄動。可以派遣水軍的弓箭手，用亂箭去射殺他們。','Y','','','重霧迷江，彼軍忽至，必有埋伏，切不可輕動。可撥水軍弓弩手亂箭射之。'],
+['','又派人前往岸上的軍營中，召喚張遼和徐晃各率領了弓箭手三千人，急速前往江邊幫助水軍射箭。','Y','narr','','又差人往旱寨內喚張遼、徐晃各帶弓弩軍三千，火速到江邊助射。'],
+['','等到命令一下達，毛玠和于禁因為害怕南軍搶攻水軍營寨，已經先派了弓箭手在寨前射箭。','Y','narr','','比及號令到來，毛玠、于禁怕南軍搶入水寨，已差弓弩手在寨前放箭'],
+['','一會兒，陸軍營寨中的弓箭手也到了，總共約有一萬多人，全都向江面射箭，箭就像雨點一般射出。','Y','narr','','少頃，旱寨內弓弩手亦到，約一萬餘人，盡皆向江中放箭：箭如雨發。'],
+['','孔明下令把船隻調個方向，使船頭朝東船尾朝西，靠近水軍營寨以接受射來的箭，並同時擊鼓大喊。','Y','narr','','孔明教把船弔回，頭東尾西，逼近水寨受箭，一面擂鼓吶喊。'],
+['','等到太陽高升濃霧散去時，孔明下令調轉船隻急速回航。二十艘船兩邊的草束上，都插滿了箭枝。','Y','narr','','待至日高霧散，孔明令收船急回。二十隻船兩邊束草上，排滿箭枝。'],
+['軍士','謝謝曹丞相的箭！','Y','','','謝丞相箭！'],
+['','等到曹軍營寨中，報告給曹操知道時，孔明的船隊因為船輕而且水流急速，早已駛回了二十餘里，曹軍追趕不上。','Y','narr','','比及曹軍寨內報知曹操時，這裏船輕水急，已放回二十餘里，追之不及。'],
+['','曹操悔恨不止。','Y','narr','','曹操懊悔不已。'],
+['說書人','看官，曹操小心謹慎，偏偏正中孔明下懷——孔明早算準了他在大霧中「必不敢出」。','F']]},
+{pre:[
+['','再說孔明回到船艙中，告訴魯肅說：','Y','narr','','卻說孔明回船謂魯肅曰'],
+['孔明','每艘船上約有五、六千枝箭，無需耗費東吳些微的力量，已經得到了十萬多枝箭。明天就拿來射殺曹軍，豈不是很方便嗎？','Y','','','每船上箭約五六千矣。不費江東半分之力，已得十萬餘箭。明日即將來射曹軍，卻不甚便？'],
+['魯肅','先生真是神人啊！怎麼知道今天會有如此大的霧氣？','Y','','','先生真神人也！何以知今日如此大霧？']],
+post:[
+['孔明','當將領的如果不通曉天文、不熟識地利、不知道術數、不曉得占卜、不觀看兵力部署的圖式、不明曉兵勢，這樣的將領是庸才。','Y','','','為將而不通天文，不識地利，不知奇門，不曉陰陽，不看陣圖，不明兵勢，是庸才也。'],
+['孔明','我在三天前就已經算定今天會有大霧，所以敢承擔三天的期限。','Y','','','亮於三日前已算定今日有大霧，因此敢任三日之限。'],
+['孔明','周瑜教我十天完工，工人材料，都不能運用自如，不是明擺著把這一樁不相干的罪名加到我頭上，要殺我。','Y','','','公謹教我十日完辦，工匠料物，都不應手，將這一件風流罪過，明白要殺我'],
+['孔明','我的命運是和天聯繫在一起的，周瑜怎麼能害得到我呢！','Y','','','我命繫於天，公瑾焉能害我哉！'],
+['','魯肅非常佩服。','Y','narr','','魯肅拜服。'],
+['說書人','看官，三個懸念到此全部解開：周瑜的「理由」是軍令狀；十萬枝箭向曹操「借」來；去處正是曹營——全在孔明算計之中。','F']]},
+{pre:[
+['','船隊到岸時，周瑜已差遣五百名士兵在江邊等候搬箭。','Y','narr','','船到岸時，周瑜已差五百軍在江邊等候搬箭。'],
+['軍士','都督有令，我等前來搬箭！……咦，船上哪來這麼多箭？','F'],
+['','孔明要他們到船上去拿，大約取得十萬多枝箭，全部搬到周瑜的營帳裡去繳納。','Y','narr','','孔明教於船上取之，可得十餘萬枝。都搬入中軍帳交納。'],
+['','魯肅進帳拜見周瑜，詳細說明取箭的經過。','Y','narr','','魯肅入見周瑜，備說孔明取箭之事。'],
+['周瑜','孔明的神妙計謀，我比不上他啊！','Y','','','孔明神機妙算，吾不如也！']],
+post:[
+['說書人','看官，周瑜本是江東數一數二的聰明人。連他也只能嘆一句「吾不如也」，孔明的神機妙算便更見高明——這叫「正襯」。','F'],
+['說書人','這一回，寫孔明遭周瑜設計陷害，最後成功向曹軍「借箭」，表現孔明的神機妙算，也寫出周瑜的陰險。','F'],
+['說書人','欲知後事如何，且聽下回分解！','F']]}];
+// 走近沒有本段對白的角色時的補白（合理發揮）。
+const AMBIENT={
+'1|軍政司':['軍政司','（軍令狀已當面收妥，白紙黑字，誰也賴不掉。）','F','thought'],
+'1|魯肅':['魯肅','（三日造十萬枝箭？這不是自尋死路嗎……）','F','thought'],
+'3|軍士':['軍士','二十隻船都用長繩連好了，草束也紮滿兩邊。只是……深夜開船，到底要去哪裏？','F'],
+'5|張遼':['張遼','末將奉丞相之命，帶弓弩手三千前來助射！','F'],
+'5|徐晃':['徐晃','霧裏看不見人影，只管往鼓聲處放箭！','F'],
+'6|軍士':['軍士','船身兩邊插滿了箭，像兩隻大刺蝟！','F'],
+'7|周瑜':['周瑜','（十萬枝箭……他竟然真的辦到了。）','F','thought']};
+// 說書人：走近按 C，給你這一段的提示（作答前不透露答案）。
+const TELLER=[
+{pre:'看官，這是全篇第1段，也就是「開端」：交代人物和矛盾。留意孔明為甚麼要向周瑜「賀喜」，以及魯肅聽了有甚麼反應。',post:'開端交代了矛盾：孔明看穿反間計，周瑜因妒忌而決意殺他。還留下一個懸念——周瑜要用甚麼理由殺孔明？'},
+{pre:'第2段進入「發展」。周瑜問「當以何兵器為先」，為甚麼要問一條人人都懂的問題？想一想他的用意。',post:'周瑜的理由就是軍令狀，又暗中吩咐軍匠拖延。第二個懸念來了：三天怎樣得十萬枝箭？'},
+{pre:'第3段仍是「發展」。孔明借的不是造箭材料，而是船、布幔和草束——記住這些東西，後面用得着。',post:'魯肅這次替孔明保密了。比較第1段，他的做法有甚麼不同？'},
+{pre:'第4段是「發展」的最後一段。前兩日孔明一動不動，第三日四更才請魯肅上船。作者為甚麼要這樣安排？',post:'「是夜大霧漫天……對面不相見」：這是全景式的場面描寫。船隊正駛向北岸——曹操的地盤。'},
+{pre:'第5段進入「高潮」。比較魯肅和孔明面對曹營時的反應：一個驚，一個笑。',post:'一驚一笑，就是反襯。'},
+{pre:'第6段鏡頭轉到曹營，仍是「高潮」。代入曹操想一想：大霧之中聽見鼓聲，你最擔心的是甚麼？',post:'船「頭西尾東」受箭後，又「頭東尾西」受箭：兩邊草束都插滿箭，最後順着東流的江水撤退。'},
+{pre:'第7段是「結局」。所有懸念都要在這裏解開——孔明靠甚麼借到十萬枝箭？',post:'孔明通天文、識地利，早算定大霧；他也看穿周瑜「明白要殺我」。'},
+{pre:'第8段是「結局」的最後一段。周瑜最後說了甚麼？這句話對塑造孔明的形象有甚麼作用？',post:'以聰明的周瑜襯托更聰明的孔明，就是正襯。全篇情節：開端第1段、發展第2至4段、高潮第5至6段、結局第7至8段。'}];
+/*SCRIPT_END*/
+
+/*MOTIVES_START*/
+// 話外之意：關鍵話語的「處境 → 話語意思 → 說話背後的目的 → 形象」，屬文本解讀。
+// s：段落索引（0＝第1段）；m：所附對白（語譯原句）的片段，用來在劇本中定位；yuan：原文。
+const MOTIVES=[
+{id:'m01',s:0,m:'就是我也還沒機會向都督賀喜',who:'孔明',yuan:'便是亮亦未與都督賀喜。',situ:'周瑜派魯肅來試探，看孔明是否識破反間計。',mean:'我也還沒向都督道賀呢。',motive:'不等魯肅開口，先以「賀喜」點破：周瑜的計謀和試探，他全都看穿了。',image:'機智過人、洞悉人心',tech:'語言描寫'},
+{id:'m02',s:0,m:'希望子敬在公瑾面前，不要說我預先知道這件事',who:'孔明',yuan:'望子敬在公瑾面前勿言亮先知此事。恐公瑾心懷妒忌，又要尋事害亮。',situ:'孔明剛向魯肅說穿反間計，魯肅正要回去覆命。',mean:'請魯肅不要告訴周瑜，自己早已知道此事。',motive:'深知周瑜善妒，盡量避免觸怒他，以免招來殺身之禍、壞了聯軍抗曹的大事。',image:'低調謹慎',tech:'語言描寫'},
+{id:'m03',s:0,m:'這個人絕不能讓他活著',who:'周瑜',yuan:'此人決不可留！吾決意斬之！',situ:'周瑜得知自己的反間計被孔明看穿。',mean:'孔明不能留，一定要殺了他。',motive:'妒忌孔明的聰明才智勝過自己，因而起了殺機。',image:'心胸狹窄',tech:'語言描寫'},
+{id:'m04',s:0,m:'如果殺了孔明，反而會被曹操所恥笑',who:'魯肅',yuan:'若殺孔明，卻被曹操笑也。',situ:'周瑜決意要殺孔明。',mean:'殺了孔明，會被曹操取笑。（「卻被曹操笑也」是被動句）',motive:'從大局出發勸阻周瑜：大敵當前卻殺盟友，只會令曹操得益。',image:'忠厚、顧全大局',tech:'語言描寫'},
+{id:'m05',s:1,m:'應該使用哪種兵器最為優先',who:'周瑜',yuan:'即日將與曹軍交戰，水路交兵，當以何兵器為先？',situ:'周瑜在眾將面前請孔明議事。',mean:'問水戰該以哪種兵器為先。',motive:'明知答案是弓箭，故意引孔明說出來，好順理成章請他造箭，令他落入圈套。',image:'工於心計',tech:'語言描寫'},
+{id:'m06',s:1,m:'軍隊中可沒有戲謔的言辭',who:'周瑜',yuan:'軍中無戲言。',situ:'孔明說只需三日便可交箭。',mean:'軍隊裏說過的話不能當玩笑。',motive:'步步進逼，要孔明把話說死、立下軍令狀，日後便可名正言順治他的罪。',image:'陰險',tech:'語言描寫'},
+{id:'m07',s:1,m:'我願意立下軍令狀',who:'孔明',yuan:'怎敢戲都督！願納軍令狀：三日不辦，甘當重罰。',situ:'周瑜步步進逼，暗藏殺機。',mean:'不敢說笑，願立軍令狀，三日辦不到便受重罰。',motive:'明知是圈套，仍主動立狀，表示自己胸有成竹，也令周瑜放鬆戒心。',image:'自信、冷靜',tech:'語言描寫'},
+{id:'m08',s:1,m:'我只要吩咐所有軍匠，要他們故意拖延',who:'周瑜',yuan:'我只分付軍匠人等，教他故意遲延，凡應用物件，都不與齊備。如此，必然誤了日期。那時定罪，有何理說？',situ:'孔明立狀後離去，魯肅懷疑孔明有詐。',mean:'吩咐工匠故意拖延、不給材料，孔明必然誤期，到時便可定罪。',motive:'暗中刁難孔明，確保他誤期受罰，借軍令狀「正大光明」地殺他。',image:'陰險毒辣',tech:'語言描寫'},
+{id:'m09',s:3,m:'您不要問，跟我前往就會知道',who:'孔明',yuan:'子敬休問，前去便見。',situ:'第三日四更，魯肅問往哪裏取箭。',mean:'不必多問，去了便知道。',motive:'保守秘密，以免計劃外泄；作者也藉此設置懸念，吸引讀者追看。',image:'胸有成竹',tech:'語言描寫、設置懸念'},
+{id:'m10',s:4,m:'我想曹操在濃霧中，一定不敢出兵',who:'孔明',yuan:'吾料曹操於重霧中必不敢出。吾等只顧酌酒取樂，待霧散便回。',situ:'船隊在曹營外擂鼓吶喊，魯肅大驚。',mean:'曹操在濃霧中不敢出兵，我們喝酒等霧散便回去。',motive:'安定魯肅，也顯示他早已摸透曹操多疑謹慎的性格。',image:'料事如神、從容自信',tech:'語言描寫、反襯'},
+{id:'m11',s:5,m:'謝謝曹丞相的箭',who:'軍士（奉孔明之令）',yuan:'謝丞相箭！',situ:'船上插滿箭枝，日高霧散，船隊急回。',mean:'向曹操道謝送箭。',motive:'明為道謝，實為嘲弄：揭穿「借箭」之計，打擊曹軍士氣，也盡顯孔明的機智。',image:'機智、從容',tech:'語言描寫'},
+{id:'m12',s:6,m:'我的命運是和天聯繫在一起的',who:'孔明',yuan:'我命繫於天，公瑾焉能害我哉！',situ:'借箭成功，孔明向魯肅解說原委。',mean:'我的性命由上天決定，周瑜怎能害得了我！',motive:'點明自己早已看穿周瑜「明白要殺我」的詭計，也流露對自己計謀的十足信心。',image:'自信、神機妙算',tech:'語言描寫'},
+{id:'m13',s:7,m:'孔明的神妙計謀，我比不上他啊',who:'周瑜',yuan:'孔明神機妙算，吾不如也！',situ:'周瑜得知孔明借箭的經過。',mean:'孔明的計謀神妙，我比不上他。',motive:'設局失敗，不得不承認孔明勝過自己；作者藉此以周瑜正襯孔明。',image:'（正襯）孔明足智多謀',tech:'語言描寫、正襯'}];
+/*MOTIVES_END*/
+
+/*CARDS_START*/
+// 人物名鑑卡：版面參考歷史卡牌遊戲（原創設計）。能力值 st：[統,武,智]；計略句 yuan 為原文；fiction：課文沒有的遊戲角色。
+const CARDS=[
+{who:'孔明',k:'kongming',fac:'蜀',role:'劉備軍師（姓諸葛，名亮，字孔明）',star:5,st:[8,3,10],sk:'草船借箭',yuan:'吾料曹操於重霧中必不敢出。',tags:['神機妙算','從容自信','低調謹慎'],bio:'劉備的軍師，到江東協助孫權抗曹。識破周瑜的反間計後遭周瑜忌恨；三日之內，以草船向曹軍「借」得十萬餘箭。'},
+{who:'周瑜',k:'zhouyu',fac:'吳',role:'東吳大都督（字公瑾）',star:5,st:[9,7,9],sk:'軍令之狀',yuan:'吾自有公道斬之，教他死而無怨。',tags:['足智多謀','心胸狹窄','陰險毒辣'],bio:'孫權麾下大都督。以反間計令曹操誤殺蔡瑁、張允；忌恨孔明，以造箭為名設局，最後自歎「孔明神機妙算，吾不如也」。'},
+{who:'魯肅',k:'lusu',fac:'吳',role:'東吳謀士（字子敬）',star:4,st:[6,4,7],sk:'私撥輕舟',yuan:'若殺孔明，卻被曹操笑也。',tags:['老實忠厚','顧全大局','謹小慎微'],bio:'周瑜與孔明之間的傳話人。先是「只得實說」，令周瑜起殺機；後來替孔明保密，私自撥船相助，最後對孔明「拜服」。'},
+{who:'曹操',k:'caocao',fac:'曹',role:'漢丞相',star:5,st:[10,7,9],sk:'亂箭射之',yuan:'重霧迷江，彼軍忽至，必有埋伏，切不可輕動。',tags:['小心謹慎','多疑'],bio:'率大軍南下，駐紮長江北岸。誤殺蔡瑁、張允後，改用毛玠、于禁為水軍都督；大霧中不敢出兵，只令亂箭射之，反送孔明十萬餘箭。'},
+{who:'毛玠',k:'maojie',fac:'曹',role:'曹軍水軍都督',star:2,st:[5,4,5],sk:'慌忙飛報',yuan:'毛玠、于禁二人慌忙飛報曹操。',tags:['慌張'],bio:'蔡瑁、張允死後，與于禁一同任水軍都督。孔明說「這兩個手裏，好歹送了水軍性命」。'},
+{who:'于禁',k:'yujin',fac:'曹',role:'曹軍水軍都督',star:3,st:[7,7,5],sk:'寨前放箭',yuan:'毛玠、于禁怕南軍搶入水寨，已差弓弩手在寨前放箭。',tags:['謹慎防守'],bio:'與毛玠同任水軍都督。號令未到，已怕南軍搶入水寨，先派弓弩手在寨前放箭。'},
+{who:'張遼',k:'zhangliao',fac:'曹',role:'曹軍大將',star:4,st:[8,9,6],sk:'旱寨助射',yuan:'又差人往旱寨內喚張遼、徐晃各帶弓弩軍三千，火速到江邊助射。',tags:['奉命助射'],bio:'曹操的大將。奉命從陸上營寨帶弓弩軍三千，火速到江邊助射。'},
+{who:'徐晃',k:'xuhuang',fac:'曹',role:'曹軍大將',star:3,st:[7,8,5],sk:'弓弩三千',yuan:'又差人往旱寨內喚張遼、徐晃各帶弓弩軍三千，火速到江邊助射。',tags:['奉命助射'],bio:'曹操的大將。與張遼一同率弓弩手到江邊放箭，「箭如雨發」。'},
+{who:'軍政司',k:'junzhengsi',fac:'吳',role:'掌管軍中文書的官員',star:1,st:[2,1,4],sk:'當面取書',yuan:'瑜大喜，喚軍政司當面取了文書。',tags:['見證軍令狀'],bio:'周瑜喚他當面收下孔明的軍令狀——白紙黑字，成了周瑜「正大光明」殺孔明的理由。'},
+{who:'軍士',k:'junshi',fac:'吳',role:'借箭船上的軍士',star:1,st:[2,4,2],sk:'謝丞相箭',yuan:'孔明令各船上軍士齊聲叫曰：「謝丞相箭！」',tags:['齊聲吶喊'],bio:'魯肅撥給孔明的二十隻船，每船三十餘人。他們擂鼓吶喊，最後齊聲高叫「謝丞相箭」。'},
+{who:'說書人',k:'shuoshuren',fac:'書',role:'茶館裏的說書先生',star:2,st:[1,1,8],sk:'且聽下回',yuan:'卻說魯肅領了周瑜言語，逕來舟中相探孔明。',tags:['遊戲角色','章回小說'],fiction:true,bio:'章回小說源於宋元說書藝人的「話本」：說書人常稱聽眾為「看官」，以「卻說」轉換場景，以「且聽下回分解」作結。此卡為遊戲角色。'}];
+/*CARDS_END*/
+
+/*WORKSHEET_START*/
+// 《孔明借箭》分層工作紙（甲卷）：題目次序及空格依學校工作紙；need：完成該段（段落索引）後解鎖。
+// parts：文字或空格 {o:選項, a:正確選項索引}。
+const WORKSHEET=[
+{no:'一',title:'情節發展',q:'試把課文內容劃分為開端、發展、高潮和結局四個部分，並完成下表。',items:[
+{id:'p1',label:'開端',need:0,parts:['第1段：孔明洞悉周瑜的反間計，周瑜忌恨孔明，決意殺他。']},
+{id:'p2',label:'發展',need:3,parts:['第2至',{o:['3','4','5'],a:1},'段：',{o:['魯肅','周瑜','曹操'],a:1},'設下圈套，孔明承諾',{o:['十日後交出十萬枝箭','三日後備好十萬箭','三日後擊退曹軍'],a:1},'，之後孔明向魯肅借用船和其他物資而不提用法。至第三天，孔明在四更時邀請魯肅出發',{o:['造箭','借船','取箭'],a:2},'。']},
+{id:'p3',label:'高潮',need:5,parts:['第',{o:['4','5','6'],a:1},'至',{o:['5','6','7'],a:1},'段：孔明把船駛近',{o:['曹操水寨','周瑜大營','魯肅府中'],a:0},'，曹軍因天黑霧濃恐有',{o:['伏兵','火攻','內應'],a:0},'，故只',{o:['射箭','出兵','擂鼓'],a:0},'防守。孔明成功借箭回營。']},
+{id:'p4',label:'結局',need:7,parts:['第',{o:['6','7','8'],a:1},'至',{o:['7','8','9'],a:1},'段：孔明向',{o:['周瑜','曹操','魯肅'],a:2},'解說「借箭」的策略。孔明借箭成功，周瑜自歎',{o:['才智','武藝','兵力'],a:0},'不如孔明。']}]},
+{no:'二',title:'懸念',q:'作者在文中設置不少懸念，設置懸念有甚麼好處？',items:[
+{id:'s1',label:'懸念①',need:0,parts:['周瑜說「子敬休問，來日便見」：讀者想知道',{o:['周瑜會用甚麼理由殺孔明','孔明怎樣造箭','孔明往哪裏取箭'],a:0},'。']},
+{id:'s2',label:'懸念②',need:1,parts:['孔明只要三日便交十萬枝箭，並立軍令狀：讀者想知道',{o:['周瑜會否寬限','孔明用甚麼辦法在短時間內得到十萬枝箭','曹操何時進攻'],a:1},'。']},
+{id:'s3',label:'懸念③',need:3,parts:['孔明說「子敬休問，前去便見」：讀者想知道',{o:['孔明為何不信任魯肅','孔明究竟往哪裏、向誰取箭','魯肅會否告密'],a:1},'。']},
+{id:'s4',label:'好處',need:3,parts:['設置懸念可以使情節',{o:['平鋪直敘','曲折生動','簡單易明'],a:1},'，',{o:['吸引讀者追看下去','讓讀者一早猜到結局','減少出場人物'],a:0},'。']}]},
+{no:'三',title:'襯托',q:'試分析作者如何藉周瑜襯托出孔明的形象。',items:[
+{id:'c1',label:'分析',need:7,parts:['以',{o:['魯肅','周瑜','曹操'],a:1},'襯托孔明的足智多謀。周瑜想出借',{o:['造箭','借船','議事'],a:0},'一事為藉口除掉孔明，他自以為計謀必能得逞，但原來孔明早已',{o:['贊成','識破','忽略'],a:1},'他的計謀，並輕鬆化解危機。這是以周瑜的',{o:['愚蠢','勇猛','聰明'],a:2},'襯托出孔明的足智多謀，連聰明的周瑜也只能甘拜下風。']},
+{id:'c2',label:'延伸',need:7,parts:['以聰明的周瑜襯托更聰明的孔明，屬',{o:['正襯','反襯'],a:0},'；以魯肅的驚慌襯托孔明的從容，屬',{o:['正襯','反襯'],a:1},'。']}]},
+{no:'四',title:'對白與性格',q:'作者善用語言突出周瑜和孔明的形象，試根據以下的對白分析他們的性格特徵。',items:[
+{id:'d1',label:'周瑜（第1段）',quote:'此人決不可留！吾決意斬之！',need:0,parts:['周瑜因',{o:['欣賞','妒忌','害怕'],a:1},'孔明的聰明才智而起殺機。性格特徵：',{o:['胸襟廣闊','心胸狹窄','膽小怕事'],a:1}]},
+{id:'d2',label:'周瑜（第2段）',quote:'我只分付軍匠人等，教他故意遲延，凡應用物件，都不與齊備。如此，必然誤了日期。那時定罪，有何理說？',need:1,parts:['周瑜有心',{o:['刁難','幫助','試探'],a:0},'孔明。性格特徵：',{o:['光明磊落','優柔寡斷','陰險毒辣'],a:2}]},
+{id:'d3',label:'孔明（第1段）',quote:'望子敬在公瑾面前勿言亮先知此事。恐公瑾心懷妒忌，又要尋事害亮。',need:0,parts:['諸葛亮深知周瑜',{o:['善妒','多疑','魯莽'],a:0},'，所以盡量避免',{o:['討好','觸怒','欺騙'],a:1},'周瑜，以免壞了大事。性格特徵：',{o:['驕傲自大','膽小怕事','低調謹慎'],a:2}]},
+{id:'d4',label:'孔明（第2段）',quote:'怎敢戲都督！願納軍令狀：三日不辦，甘當重罰。',need:1,parts:['孔明能在短時間內，定下借箭的計謀和部署。性格特徵：',{o:['自信、冷靜','魯莽衝動','猶豫不決'],a:0}]}]},
+{no:'五',title:'主旨',q:'歸納本文的主旨。',items:[
+{id:'z1',label:'主旨',need:7,parts:['敍述孔明遭',{o:['曹操','周瑜','魯肅'],a:1},'設計陷害，至最後成功向',{o:['孫權','周瑜','曹操'],a:2},'軍隊「借箭」的經過，藉此表現孔明的',{o:['神機妙算','勇武過人','忠厚老實'],a:0},'和周瑜的',{o:['寬厚','陰險','膽怯'],a:1},'。']}]}];
+/*WORKSHEET_END*/
+
+const PARAS=[{"y":"卻說魯肅領了周瑜言語，逕來舟中相探孔明。孔明接入小舟對坐。肅曰：「連日措辦軍務，有失聽教。」孔明曰：「便是亮亦未與都督賀喜。」肅曰：「何喜？」孔明曰：「公瑾使先生來探亮知也不知，便是這件事可賀喜耳。」諕得魯肅失色問曰：「先生何由知之？」孔明曰：「這條計只好弄蔣幹。曹操雖被一時瞞過，必然便省悟，只是不肯認錯耳。今蔡、張兩人既死，江東無患矣，如何不賀喜！吾聞曹操換毛玠、于禁為水軍都督，則這兩個手裏，好歹送了水軍性命。」魯肅聽了，開口不得，把些言語支吾了半晌，別孔明而回。孔明囑曰：「望子敬在公瑾面前勿言亮先知此事。恐公瑾心懷妒忌，又要尋事害亮。」魯肅應諾而去，回見周瑜，把上項事只得實說了。瑜大驚曰：「此人決不可留！吾決意斬之！」肅勸曰：「若殺孔明，卻被曹操笑也。」瑜曰：「吾自有公道斬之，教他死而無怨。」肅曰：「以何公道斬之？」瑜曰：「子敬休問，來日便見。」","t":"再說魯肅(字子敬，孫權的謀士)奉了周瑜(字公瑾)的命令，直接來到船上探訪孔明。孔明(輔助劉備)將他迎入小船，面對面坐下。魯肅說：「一連幾天忙於籌辦軍務，沒有聽取(您的)教誨(客套話)。」孔明說道：「就是我也還沒機會向都督(周瑜)賀喜。」魯肅說：「賀什麼喜？」孔明說：「公瑾請您來試探我知不知道(周瑜用反間計除去曹軍的蔡瑁和張允的事)，就是這件事值得賀喜呢。」嚇得魯肅變了臉色，問說：「您是怎麼知道的？」孔明說：「這項計謀只可以作弄蔣幹(曹操的幕客)。曹操雖然一時被瞞過了，必定馬上就會覺悟，只是不肯承認錯誤罷了。現在蔡瑁和張允兩人既然死了(曹操因誤信二人私通周瑜而殺死他們)，東吳(孫權的根據地)從此沒有憂患，怎麼不值得賀喜呢？我聽說曹操換上毛玠和于禁(曹操將領)做水軍都督，就在這兩個人手裡，無論如何，總會斷送了水軍的性命。」魯肅聽了，無言以對，敷衍了一段時間，就辭別孔明回去。孔明囑咐說：「希望子敬在公瑾面前，不要說我預先知道這件事。我只怕公瑾心懷妒忌，又要故意找事來害我。」魯肅答應後就離開了，回營謁見周瑜，只好把上述的情形照實說了。周瑜十分吃驚的說：「這個人絕不能讓他活著！我決定要殺了他！」魯肅勸說：「如果殺了孔明，反而會被曹操所恥笑。」周瑜說：「我自有正大光明的理由殺他，讓他死而無怨。」魯肅說：「用什麼正大光明的理由來殺他呢？」周瑜說：「子敬不要多問，將來就會知道。」1 "},{"y":"次日，聚眾將於帳下，教請孔明議事。孔明欣然而至。坐定，瑜問孔明曰：「即日將與曹軍交戰，水路交兵，當以何兵器為先？」孔明曰：「大江之上，以弓箭為先。」瑜曰：「先生之言，甚合愚意。但今軍中正缺箭用，敢煩先生監造十萬枝箭，以為應敵之具。此係公事，先生幸勿推卻。」孔明曰：「都督見委，自當效勞。敢問十萬枝箭，何時要用？」瑜曰：「十日之內，可完辦否？」孔明曰：「操軍即日將至，若候十日，必誤大事。」瑜曰：「先生料幾日可完辦？」孔明曰：「只消三日，便可拜納十萬枝箭。」瑜曰：「軍中無戲言。」孔明曰：「怎敢戲都督！願納軍令狀：三日不辦，甘當重罰。」瑜大喜，喚軍政司當面取了文書，置酒相待曰：「待軍事畢後，自有酬勞。」孔明曰：「今日已不及，來日造起。至第三日，可差五百小軍到江邊搬箭。」飲了數杯，辭去。魯肅曰：「此人莫非詐乎？」瑜曰：「他自送死，非我逼他。今明白對眾要了文書，他便兩脅生翅，也飛不去。我只分付軍匠人等，教他故意遲延，凡應用物件，都不與齊備。如此，必然誤了日期。那時定罪，有何理說？公今可去探他虛實，卻來回報。」","t":"第二天，在兵營召集各個將領，並且派人去請孔明前來商議軍事。孔明很高興地來了。坐好以後，周瑜問孔明說：「近日即將與曹軍作戰，在水路兩軍交戰時，應該使用哪種兵器最為優先？」孔明說：「大江之中，以使用弓箭最為優先。」周瑜說：「您的看法，非常符合我(謙稱)的心意。可是現在軍中正缺箭，麻煩請您監督製造十萬枝箭，做為抗敵的用具。這是公事，希望您不要推辭。」孔明說：「都督委派我任務，自然應該盡力去做。請問這十萬枝箭，什麼時候要用？」周瑜說：「十天之內，能辦得好嗎？」孔明說：「曹操的部隊這幾天就要攻來，如果等上十天，一定會誤了大事。」周瑜說：「您預料幾天能辦好呢？」孔明說：「只需要三天，就可以恭敬地奉上十萬枝箭。」周瑜說：「軍隊中可沒有戲謔的言辭。」孔明說：「豈敢戲弄都督呢？我願意立下軍令狀：如果三天內辦不成，情願接受嚴厲的處罰。」周瑜非常高興，就叫軍政司的人員，當面收下了軍令狀，並擺下酒宴款待孔明，說：「等到任務結束後，自然會酬答您的功勞。」孔明說：「今天已經來不及了，明天開始造箭。到第三天時，可以差遣五百名小兵到江邊來搬箭。」孔明喝了幾杯，就告辭回去了。魯肅說：「這個人莫不是在耍詐吧？」周瑜說：「他自己要來送死，又不是我去逼他。今天他當著眾人的面，明明白白地寫下軍令狀，他就是兩隻胳臂長了翅膀，也飛不走的。我只要吩咐所有軍匠，要他們故意拖延，一切應用物品都不幫他準備齊全。這麼一來，一定會誤了期限。到那時候再來判定他的罪刑，他還有什麼理由可說？您現在去探聽一下他的真實情況，再來回報。」2 "},{"y":"肅領命來見孔明。孔明曰：「吾曾告子敬，休對公瑾說，他必要害我。不想子敬不肯為我隱諱，今日果然又弄出事來。三日內如何造得十萬箭？子敬只得救我！」肅曰：「公自取其禍，我如何救得你？」孔明曰：「望子敬借我二十隻船，每船要軍士三十人，船上皆用青布為幔，各束草千餘個，分佈兩邊。吾別有妙用。第三日包管有十萬枝箭。只不可又教公瑾得知；若彼知之，吾計敗矣。」肅允諾，卻不解其意，回報周瑜，果然不提起借船之事；只言孔明並不用箭竹、翎毛、膠漆等物，自有道理。瑜大疑曰：「且看他三日後如何回覆我！」","t":"魯肅奉命前來探訪孔明。孔明說：「我曾經告訴您，不要對公瑾說，他一定會來謀害我的。不料您卻不肯為我保密，今天果真惹出禍來了。三天之內，怎麼能造得出十萬枝箭呢？只好求您救我了！」魯肅說：「你自己惹來的禍，教我如何救你呢？」孔明說：「希望您能借我二十艘船，每艘船要有三十名士兵，船上都要用青色布做帳幕。各紮一千多個草束，分別擺在船的兩邊。我自有妙用。第三天保證有十萬枝箭。只是不能再讓公瑾知道了；如果讓他知道，我的計謀就要失敗。」魯肅答應，可是卻不明白他的用意，回營報告周瑜時，果真沒提起借船的事；只說孔明並不用箭竹、翎毛、膠、漆等東西，自然有他的辦法。周瑜非常疑惑地說：「姑且看他三天以後，拿什麼來答覆我！」"},{"y":"卻說魯肅私自撥輕快船二十隻，各船三十餘人，並布幔束草等物，盡皆齊備，候孔明調用。第一日卻不見孔明動靜；第二日亦只不動。至第三日四更時分，孔明密請魯肅到船中。肅問曰：「公召我來何意？」孔明曰：「特請子敬同往取箭。」肅曰：「何處去取？」孔明曰：「子敬休問，前去便見。」遂命將二十隻船，用長索相連，逕望北岸進發。是夜大霧漫天，長江之中，霧氣更甚，對面不相見。孔明促舟前進，果然是好大霧！","t":"再說魯肅私下派遣了二十艘輕快的船隻，每艘船上各有三十餘人，以及布幔、草束等東西，全都準備齊全，等候孔明調度應用。第一天，卻不見孔明有任何行動；第二天，也是不見行動。到了第三天的四更時分，孔明暗中邀請魯肅到船上來。魯肅問說：「您召喚我來有何用意？」孔明說：「特地請您來，一同前往取箭。」魯肅說：「到哪裡去取？」孔明說：「您不要問，跟我前往就會知道。」於是就下令將二十艘船，用長繩相互連接著，直向北岸駛去。這夜滿天大霧，在長江江面上，霧氣更濃，即使面對著面也看不見。孔明催促著船隻前進，果然是好大霧！3 "},{"y":"當夜五更時候，船已近曹操水寨。孔明教把船隻頭西尾東，一帶擺開，就船上擂鼓吶喊。魯肅驚曰：「倘曹兵齊出，如之奈何？」孔明笑曰：「吾料曹操於重霧中必不敢出。吾等只顧酌酒取樂，待霧散便回。」","t":"就在夜裡五更的時候，船隻已駛近曹操的水軍營寨。孔明下令把船頭朝西船尾朝東，一字排開，就在船上擊鼓大喊。魯肅驚慌地說：「如果曹兵蜂擁而出，那該怎麼辦？」孔明笑著說：「我想曹操在濃霧中，一定不敢出兵。我們只管喝酒作樂，等到霧散了就回去。」"},{"y":"卻說曹操寨中，聽得擂鼓吶喊，毛玠、于禁二人慌忙飛報曹操。操傳令曰：「重霧迷江，彼軍忽至，必有埋伏，切不可輕動。可撥水軍弓弩手亂箭射之。」又差人往旱寨內喚張遼、徐晃各帶弓弩軍三千，火速到江邊助射。比及號令到來，毛玠、于禁怕南軍搶入水寨，已差弓弩手在寨前放箭；少頃，旱寨內弓弩手亦到，約一萬餘人，盡皆向江中放箭：箭如雨發。孔明教把船弔回，頭東尾西，逼近水寨受箭，一面擂鼓吶喊。待至日高霧散，孔明令收船急回。二十隻船兩邊束草上，排滿箭枝。孔明令各船上軍士齊聲叫曰：「謝丞相箭！」比及曹軍寨內報知曹操時，這裏船輕水急，已放回二十餘里，追之不及。曹操懊悔不已。","t":"再說曹操營寨中，聽到擊鼓吶喊的聲音，毛玠和于禁二人急忙飛快地回報曹操。曹操傳下命令說：「濃霧迷漫江面，敵軍突然前來，一定會有埋伏，千萬不可以輕舉妄動。可以派遣水軍的弓箭手，用亂箭去射殺他們。」又派人前往岸上的軍營中，召喚張遼和徐晃(曹操將領)各率領了弓箭手三千人，急速前往江邊幫助水軍射箭。等到命令一下達，毛玠和于禁因為害怕南軍搶攻水軍營寨，已經先派了弓箭手在寨前射箭。一會兒，陸軍營寨中的弓箭手也到了，總共約有一萬多人，全都向江面射箭，箭就像雨點一般射出。孔明下令把船隻調個方向，使船頭朝東船尾朝西，靠近水軍營寨以接受射來的箭，並同時擊鼓大喊。等到太陽高升濃霧散去時，孔明下令調轉船隻急速回航。二十艘船兩邊的草束上，都插滿了箭枝。孔明下令每艘船上的士兵，同聲齊喊：「謝謝曹丞相的箭！」等到曹軍營寨中，報告給曹操知道時，孔明的船隊因為船輕而且水流急速，早已駛回了二十餘里，曹軍追趕不上。曹操悔恨不止。4 "},{"y":"卻說孔明回船謂魯肅曰：「每船上箭約五六千矣。不費江東半分之力，已得十萬餘箭。明日即將來射曹軍，卻不甚便？」肅曰：「先生真神人也！何以知今日如此大霧？」孔明曰：「為將而不通天文，不識地利，不知奇門，不曉陰陽，不看陣圖，不明兵勢，是庸才也。亮於三日前已算定今日有大霧，因此敢任三日之限。公謹教我十日完辦，工匠料物，都不應手，將這一件風流罪過，明白要殺我；我命繫於天，公瑾焉能害我哉！」魯肅拜服。","t":"再說孔明回到船艙中，告訴魯肅說：「每艘船上約有五、六千枝箭，無需耗費東吳些微的力量，已經得到了十萬多枝箭。明天就拿來射殺曹軍，豈不是很方便嗎？」魯肅說：「先生真是神人啊！怎麼知道今天會有如此大的霧氣？」孔明說：「當將領的如果不通曉天文、不熟識地利、不知道術數、不曉得占卜、不觀看兵力部署的圖式、不明曉兵勢，這樣的將領是庸才。我在三天前就已經算定今天會有大霧，所以敢承擔三天的期限。周瑜教我十天完工，工人材料，都不能運用自如，不是明擺著把這一樁不相干的罪名加到我頭上，要殺我。我的命運是和天聯繫在一起的，周瑜怎麼能害得到我呢！」魯肅非常佩服。"},{"y":"船到岸時，周瑜已差五百軍在江邊等候搬箭。孔明教於船上取之，可得十餘萬枝。都搬入中軍帳交納。魯肅入見周瑜，備說孔明取箭之事。瑜大驚，慨然歎曰：「孔明神機妙算，吾不如也！」","t":"船隊到岸時，周瑜已差遣五百名士兵在江邊等候搬箭。孔明要他們到船上去拿，大約取得十萬多枝箭，全部搬到周瑜的營帳裡去繳納。魯肅進帳拜見周瑜，詳細說明取箭的經過。周瑜大為震驚，感慨地嘆息說：「孔明的神妙計謀，我比不上他啊！」"}];
+let teacherMode=false,teacherSnapshot=null,teacherSaved=false;
+const $=id=>document.getElementById(id),CHAPTERS=['開端','發展','高潮','結局'],KEY='kongming-rpg-v1',PREF_KEY='kongming-rpg-prefs-v1';
+const ENDING_ART={perfect:'',good:'',normal:'',bad:''};
+const COVER_ART='';
+const PORTRAIT={};
+const CARD_ART={};
+const CH_INFO=[
+{no:'開 端',name:'第 1 段',sub:'交代人物與矛盾：孔明看穿反間計，周瑜因妒起了殺機。',en:'THE OPENING'},
+{no:'發 展',name:'第 2 至 4 段',sub:'周瑜設局，孔明立下軍令狀；三日之期，大霧將至。',en:'THE RISING ACTION'},
+{no:'高 潮',name:'第 5 至 6 段',sub:'霧江之上，擂鼓吶喊；曹營萬箭，如雨而下。',en:'THE CLIMAX'},
+{no:'結 局',name:'第 7 至 8 段',sub:'懸念盡解，十萬枝箭交到周瑜帳前。',en:'THE RESOLUTION'}];
+const CAST={
+'孔明':{p:'kongming',crest:'亮',fac:'shu',gear:'guan',sp:'kongming'},'周瑜':{p:'zhouyu',crest:'瑜',fac:'wu',gear:'helmet',sp:'zhouyu'},
+'魯肅':{p:'lusu',crest:'肅',fac:'wu',gear:'guan',sp:'lusu'},'曹操':{p:'caocao',crest:'操',fac:'wei',gear:'crown',sp:'caocao'},
+'毛玠':{p:'maojie',crest:'玠',fac:'wei',gear:'helmet',sp:'weisol'},'于禁':{p:'yujin',crest:'禁',fac:'wei',gear:'helmet',sp:'weisol'},
+'張遼':{p:'zhangliao',crest:'遼',fac:'wei',gear:'helmet',sp:'weigen'},'徐晃':{p:'xuhuang',crest:'晃',fac:'wei',gear:'helmet',sp:'weigen'},
+'軍政司':{p:'junzhengsi',crest:'司',fac:'wu',gear:'guan',sp:'clerk'},'軍士':{p:'junshi',crest:'士',fac:'wu',gear:'helmet',sp:'wusol'},
+'說書人':{p:'shuoshuren',crest:'書',fac:'shu',gear:'knot',sp:'teller'}};
+const BADGES=[{key:'arrows',icon:'箭',name:'草船受箭',desc:'在霧中借得十萬枝箭'},{key:'plot',icon:'卷',name:'情節卷軸',desc:'把八段情節排進開端、發展、高潮、結局'},{key:'wsdone',icon:'紙',name:'工作紙全對',desc:'答對工作紙全部空格'}];
+const MYSTERY=[
+{id:'k1',set:0,solve:1,q:'周瑜要用甚麼「正大光明的理由」殺孔明？',hook:'周瑜只說：「子敬休問，來日便見。」（第1段）',a:'軍令狀。周瑜以造箭為名，逼孔明立下軍令狀，再吩咐軍匠故意拖延，要孔明誤期受罰。（第2段）'},
+{id:'k2',set:1,solve:6,q:'三天之內，孔明怎樣得到十萬枝箭？',hook:'孔明主動把十日減為三日，又立下軍令狀。（第2段）',a:'向曹操「借」。孔明算定第三日有大霧，以束草的船誘曹軍放箭。（第7段）'},
+{id:'k3',set:3,solve:5,q:'孔明往哪裏、向誰取箭？',hook:'孔明只說：「子敬休問，前去便見。」（第4段）',a:'北岸曹操水寨。擂鼓吶喊作勢進攻，曹軍不敢出寨，只向江中放箭。（第5至6段）'}];
+let state={i:0,started:false,answers:{},seen:[],notes:'',finished:false,clues:[],motives:[],ws:{},endings:[]},selected=null,saved=false;
+let prefs={speed:1,auto:true,large:false,yuan:true,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches};
+try{const raw=localStorage.getItem(KEY);if(raw){const s=JSON.parse(raw);if(Number.isInteger(s.i)&&s.i>=0&&s.i<N.length&&s.answers&&Array.isArray(s.seen)){state={...state,...s};saved=true;}}}catch(e){}
+try{const p=JSON.parse(localStorage.getItem(PREF_KEY)||'null');if(p)prefs={...prefs,...p};}catch(e){}
+if(!Array.isArray(state.clues))state.clues=[];if(!Array.isArray(state.motives))state.motives=[];if(!state.ws||typeof state.ws!=='object')state.ws={};if(!Array.isArray(state.endings))state.endings=[];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){if(teacherMode)return;try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){toast('瀏覽器未能儲存進度；可在設定中帶走學習紀錄。');}}
+function savePrefs(){try{localStorage.setItem(PREF_KEY,JSON.stringify(prefs));}catch(e){}}
+function applyPrefs(){document.body.classList.toggle('large',!!prefs.large);document.body.classList.toggle('motion-off',!!prefs.reduced);}
+function toast(t){$('toast').textContent=t;$('toast').classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.add('hidden'),3800)}
+const answered=i=>Object.prototype.hasOwnProperty.call(state.answers,i);
+const reached=i=>teacherMode||answered(i);
+function score(k){return Object.entries(state.answers).filter(([i,a])=>N[i]&&N[i].stat===k&&N[i].a===a).length}
+const STATS=[['wis','情','情節'],['cou','人','人物'],['har','法','手法']];
+const heroOf=i=>i===1?'孔明':i===5?'曹操':'魯肅';
+function rankOf(i){return {孔明:'劉備軍師',曹操:'漢丞相',魯肅:'東吳謀士'}[heroOf(i)];}
+let uid=0;
+function crestSVG(who,c){const id='g'+(++uid),dark=c.fac==='qin'||c.fac==='wei',shu=c.fac==='shu',bg=dark?['#2c3550','#0b0e18']:shu?['#1f5a44','#0a1f17']:['#8e1e17','#2a0c09'],gold=dark?'#c9b27a':'#e6c56c',seal=dark?'#0b0e18':shu?'#1f5a44':'#8e1e17';
+const gear={guan:`<path d="M45 52 L47 30 Q60 22 73 30 L75 52Z"/><path d="M34 41 L86 41" stroke="${gold}" stroke-width="2.5"/>`,
+crown:`<path d="M44 54 L46 34 L74 34 L76 54Z"/><path d="M28 34 L92 34 L90 27 L30 27Z" stroke="${gold}" stroke-width="1.5"/>${[34,42,50,70,78,86].map(x=>`<path d="M${x} 34 V48" stroke="${gold}" stroke-width="1.6"/><circle cx="${x}" cy="49" r="1.8" fill="${gold}"/>`).join('')}`,
+helmet:`<path d="M37 66 Q37 34 60 32 Q83 34 83 66 L83 70 L37 70Z"/><path d="M58 33 Q52 12 68 6 Q62 20 64 33Z" fill="${dark?'#4a5a80':'#c8392c'}"/><path d="M37 60 H83" stroke="${gold}" stroke-width="2"/>`,
+knot:`<circle cx="60" cy="44" r="9"/>`}[c.gear]||'';
+return `<svg viewBox="0 0 120 150" role="img" aria-label="${esc(who)}" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="${id}" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></radialGradient></defs><rect width="120" height="150" fill="url(#${id})"/><text x="60" y="96" text-anchor="middle" font-size="92" font-family="Songti TC,Noto Serif TC,serif" font-weight="900" fill="${gold}" opacity=".16">${esc(c.crest)}</text><g fill="#0b0807" stroke="${gold}" stroke-opacity=".55" stroke-width="1">${gear}<ellipse cx="60" cy="72" rx="19" ry="23"/><path d="M53 90 H67 V108 H53Z"/><path d="M6 150 C12 118 34 104 60 104 C86 104 108 118 114 150Z"/></g><path d="M47 108 L60 130 L73 108" fill="none" stroke="${gold}" stroke-width="2" opacity=".7"/><circle cx="98" cy="22" r="14" fill="${seal}" stroke="${gold}" stroke-width="2"/><text x="98" y="29" text-anchor="middle" font-size="19" font-family="Songti TC,Noto Serif TC,serif" font-weight="900" fill="${gold}">${esc(c.crest)}</text></svg>`;}
+function portraitHTML(who){const c=CAST[who]||{crest:(who||'？')[0],fac:'wu',gear:'guan'};if(c.p&&PORTRAIT[c.p])return `<img src="${PORTRAIT[c.p]}" alt="${esc(who)}">`;return crestSVG(who,c);}
+const facLabel=f=>({shu:'蜀',wu:'吳',wei:'曹'}[f]||'吳');
+
+/* ---------------- 畫面更新 ---------------- */
+function render(){const n=N[state.i];selected=answered(state.i)?state.answers[state.i]:null;
+$('cover').classList.toggle('hidden',state.started);$('stage').classList.toggle('is-title',!state.started);$('resumeBtn').classList.toggle('hidden',!saved);
+$('endingArt').classList.toggle('hidden',!(state.started&&state.finished));
+$('chapterKicker').textContent=!state.started?'第四十六回':state.finished?'下回分解':`${CHAPTERS[n.c]} · 第 ${n.para} 段 · ${state.i+1} / ${N.length}`;
+$('location').textContent=!state.started?'赤壁之戰前夕':state.finished?'且聽下回分解':n.loc;$('locationEn').textContent=!state.started?'THREE KINGDOMS · CHAPTER 46':state.finished?'TO BE CONTINUED':CH_INFO[n.c].en;
+$('progress').innerHTML=N.map((m,i)=>`<i class="pip st${m.c} ${state.seen.includes(i)?'done':''} ${i===state.i&&!state.finished?'now':''}" title="第${m.para}段 · ${CHAPTERS[m.c]} · ${esc(m.title)}"></i>`).join('');
+$('bookCount').textContent=teacherMode?N.length:state.seen.length;syncCounts();
+renderSide();
+if(!state.started)return;if(state.finished){renderEnding();return;}
+$('speaker').textContent=`第 ${n.para} 段 · ${CHAPTERS[n.c]} · ${n.title}`;$('prompt').textContent=n.q;$('translation').classList.add('hidden');$('translateBtn').textContent='原文／語譯';$('replayBtn').classList.remove('hidden');
+$('choices').innerHTML=n.o.map((o,i)=>{const cls=selected===null?'':i===selected?(i===n.a?'answer-match':'answer-different'):i===n.a?'correct-option':'dim';return `<button class="choice ${cls}" data-choice="${i}" ${selected!==null?'disabled':''}><span class="num"><b>${i+1}</b></span><span>${esc(o)}${selected!==null&&(i===selected||i===n.a)?`<small class="answer-indicator">${i===n.a?'✓ 與課文相符':'✕ 與課文不同'}</small>`:''}</span></button>`}).join('');
+$('choices').querySelectorAll('button').forEach(b=>b.onclick=()=>choose(+b.dataset.choice));
+$('feedback').innerHTML=selected===null?`<p class="cmd-hint">走近角色按 <kbd>C</kbd> 聽他說話（說書人會給提示）；「重看對話」回顧本段；「原文／語譯」對照課文；<kbd>E</kbd> 探查線索；數字鍵 <kbd>1</kbd>–<kbd>3</kbd> 或點選作答。</p>`:feedback(n,selected);
+const next=$('nextBtn');if(next)next.onclick=nextStep;const retry=$('retryBtn');if(retry)retry.onclick=()=>{delete state.answers[state.i];save();render();};const inv=$('inviteBtn');if(inv)inv.onclick=showMission;const wi=$('wsInvite');if(wi)wi.onclick=()=>showWorksheet(wi.dataset.sec);const rp=$('replayPost');if(rp)rp.onclick=()=>playTalk(SCRIPT[state.i].post,{heading:'課文中的發展'});
+$('world').setAttribute('aria-label',n.loc+'的像素場景；'+n.inspect);}
+function mysteryState(m){return answered(m.solve)?'solved':answered(m.set)?'open':'hidden';}
+function wsCounts(){let ok=0,all=0;WORKSHEET.forEach(s=>s.items.forEach(it=>{const b=it.parts.filter(p=>typeof p==='object');all+=b.length;const v=state.ws[it.id]||[];b.forEach((p,k)=>{if(v[k]===p.a)ok++;});}));return {ok,all};}
+function renderSide(){const i=state.i,who=state.started?(state.finished?'孔明':heroOf(i)):'孔明',c=CAST[who];
+$('general').innerHTML=`${portraitHTML(who)}<div class="fac">${facLabel(c.fac)}</div><div class="plate"><b>${who}</b><span>${state.started&&!state.finished?rankOf(i):'劉備軍師'}</span></div>`;
+$('stats').innerHTML=STATS.map(([k,t,s])=>{const v=score(k),max=N.filter(n=>n.stat===k).length;return `<div class="stat ${k}"><i><b>${t}</b></i><div><div class="lbl">${s}</div><div class="segs">${Array.from({length:max},(_,j)=>`<span class="${j<v?'on':''}"></span>`).join('')}</div></div><em>${v}<small>/${max}</small></em></div>`}).join('');
+const step=state.started?(state.finished?8:i):0,items=[];
+if(step>=1)items.push(bagItem('order','軍令狀','三日不辦，甘當重罰'));else items.push(bagItem('letter','周瑜之命','魯肅奉命探孔明虛實'));
+if(step>=2)items.push(bagItem('boat','二十隻船','每船軍士三十人，青布為幔，束草千餘個'));
+if(step>=6||(i===5&&answered(5)))items.push(bagItem('arrowbag','十萬餘箭','向曹丞相「借」來'));
+const myst=MYSTERY.filter(m=>mysteryState(m)!=='hidden').length,solved=MYSTERY.filter(m=>mysteryState(m)==='solved').length,w=wsCounts();
+items.push(bagItem('book','人物札記',`已收集 ${state.seen.length} / ${N.length} 則`,state.seen.length),bagItem('mystery','懸念',`已出現 ${myst} 個，解開 ${solved} 個`,myst),bagItem('lamp','探查線索',`已發現 ${state.clues.length} / ${N.length} 處`,state.clues.length),bagItem('insight','話外之意',`已解讀 ${state.motives.length} / ${MOTIVES.length} 則`,state.motives.length),bagItem('cards','人物名鑑',`已收集 ${cardCount()} / ${CARDS.length} 張`,cardCount()),bagItem('sheet','工作紙',`答對 ${w.ok} / ${w.all} 個空格`,w.ok));
+$('inventory').innerHTML=`<div class="bag-row">${items.join('')}</div><h4 class="bag-h">成就</h4><div class="bag-row">${BADGES.map(b=>bagItem(b.key,state[b.key]?b.name:'未解鎖成就',state[b.key]?b.desc:'提示：'+b.desc,null,!state[b.key])).join('')}</div>`;
+$('missionBtn').textContent=missionLabel();}
+const ICON={
+letter:'<rect x="9" y="12" width="30" height="24" rx="3" fill="#efe3c4" stroke="#d8b45a" stroke-width="2"/><path d="M9 14l15 11 15-11" stroke="#8a6a2a" stroke-width="2" fill="none"/><rect x="21" y="27" width="7" height="7" fill="#c8392c"/>',
+order:'<rect x="9" y="12" width="30" height="24" rx="3" fill="#efe3c4" stroke="#d8b45a" stroke-width="2"/><rect x="6" y="10" width="6" height="28" rx="3" fill="#8a6a2a"/><rect x="36" y="10" width="6" height="28" rx="3" fill="#8a6a2a"/><path d="M16 19h16M16 24h16M16 29h8" stroke="#8a6a2a" stroke-width="2"/><rect x="26" y="26" width="9" height="9" fill="#c8392c"/>',
+boat:'<path d="M5 28h38l-6 10H11z" fill="#8a5a32" stroke="#d8b45a" stroke-width="2"/><rect x="22" y="8" width="3" height="20" fill="#5a3a22"/><path d="M25 9q12 8 0 16z" fill="#2f6aa0"/>'+[9,14,33,38].map(x=>`<rect x="${x}" y="20" width="4" height="8" fill="#d9c088"/>`).join(''),
+arrowbag:'<rect x="15" y="16" width="18" height="26" rx="3" fill="#7d1a14" stroke="#d8b45a" stroke-width="2"/>'+[17,22,27,31].map((x,k)=>`<path d="M${x} 18L${x-2+k} 4" stroke="#d9c088" stroke-width="2"/><path d="M${x-4+k} 4l2 4 2-4z" fill="#efe3c4"/>`).join(''),
+book:'<rect x="11" y="9" width="26" height="31" rx="2" fill="#7d1a14" stroke="#d8b45a" stroke-width="2"/><rect x="16" y="13" width="7" height="22" fill="#efe3c4"/><path d="M13 14h-3M13 22h-3M13 30h-3" stroke="#d8b45a" stroke-width="2"/>',
+mystery:'<circle cx="24" cy="24" r="16" fill="#1f2a44" stroke="#d8b45a" stroke-width="2"/><text x="24" y="32" text-anchor="middle" font-size="22" font-weight="900" fill="#f3dd9c">?</text>',
+lamp:'<path d="M24 6v5" stroke="#8a6a2a" stroke-width="2"/><rect x="18" y="10" width="12" height="3" fill="#d8b45a"/><ellipse cx="24" cy="24" rx="10" ry="12" fill="#e0482f" stroke="#d8b45a" stroke-width="2"/><ellipse cx="24" cy="24" rx="5" ry="8" fill="#ffcf7a"/><rect x="18" y="35" width="12" height="3" fill="#d8b45a"/>',
+insight:'<path d="M6 24q18-16 36 0q-18 16-36 0z" fill="#efe3c4" stroke="#d8b45a" stroke-width="2"/><circle cx="24" cy="24" r="7" fill="#7d1a14" stroke="#d8b45a"/><circle cx="24" cy="24" r="2.5" fill="#f3dd9c"/>',
+cards:'<rect x="8" y="12" width="20" height="28" rx="2" fill="#3a1611" stroke="#d8b45a" stroke-width="1.5" transform="rotate(-12 18 26)"/><rect x="18" y="8" width="22" height="31" rx="2" fill="#7d1a14" stroke="#f3dd9c" stroke-width="2"/><circle cx="29" cy="20" r="5" fill="#efe3c4"/><path d="M22 33h14" stroke="#f3dd9c" stroke-width="2"/>',
+sheet:'<rect x="11" y="7" width="26" height="34" rx="2" fill="#efe3c4" stroke="#d8b45a" stroke-width="2"/><path d="M16 15h16M16 21h16M16 27h10" stroke="#8a6a2a" stroke-width="2"/><path d="M27 33l3 3 6-8" stroke="#2f8a66" stroke-width="3" fill="none"/>',
+arrows:'<path d="M6 34h36l-5 7H11z" fill="#8a5a32" stroke="#d8b45a" stroke-width="2"/>'+[10,16,22,28,34,40].map((x,k)=>`<path d="M${x} 32L${x+(k%2?3:-3)} 14" stroke="#d9c088" stroke-width="2"/>`).join(''),
+plot:'<rect x="6" y="12" width="36" height="24" rx="2" fill="#efe3c4" stroke="#d8b45a" stroke-width="2"/><rect x="3" y="10" width="6" height="28" rx="3" fill="#8a6a2a"/><rect x="39" y="10" width="6" height="28" rx="3" fill="#8a6a2a"/><path d="M13 30l7-8 6 4 9-12" stroke="#c8392c" stroke-width="2.5" fill="none"/>',
+wsdone:'<rect x="11" y="7" width="26" height="34" rx="2" fill="#efe3c4" stroke="#d8b45a" stroke-width="2"/><circle cx="24" cy="25" r="9" fill="none" stroke="#c8392c" stroke-width="3"/><path d="M19 25l4 4 7-8" stroke="#c8392c" stroke-width="3" fill="none"/>'};
+function bagItem(ic,name,desc,count=null,locked=false){return `<button class="bag-item${locked?' locked':''}" type="button" aria-label="${esc(name)}：${esc(desc)}"><svg viewBox="0 0 48 48" aria-hidden="true">${ICON[ic]||''}</svg>${count!==null?`<b>${count}</b>`:''}<span class="tip" role="tooltip"><strong>${esc(name)}</strong>${esc(desc)}</span></button>`;}
+function sideQuest(){if(!state.started||state.finished)return null;if(state.i===5&&answered(5))return 'arrows';if(state.i===7&&answered(7))return 'plot';return null;}
+function missionLabel(){const q=sideQuest();return q?{arrows:'小遊戲 · 草船受箭',plot:'小遊戲 · 情節卷軸'}[q]:'探查 · 此地的線索';}
+function feedback(n,a){const ok=a===n.a,q=sideQuest(),invite=q&&!state[q],wsNew=WORKSHEET.filter(s=>s.items.some(it=>it.need===state.i));
+return `<div class="verdict ${ok?'match':'diff'}" role="status"><div class="stamp">${ok?'相符':'相異'}</div><div><h3>${ok?'與課文相符（對）':'與課文不同（錯）'}${ok?`<span class="gain">${{wis:'情節',cou:'人物',har:'手法'}[n.stat]} +1</span>`:''}</h3><p>${ok?'你讀懂了課文中的這一步。':'課文的寫法不是這樣。'}</p></div></div>${ok?'':`<div class="chronicle"><span class="eyebrow">課文 · 實際情節</span><p>${n.canon}</p></div>`}<div class="fx">${n.fx[a]}</div>${state.i===N.length-1?'<div class="branch-notice">下一步：說書人醒木一拍，揭曉「下回分解」。</div>':''}${ok?`<div class="chronicle"><span class="eyebrow">課文 · 第 ${n.para} 段</span><p>${n.canon}</p></div>`:''}${wsNew.length?`<div class="side-invite ws"><div><span class="eyebrow">工作紙更新</span><br><b>${wsNew.map(s=>s.no+'、'+s.title).join('　')}</b></div><button class="btn gold" id="wsInvite" data-sec="${wsNew[0].no}">填寫工作紙</button></div>`:''}${invite?`<div class="side-invite"><div><span class="eyebrow">小遊戲開啟</span><br><b>${missionLabel().replace('小遊戲 · ','')}</b></div><button class="btn gold" id="inviteBtn">挑戰</button></div>`:''}<details class="lore"><summary>翻開新札記 · ${n.trait}</summary><div class="quote">「${n.quote}」</div><p>${n.tr}</p><p class="small muted">《三國演義》第四十六回 · 第 ${n.para} 段 · ${n.tech}</p><p>${n.why}</p></details><div class="nextrow"><span class="badge">${ok?'領悟 +1':'經驗已記下'} · 札記已收錄</span><div class="tabs" style="margin:0"><button class="btn" id="replayPost">重看課文發展</button><button class="btn" id="retryBtn">重試這次抉擇</button><button class="btn gold" id="nextBtn">${state.i===N.length-1?'且聽下回分解':'下一段 ▶'}</button></div></div>`;}
+
+
+/* ---------------- 流程 ---------------- */
+let introDone=new Set(),chapterShown=new Set();
+function enterScene(){render();if(!state.started||state.finished)return;const i=state.i,c=N[i].c;const go=()=>{if(!answered(i)&&!introDone.has(i)){introDone.add(i);if(prefs.auto)playTalk(SCRIPT[i].pre,{heading:`第 ${N[i].para} 段 · ${N[i].loc}`,onEnd:afterPre});else toast('走近角色按 C，或按「重看對話」。');}};
+if((i===0||N[i-1].c!==c)&&!chapterShown.has(c)&&!answered(i)){chapterShown.add(c);showChapterCard(c,go);}else go();}
+function afterPre(){if(!state.started||state.finished)return;const d=$('dialogue');if(d.getBoundingClientRect().top>innerHeight*.6)d.scrollIntoView({behavior:prefs.reduced?'auto':'smooth',block:'start'});}
+function choose(a){if(!state.started||state.finished||selected!==null||!$('talk').classList.contains('hidden')||!$('cutin').classList.contains('hidden'))return;stopVoice();const i=state.i,ok=a===N[i].a,before=new Set(CARDS.filter(cardOpen).map(c=>c.who));state.answers[i]=a;if(!state.seen.includes(i))state.seen.push(i);introDone.add(i);save();render();
+cutIn(i,a,ok,()=>{toast(ok?'✓ 與課文相符 · 領悟 +1':'✕ 與課文不同 · 看看課文的實際情節');playTalk(SCRIPT[i].post,{heading:ok?'課文中的發展':'課文中的實際發展',onEnd:()=>{$('feedback').scrollIntoView({behavior:prefs.reduced?'auto':'smooth',block:'nearest'});const nw=CARDS.filter(c=>cardOpen(c)&&!before.has(c.who)).map(c=>c.who);if(nw.length){toast('◆ 人物名鑑新增：'+nw.join('、'));sfx('win');}}});});}
+function nextStep(){stopVoice();if(state.i<N.length-1){state.i++;player.x=200;player.y=318;}else state.finished=true;save();if(state.finished){showChapterCard(-1,()=>{render();$('dialogue').scrollIntoView({behavior:prefs.reduced?'auto':'smooth',block:'start'});});return;}$('stage').scrollIntoView({behavior:prefs.reduced?'auto':'smooth',block:'start'});enterScene();}
+function start(fresh){if(fresh){state={i:0,started:true,answers:{},seen:[],notes:'',finished:false,clues:[],motives:[],ws:{},endings:state.endings||[]};introDone=new Set();chapterShown=new Set();}else state.started=true;saved=true;save();audioInit();sfx('start');startMusic();enterScene();}
+function showChapterCard(c,done){const el=document.createElement('div');el.className='chapter-card';const info=c<0?{no:'下 回 分 解',name:'醒木一拍',sub:'這一回說完了。欲知後事如何——'}:CH_INFO[c];el.innerHTML=`<div><div class="no">${info.no}</div><h2>${info.name}</h2><div class="rule"></div><p>${info.sub}</p><small>點擊或按任意鍵繼續</small></div>`;document.body.appendChild(el);sfx('chapter');let fin=false;const end=()=>{if(fin)return;fin=true;el.classList.add('out');document.removeEventListener('keydown',key,true);setTimeout(()=>{el.remove();done&&done();},prefs.reduced?0:450);};const key=e=>{e.preventDefault();e.stopPropagation();end();};el.onclick=end;setTimeout(()=>document.addEventListener('keydown',key,true),250);setTimeout(end,prefs.reduced?1600:2800);}
+function cutIn(i,a,ok,done){const el=$('cutin');let fin=false,timers=[];const end=()=>{if(fin)return;fin=true;timers.forEach(clearTimeout);el.classList.add('hidden');el.innerHTML='';document.removeEventListener('keydown',key,true);done();};const key=e=>{if(['Enter',' ','c','C','Escape'].includes(e.key)){e.preventDefault();e.stopPropagation();end();}};
+if(prefs.reduced){sfx(ok?'win':'low');done();return;}
+el.innerHTML=`<div class="ci-band${ok?' match':''}"></div><div class="ci-portrait">${portraitHTML(heroOf(i))}</div><div class="ci-text"><span>決　斷</span><b>${esc(N[i].o[a])}</b></div>`;el.classList.remove('hidden');sfx('cut');el.onclick=end;document.addEventListener('keydown',key,true);
+timers.push(setTimeout(()=>{el.insertAdjacentHTML('beforeend',`<div class="ci-stamp ${ok?'match':'diff'}">${ok?'相符':'相異'}</div>`);sfx('stamp');setTimeout(()=>sfx(ok?'win':'low'),120);},850));timers.push(setTimeout(end,2300));}
+
+
+/* ---------------- 對話 ---------------- */
+let talk={lines:[],i:0,chars:[],n:0,timer:null,autoTimer:null,onEnd:null,auto:false,lastWho:null};
+const SPEEDS=[55,30,14,0];
+function playTalk(lines,opt={}){if(!lines||!lines.length){opt.onEnd&&opt.onEnd();return;}stopVoice();keys={};talk.lines=lines;talk.i=0;talk.onEnd=opt.onEnd||null;talk.lastWho=null;$('talkHeading').textContent=opt.heading||'';$('talkHeading').classList.toggle('hidden',!opt.heading);$('talkLogBox').classList.add('hidden');$('talk').classList.remove('hidden');showLine();setTimeout(()=>$('talkNext').focus({preventScroll:true}),30);}
+function talkOpen(){return !$('talk').classList.contains('hidden');}
+function showLine(){clearInterval(talk.timer);clearTimeout(talk.autoTimer);stopVoice();const [who,text,tag,kind='',note='']=talk.lines[talk.i],box=$('talk');box.classList.remove('narr','thought','record');if(kind)box.classList.add(kind);
+const yuan=talk.lines[talk.i][5]||'';$('talkYuan').textContent=yuan&&prefs.yuan?'原文：'+yuan:'';$('talkYuan').classList.toggle('hidden',!(yuan&&prefs.yuan));
+$('talkSpeaker').innerHTML=esc(who)+(kind==='thought'?'<small>心念</small>':note?`<small>${esc(note)}</small>`:'');
+if(kind!=='narr'&&who!==talk.lastWho){const p=$('talkPortrait');p.className='talk-portrait';p.innerHTML=portraitHTML(who);void p.offsetWidth;p.classList.add('enter');talk.lastWho=who;}
+const mo=motiveFor(text);talk.motive=mo;$('talkMotive').classList.toggle('hidden',!mo);$('talkMotive').classList.toggle('new',!!mo&&!state.motives.includes(mo.id));$('motivePanel').classList.add('hidden');
+$('talkTag').className='talk-tag tag-'+tag;$('talkTag').textContent=TAGS[tag]+(kind==='narr'?' · 敘事':'');
+$('talkProgress').textContent=`${talk.i+1} / ${talk.lines.length}`;$('talkNext').textContent=talk.i===talk.lines.length-1?'結束對話 ▼':'下一句 ▼';
+talk.chars=Array.from(text);talk.n=0;$('talkText').textContent='';const sp=SPEEDS[prefs.speed]??30;if(!sp||prefs.reduced){finishLine();return;}
+talk.timer=setInterval(()=>{talk.n++;$('talkText').textContent=talk.chars.slice(0,talk.n).join('');if(sound&&talk.n%3===0&&kind!=='narr')tone(kind==='thought'?520:380+(talk.n%4)*30,.03,'square',.012);if(talk.n>=talk.chars.length)finishLine();},sp);}
+function finishLine(){clearInterval(talk.timer);talk.timer=null;talk.n=talk.chars.length;$('talkText').innerHTML=esc(talk.chars.join(''))+'<span class="cursor">▼</span>';if(talk.auto){clearTimeout(talk.autoTimer);talk.autoTimer=setTimeout(advanceTalk,1100+talk.chars.length*55);}}
+function advanceTalk(){if(talk.timer){finishLine();return;}if(talk.i<talk.lines.length-1){talk.i++;showLine();sfx('tick');}else closeTalk();}
+function closeTalk(){clearInterval(talk.timer);clearTimeout(talk.autoTimer);talk.timer=null;stopVoice();$('talk').classList.add('hidden');$('talkLogBox').classList.add('hidden');$('motivePanel').classList.add('hidden');const cb=talk.onEnd;talk.onEnd=null;if(cb)cb();}
+function toggleLog(){$('motivePanel').classList.add('hidden');const box=$('talkLogBox');if(!box.classList.contains('hidden')){box.classList.add('hidden');return;}box.innerHTML=talk.lines.slice(0,talk.i+1).map(([w,t,tag,k=''])=>`<p class="${k}">${k==='narr'?'':`<b>${esc(w)}</b>`}${esc(t)}<small>${TAGS[tag]}</small></p>`).join('');box.classList.remove('hidden');box.scrollTop=box.scrollHeight;}
+const normT=s=>String(s).replace(/[\s，。；：、？！「」『』（）()…—．·]/g,'');
+function motiveFor(text){return MOTIVES.find(m=>m.s===state.i&&normT(text).includes(normT(m.m)));}
+function motiveHTML(m,inTalk=false){return `<div class="mo-head"><span class="eyebrow">話外之意</span><b>${esc(m.who)} · 第 ${m.s+1} 段</b></div><blockquote class="mo-quote">「${esc(m.yuan)}」</blockquote><div class="mo-chain"><div><i>處境</i><p>${esc(m.situ)}</p></div><span aria-hidden="true">▶</span><div><i>話語意思</i><p>${esc(m.mean)}</p></div><span aria-hidden="true">▶</span><div class="key"><i>背後目的</i><p>${esc(m.motive)}</p></div><span aria-hidden="true">▶</span><div><i>可見形象</i><p>${esc(m.image)}</p></div></div><p class="mo-tech">描寫手法：${esc(m.tech)}</p><p class="mo-tip">◆ 作答提示：先交代說話時的處境，再說明話語意思，最後點出說話背後的目的及人物形象。</p>${inTalk?'<div class="tabs" style="margin:10px 0 0"><button class="btn gold" id="motiveClose">繼續對話</button></div>':''}`;}
+function showMotive(){const m=talk.motive;if(!m)return;const p=$('motivePanel');if(!p.classList.contains('hidden')){p.classList.add('hidden');return;}if(talk.timer)finishLine();clearTimeout(talk.autoTimer);$('talkLogBox').classList.add('hidden');p.innerHTML=motiveHTML(m,true);p.classList.remove('hidden');p.scrollTop=0;$('motiveClose').onclick=()=>{p.classList.add('hidden');$('talkNext').focus({preventScroll:true});};$('motiveClose').focus({preventScroll:true});if(!state.motives.includes(m.id)){state.motives.push(m.id);save();renderSide();sfx('win');toast(`◈ 解讀話外之意 ${state.motives.length} / ${MOTIVES.length}`);$('talkMotive').classList.remove('new');}else sfx('tap');}
+function sceneTalk(){if(!state.started){toast('先開始故事，再走近角色按 C。');return;}if(state.finished){toast('故事已完結；可從情節地圖重訪各段。');return;}const s=SCRIPT[state.i];playTalk(answered(state.i)?s.pre.concat(s.post):s.pre,{heading:N[state.i].loc,onEnd:answered(state.i)?null:afterPre});}
+function npcLines(i,who){if(who==='說書人')return [['說書人',answered(i)?TELLER[i].post:TELLER[i].pre,'F']];const s=SCRIPT[i],pool=answered(i)?s.pre.concat(s.post):s.pre,own=pool.filter(l=>l[0]===who);return own.length?own:[AMBIENT[i+'|'+who]||[who,'（'+who+'望着你，沒有說話。）','F','thought']];}
+function talkTo(who){playTalk(npcLines(state.i,who),{heading:'與'+who+'交談 · 完整對話請按「重看對話」'});}
+function talkNearby(){if(!state.started){toast('先開始故事，再走近角色按 C。');return;}if(state.finished){toast('故事已完結；可從情節地圖重訪各段。');return;}const npc=nearestNPC();if(!npc){toast('再走近一點，靠近有名字的角色後按 C。');return;}talkTo(npc.who);}
+
+/* ---------------- 彈窗 ---------------- */
+let modalType='',lastFocus=null;
+function openModal(title,html,type=''){$('overlay').classList.remove('report-mode');keys={};lastFocus=document.activeElement;modalType=type;$('modalTitle').textContent=title;$('modalBody').innerHTML=html;$('overlay').classList.remove('hidden');$('overlay').scrollTop=0;$('closeModal').focus({preventScroll:true});stopVoice();}
+function closeModal(){stopVoice();stopMini();$('overlay').classList.remove('report-mode');$('overlay').classList.add('hidden');modalType='';if(lastFocus&&document.contains(lastFocus))lastFocus.focus({preventScroll:true});}
+function inspect(){if(!state.started){toast('先開始故事，探索就會開始。');return;}if(state.finished)return;const n=N[state.i];const first=!state.clues.includes(state.i);if(first){state.clues.push(state.i);save();renderSide();}openModal('場景探查 · '+n.loc,`<p class="eyebrow">${first?'發現新線索':'線索'} · ${state.clues.length} / ${N.length}</p><div class="quote">${n.title}</div><p>${n.inspect}</p><div class="card"><h3>文言小錦囊</h3><p>${n.gloss}</p></div>`,'inspect');sfx(first?'win':'tap');}
+function showParagraph(i=state.i){const p=PARAS[i],n=N[i];openModal(`第 ${n.para} 段 · 原文／語譯`,`<p class="eyebrow">${CHAPTERS[n.c]} · ${esc(n.title)}</p><div class="para-pair"><article><h3>原文</h3><p class="para-yuan">${esc(p.y)}</p></article><article><h3>語譯</h3><p>${esc(p.t)}</p></article></div><div class="card"><h3>文言小錦囊</h3><p>${n.gloss}</p></div><div class="tabs">${i>0?'<button class="btn" id="paraPrev">◀ 上一段</button>':''}${i<N.length-1&&(teacherMode||state.seen.includes(i)||i<state.i)?'<button class="btn" id="paraNext">下一段 ▶</button>':''}</div>`,'para');if($('paraPrev'))$('paraPrev').onclick=()=>showParagraph(i-1);if($('paraNext'))$('paraNext').onclick=()=>showParagraph(i+1);}
+function bookTabs(cur){return `<div class="tabs book-tabs"><button class="btn small ${cur==='book'?'gold':''}" data-book="book">人物札記 ${teacherMode?N.length:state.seen.length}/${N.length}</button><button class="btn small ${cur==='mystery'?'gold':''}" data-book="mystery">？ 懸念</button><button class="btn small ${cur==='insight'?'gold':''}" data-book="insight">◈ 話外之意 ${teacherMode?MOTIVES.length:state.motives.length}/${MOTIVES.length}</button></div>`;}
+function bindBookTabs(){document.querySelectorAll('[data-book]').forEach(b=>b.onclick=()=>({insight:showInsights,mystery:showMysteries,book:()=>showBook()})[b.dataset.book]());}
+function showInsights(){const list=teacherMode?MOTIVES:MOTIVES.filter(m=>state.motives.includes(m.id));openModal('人物札記 · 話外之意',`${bookTabs('insight')}<p class="muted">${teacherMode?'教師模式：全部 '+MOTIVES.length+' 則已解鎖（不計入學生收藏）。':'已解讀 '+state.motives.length+' / '+MOTIVES.length+' 則。對話中出現「◈ 話外之意」按鈕時按下，便會收錄。'}</p>${list.length?list.map(m=>`<article class="card mo-card">${motiveHTML(m)}</article>`).join(''):'<p>還沒有解讀。對話中看見「◈ 話外之意」時按下吧。</p>'}`,'book');bindBookTabs();}
+function showMysteries(){openModal('人物札記 · 懸念',`${bookTabs('mystery')}<p class="muted">懸念令讀者心生疑問，吸引人追看下去。看看作者在哪裏「賣關子」，又在哪裏揭開答案。</p><div class="mystery-list">${MYSTERY.map((m,k)=>{const s=teacherMode?'solved':mysteryState(m);return `<article class="card mystery ${s}"><span class="eyebrow">懸念 ${'①②③'[k]} · ${s==='solved'?'已解開':s==='open'?'未解開':'尚未出現'}</span>${s==='hidden'?'<h3>？？？</h3><p class="muted">讀下去，懸念便會出現。</p>':`<h3>${m.q}</h3><p>${m.hook}</p>${s==='solved'?`<p class="solve">✔ ${m.a}</p>`:'<p class="muted">答案還在後面……</p>'}`}</article>`;}).join('')}</div><p class="card">設置懸念的好處：使情節曲折生動，吸引讀者追看下去。</p>`,'book');bindBookTabs();}
+function showBook(filter='全部'){const available=teacherMode?N.map((_,i)=>i):state.seen;const list=available.filter(i=>filter==='全部'||N[i].trait.startsWith(filter));openModal('人物札記',`${bookTabs('book')}<p class="muted">${teacherMode?'教師模式：全部 '+N.length+' 則札記已解鎖（不計入學生收藏）。':'已收集 '+state.seen.length+' / '+N.length+' 則。人物的言語和行動，正在拼出他們的性格。'}</p><div class="tabs">${['全部','孔明','周瑜','魯肅','曹操','懸念'].map(x=>`<button data-filter="${x}" class="btn small ${x===filter?'gold':''}">${x}</button>`).join('')}</div><div class="cards">${list.length?list.map(i=>{let n=N[i];return `<article class="card"><span class="eyebrow">${CHAPTERS[n.c]} · 第 ${n.para} 段</span><h3>${n.trait}</h3><blockquote>「${n.quote}」</blockquote><p>${n.tr}</p><span class="badge">${n.tech}</span><p>${n.why}</p></article>`}).join(''):'<p>這一頁還沒有證據。完成抉擇後便會收錄。</p>'}</div>`,'book');document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>showBook(b.dataset.filter));bindBookTabs();}
+function showMap(){openModal('情節地圖',`<p>${teacherMode?'教師模式：全部 8 段均可自由選擇；解鎖不代表完成或得分。':'沿着情節重訪故事。尚未讀到的段落，會隨故事解鎖。'}</p>${CHAPTERS.map((c,j)=>`<div class="map-ch st${j}">${c} · ${CH_INFO[j].name}</div><div class="map-row">${N.map((n,i)=>n.c===j?`<button class="btn small ${state.seen.includes(i)?'seen':''}" data-jump="${i}" ${!teacherMode&&i>Math.max(state.i,...state.seen,0)+1?'disabled':''}>${state.seen.includes(i)?'◆':'◇'} 第${n.para}段 · ${n.title}</button>`:'').join('')}</div>`).join('')}`,'map');document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{state.i=+b.dataset.jump;state.started=true;state.finished=false;player.x=200;player.y=318;save();closeModal();enterScene();});}
+function showSettings(){openModal('設定與說明',`<div class="tabs"><button class="btn" id="largeBtn">${prefs.large?'還原':'放大'}文字</button><button class="btn" id="motionBtn">動畫：${prefs.reduced?'減少':'開啟'}</button><button class="btn" id="autoBtn">開場自動對話：${prefs.auto?'開':'關'}</button><button class="btn" id="yuanBtn">對白附原文：${prefs.yuan?'開':'關'}</button><button class="btn" id="downloadBtn">帶走學習紀錄</button></div><div class="card"><h3>對話速度</h3><div class="tabs">${['慢','中','快','即時'].map((x,k)=>`<button class="btn small ${prefs.speed===k?'gold':''}" data-speed="${k}">${x}</button>`).join('')}</div></div><div class="card" style="margin-top:14px"><h3>聲音與朗讀</h3><p>朗讀優先使用裝置的粵語聲線；沒有時可選其他中文聲線。人名的合成讀音可能不準確。</p><select id="voiceSelect" aria-label="朗讀聲線"><option value="">自動選擇中文聲線</option>${voiceList.map((v,i)=>`<option value="${i}">${esc(v.name)} (${v.lang})</option>`).join('')}</select><div class="tabs"><button class="btn small" id="stopVoiceBtn">停止朗讀</button></div></div><h3>玩法</h3><p>全篇八段，每段一幕：先看對話，再作出抉擇。方向鍵／WASD 或點地面移動；走近角色按 C 聽他說話，說書人會給你提示；「重看對話」回顧本段；「原文／語譯」對照整段課文；E 探查線索；數字 1–3 作答。對話中按 C、Enter 或空白鍵繼續，「記錄」可回看對白。</p><p>對白以語譯為主，下方小字附上原文。右上角標示依據：<b class="gold">語譯原句</b>出自課文語譯；<b class="gold">依原文改寫</b>據原文改寫；<b class="gold">合理發揮</b>為補寫的對白。</p><p>「工作紙」會隨故事解鎖，可以邊玩邊完成。旅程自動儲存在這個瀏覽器。</p><div class="tabs"><button class="btn" id="resetBtn">重新開始</button></div><div id="resetConfirm"></div>`,'settings');
+$('largeBtn').onclick=()=>{prefs.large=!prefs.large;savePrefs();applyPrefs();showSettings();};$('motionBtn').onclick=()=>{prefs.reduced=!prefs.reduced;savePrefs();applyPrefs();showSettings();};$('autoBtn').onclick=()=>{prefs.auto=!prefs.auto;savePrefs();showSettings();};$('yuanBtn').onclick=()=>{prefs.yuan=!prefs.yuan;savePrefs();showSettings();};document.querySelectorAll('[data-speed]').forEach(b=>b.onclick=()=>{prefs.speed=+b.dataset.speed;savePrefs();showSettings();});$('downloadBtn').onclick=exportNotes;$('stopVoiceBtn').onclick=stopVoice;$('voiceSelect').value=chosenVoice;$('voiceSelect').onchange=e=>chosenVoice=e.target.value;$('resetBtn').onclick=()=>{$('resetConfirm').innerHTML='<p>重新開始會取代目前的進度、札記及工作紙答案。<button class="btn gold" id="confirmReset">確認重新開始</button></p>';$('confirmReset').onclick=()=>{closeModal();start(true);};};}
+
+/* ---------------- 結局 ---------------- */
+function matchedCount(){return N.reduce((n,item,i)=>n+(state.answers[i]===item.a?1:0),0);}
+function endingKey(){const t=matchedCount();return t===N.length?'perfect':t>=6?'good':t>=4?'normal':'bad';}
+function rememberEnding(){const key=endingKey();state.endings=[...new Set([...(state.endings||[]),key])];save();return key;}
+function endArt(key){return ENDING_ART[key]||COVER_ART||'';}
+function renderEnding(){const key=rememberEnding(),e=ENDINGS[key],art=endArt(key);$('endingArt').style.backgroundImage=art?`url(${art})`:'';$('endingArt').classList.toggle('no-art',!art);$('endingArt').innerHTML=`<div><span>${e.en} · ${e.kind}</span><h2>${e.title}</h2></div>`;$('speaker').textContent='下回分解 · '+e.period;$('prompt').textContent='欲知後事如何，且聽下回分解。';$('choices').innerHTML='';$('translation').classList.add('hidden');$('replayBtn').classList.add('hidden');
+$('feedback').innerHTML=`${settlementBlock()}<section class="end-card"><div class="end-seal">${e.symbol}</div><span class="ending-kind">${e.kind} · ${e.grade}</span><p class="end-lead">${e.lead}</p><p class="history-rule"><b>《三國演義》${e.period}</b>　回目：${e.quote}</p><p>${e.story}</p><article class="end-truth"><h3>◆ 小說與史書</h3><p>${e.truth}</p></article><p class="interpretation"><b>章回小說：</b>${e.lesson}</p></section><div class="tabs"><button id="epilogueBtn" class="btn gold">七分事實，三分虛構</button><button class="btn" id="endWs">工作紙</button>${state.plot?'':'<button class="btn" id="endPlot">情節卷軸</button>'}<button class="btn" id="reviewAll">重讀全篇 · 提升領悟</button><button class="btn" id="endBook">重讀人物札記</button></div><h3 class="gold">讀後一想</h3><p class="small muted">你最欣賞孔明、周瑜、魯肅還是曹操？試引用課文一句話，說說你的理由。</p><textarea id="reflection" aria-label="讀後感" placeholder="寫下你的想法……">${esc(state.notes)}</textarea><div class="tabs"><button class="btn" id="exportEnd">帶走學習紀錄</button></div>`;
+bindSettlement();$('epilogueBtn').onclick=showEpilogue;$('endWs').onclick=()=>showWorksheet();if($('endPlot'))$('endPlot').onclick=showPlot;$('reviewAll').onclick=showMap;$('endBook').onclick=()=>showBook();$('reflection').oninput=ev=>{state.notes=ev.target.value;save();};$('exportEnd').onclick=exportNotes;}
+function showEpilogue(){openModal('七分事實，三分虛構',`<span class="ending-kind">史書與小說</span><p class="end-lead">《三國演義》以歷史為藍本，也加入大量想像。</p><div class="timeline"><article><span>建安十三年（公元 208 年）</span><h3>赤壁之戰</h3><p>曹操南下，孫權、劉備聯軍在赤壁以火攻大破曹軍，奠定三國鼎立的局面。這是史實。</p><small>《三國志》</small></article><article><span>借箭的原型</span><h3>孫權乘船受箭</h3><p>史書記載：建安十八年，孫權在濡須乘大船觀察曹軍，曹操命弓弩亂射，船的一邊中箭太多、快要翻側；孫權命人掉轉船頭，用另一邊受箭，船身平穩後才回去。小說把這件事移到孔明身上，再加上草船和大霧。</p><small>《三國志・吳主傳》裴松之注引《魏略》</small></article><article><span>史書中的周瑜</span><h3>胸襟廣闊的大都督</h3><p>史書說周瑜「性度恢廓」，善於得人心。老將程普起初輕視他，後來敬服，說與周瑜交往「若飲醇醪，不覺自醉」。小說為了突出孔明，把周瑜寫成心胸狹窄。</p><small>《三國志・周瑜傳》及裴注引《江表傳》</small></article><article><span>元末明初</span><h3>羅貫中與章回小說</h3><p>羅貫中依據史書、民間傳說和戲曲，寫成《三國演義》。全書一百二十回，每回以對偶的回目概括內容，本課選自第四十六回。</p><small>《三國演義》</small></article></div><div class="interpretation"><h3>讀後一想</h3><p>作者改寫歷史人物的形象，令小說更好看，卻可能令讀者誤把小說當史實。你認為這樣改寫是否恰當？</p></div>`,'epilogue');}
+function exportNotes(){const w=wsCounts(),lines=[teacherMode?'孔明借箭｜教師示範紀錄（非學生作業）':'孔明借箭｜學習紀錄',state.finished?('結局：'+ENDINGS[endingKey()].title+'｜'+ENDINGS[endingKey()].kind):'故事尚未完結',`已收集 ${state.seen.length}/${N.length} 則札記；工作紙答對 ${w.ok}/${w.all} 個空格`,''];for(const i of state.seen){const n=N[i];lines.push(`${CHAPTERS[n.c]}｜第${n.para}段 ${n.title}`,`選擇：${n.o[state.answers[i]]||'重試中'}`,`原文：${n.quote}`,`語譯：${n.tr}`,`人物／手法：${n.trait}；${n.tech}`,n.why,'');}lines.push('工作紙');WORKSHEET.forEach(s=>{lines.push(`${s.no}、${s.title}`);s.items.forEach(it=>lines.push(`  ${it.label}：${wsText(it)}`));});lines.push('','讀後一想',state.notes||'尚未填寫');let url=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='孔明借箭_學習紀錄.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('已帶走學習紀錄。');}
+
+
+/* ---------------- 聲音 ---------------- */
+let sound=false,audioCtx=null,musicTimer=null,beat=0,noiseBuf=null;
+function audioInit(){if(!audioCtx){try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();}catch(e){return;}}audioCtx.resume().catch(()=>{});}
+function tone(freq,dur=.15,type='square',vol=.025,delay=0){if(!audioCtx)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime+delay;o.type=type;o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+dur+.02);}
+function pluck(freq,vol=.05,delay=0,dur=.9){if(!audioCtx)return;const t=audioCtx.currentTime+delay,g=audioCtx.createGain(),f=audioCtx.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(freq*6,t);f.frequency.exponentialRampToValueAtTime(freq*1.5,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+dur);[['triangle',1,1],['sawtooth',2,.18]].forEach(([ty,m,v])=>{const o=audioCtx.createOscillator(),og=audioCtx.createGain();o.type=ty;o.frequency.setValueAtTime(freq*m,t);og.gain.value=v;o.connect(og).connect(f);o.start(t);o.stop(t+dur+.05);});f.connect(g).connect(audioCtx.destination);}
+function noise(dur=.2,vol=.1,delay=0,freq=800){if(!audioCtx)return;if(!noiseBuf){noiseBuf=audioCtx.createBuffer(1,audioCtx.sampleRate*.5,audioCtx.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}const s=audioCtx.createBufferSource(),f=audioCtx.createBiquadFilter(),g=audioCtx.createGain(),t=audioCtx.currentTime+delay;s.buffer=noiseBuf;f.type='bandpass';f.frequency.setValueAtTime(freq,t);f.frequency.exponentialRampToValueAtTime(freq*3,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f).connect(g).connect(audioCtx.destination);s.start(t);s.stop(t+dur);}
+function sfx(kind){if(!sound)return;audioInit();if(kind==='win')[587,659,784,988].forEach((f,i)=>pluck(f,.06,i*.07,.6));else if(kind==='low')[294,262].forEach((f,i)=>pluck(f,.06,i*.12,.7));else if(kind==='start')[392,440,587,659,784].forEach((f,i)=>pluck(f,.05,i*.08,.8));else if(kind==='cut'){noise(.35,.12,0,500);pluck(196,.07,0,.6);}else if(kind==='stamp'){tone(90,.25,'sine',.25);noise(.08,.18,0,300);}else if(kind==='chapter'){[196,294,392].forEach((f,i)=>pluck(f,.06,i*.18,1.4));}else if(kind==='tick')tone(880,.03,'square',.008);else tone(660,.06,'square',.015);}
+const MELODY=[[330,0,392,440,0,392,330,0,294,330,0,262,294,0,0,0],[392,440,523,0,587,523,440,0,392,330,392,0,440,0,0,0],[294,0,349,392,0,440,392,0,349,294,0,262,294,0,0,0],[330,392,440,0,392,330,294,0,262,294,330,0,294,0,0,0]];
+function startMusic(){clearInterval(musicTimer);if(!sound)return;beat=0;musicTimer=setInterval(()=>{if(document.hidden||!audioCtx)return;const ch=state.started?N[state.i].c:0,m=MELODY[ch],f=m[beat%m.length];if(f)pluck(f,.022,0,1.1);if(beat%8===0)pluck(ch===2?147:131,.03,0,1.8);beat++;},330);}
+function toggleSound(){sound=!sound;audioInit();$('soundBtn').textContent='音效：'+(sound?'開':'關');$('soundBtn').setAttribute('aria-pressed',sound);if(sound){sfx('start');startMusic();}else clearInterval(musicTimer);}
+let chosenVoice='',voiceList=[];function voices(){voiceList=('speechSynthesis'in window)?speechSynthesis.getVoices().filter(v=>/zh|yue|cmn/i.test(v.lang)):[];}if('speechSynthesis'in window){voices();speechSynthesis.onvoiceschanged=voices;}
+function stopVoice(){if('speechSynthesis'in window)speechSynthesis.cancel();$('readBtn').textContent='朗讀';}
+function speakText(t){if(!('speechSynthesis'in window)){toast('此瀏覽器不支援朗讀；請使用畫面文字。');return false;}voices();if(!voiceList.length){toast('未找到中文聲線，請在裝置安裝中文語音後再試。');return false;}stopVoice();const u=new SpeechSynthesisUtterance(t.replace(/[（）()]/g,''));u.voice=chosenVoice!==''?voiceList[+chosenVoice]:voiceList.find(v=>/yue|zh[-_]HK/i.test(v.lang))||voiceList.find(v=>/zh[-_]TW/i.test(v.lang))||voiceList[0];u.lang=u.voice.lang;u.rate=.88;u.onend=u.onerror=()=>{$('readBtn').textContent='朗讀';};speechSynthesis.speak(u);return true;}
+function read(){if('speechSynthesis'in window&&speechSynthesis.speaking){stopVoice();return;}const n=N[state.i];const t=state.started?(state.finished?(ENDINGS[endingKey()].title+'。'+ENDINGS[endingKey()].story):selected===null?n.q:n.canon+'。'+n.tr):$('prompt').textContent;if(speakText(t))$('readBtn').textContent='停止朗讀';}
+
+/* ---------------- 像素世界 ---------------- */
+const cv=$('world'),ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;let player={x:200,y:318,face:1,moving:false},keys={},frame=0,walkT=0;
+function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function poly(points,c){ctx.fillStyle=c;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.fill();}
+const BODY=["................","................","....oooooooo....","...ohhhhhhhho...","...ohhhhhhhho...","...ohssssssho...","...osesssseso...","...osssssssso...","...oSssssssSo...","....oSSSSSSo....",".....oossoo.....","....orrccrro....","...orrrccrrro...","..orrrrccrrrro..",".orrrrrccrrrrro.",".oRrbbbbbbbbrRo.",".osRrrrrrrrrRso.","..oRrrrrrrrrRo..","..oRrrrrrrrrRo..","..oRRrrrrrrRRo..","..oggggggggggo..","....offo..offo..","....oooo..oooo.."];
+const WALK=["...offo....offo.","...oooo....oooo."];
+const GEAR={guan:{0:".....okkkko.....",1:"...gokkKKkkog..."},crown:{0:"..gggggggggggg..",1:"..okkkkkkkkkko..",2:"...g........g...",3:"...g........g...",4:"...g........g..."},helmet:{0:".......opo......",1:"......okkko.....",2:"....okkkkkko....",3:"...okkkkkkkko...",4:"...oKKKKKKKKo..."},knot:{0:"......oooo......",1:"......ohho......"},bun:{0:"....oo....oo....",1:"...ohho..ohho..."}};
+const BEARD={long:{8:"...oShhhhhhSo...",9:"....ohhhhhho....",10:".....oohhoo....."},short:{9:"....oShhhhSo...."}};
+const BASEPAL={o:'#1a1210',s:'#f1c9a0',S:'#d49a72',e:'#1a1210',c:'#efe6cf',f:'#3a2a22'};
+const SPR={servant:{gear:'knot',pal:{h:'#2a2320',r:'#8a6a45',R:'#5c452c',b:'#3d2f22',g:'#a68a5c'}},
+kongming:{gear:'guan',beard:'short',pal:{h:'#1a1414',r:'#eef0e6',R:'#a9b9a8',b:'#2f8a66',g:'#2f8a66',k:'#1e3a30',K:'#7fe0b8',c:'#2f8a66'}},
+zhouyu:{gear:'helmet',pal:{h:'#1a1210',r:'#c8392c',R:'#7a1d16',b:'#e0bd62',g:'#e0bd62',k:'#e0bd62',K:'#fff0b0',p:'#f4f4f4',c:'#f3e2b0'}},
+lusu:{gear:'guan',beard:'short',pal:{h:'#2a2320',r:'#3f6f9a',R:'#284a6a',b:'#d8b45a',g:'#9fc0e0',k:'#1c1c24',K:'#d8b45a'}},
+caocao:{gear:'crown',beard:'short',pal:{h:'#141216',r:'#1e2a44',R:'#0e1424',b:'#c9a14a',g:'#c9a14a',k:'#0e1424',c:'#c9a14a'}},
+weisol:{gear:'helmet',pal:{h:'#141216',r:'#2c3a5a',R:'#18203a',b:'#8a8a9a',g:'#3a4a6a',k:'#3a4560',K:'#9aa6c0',p:'#4a5a80'}},
+weigen:{gear:'helmet',beard:'short',pal:{h:'#141216',r:'#33507a',R:'#1d3050',b:'#c9a14a',g:'#c9a14a',k:'#c9a14a',K:'#f3dd9c',p:'#2a4a8a'}},
+clerk:{gear:'guan',pal:{h:'#1f1a1a',r:'#7a3a30',R:'#4e231d',b:'#d8b45a',g:'#9a5040',k:'#111',K:'#d8b45a'}},
+wusol:{gear:'helmet',pal:{h:'#2a2320',r:'#8d2f28',R:'#5a1c17',b:'#c9a14a',g:'#a0452f',k:'#7a6040',K:'#c9a14a',p:'#c8392c'}},
+teller:{gear:'knot',beard:'long',pal:{h:'#a8a59a',r:'#7a5a3a',R:'#4e3a26',b:'#2a1a12',g:'#5a4030'}}};
+
+const spriteCache={};
+function spriteImg(type,step){const key=type+step;if(spriteCache[key])return spriteCache[key];const def=SPR[type]||SPR.servant,pal={...BASEPAL,...def.pal},rows=BODY.slice();if(step){rows[21]=WALK[0];rows[22]=WALK[1];}const over={...(GEAR[def.gear]||{}),...(def.beard?BEARD[def.beard]:{})};for(const [r,line] of Object.entries(over)){const base=rows[r].split('');[...line].forEach((ch,x)=>{if(ch!=='.')base[x]=ch;});rows[r]=base.join('');}if(def.rows)for(const [r,line] of Object.entries(def.rows))rows[r]=line;
+const c=document.createElement('canvas');c.width=16;c.height=23;const g=c.getContext('2d');rows.forEach((line,y)=>[...line].forEach((ch,x)=>{if(ch==='.')return;g.fillStyle=pal[ch]||pal.r;g.fillRect(x,y,1,1);}));spriteCache[key]=c;return c;}
+function sprite(x,y,type,{flip=false,step=0,prop=null}={}){ctx.fillStyle='#00000055';ctx.beginPath();ctx.ellipse(x,y,14,4,0,0,Math.PI*2);ctx.fill();const img=spriteImg(type,step);ctx.save();ctx.translate(Math.round(x),Math.round(y-46));if(flip){ctx.scale(-1,1);ctx.drawImage(img,-16,0,32,46);}else ctx.drawImage(img,-16,0,32,46);ctx.restore();if(type==='guard'){rect(x+15,y-58,2,54,'#6b5a3c');poly([[x+13,y-58],[x+16,y-66],[x+19,y-58]],'#c9ccd2');}if(prop==='jade'){ctx.fillStyle='#dff5e6';ctx.beginPath();ctx.arc(x,y-20,5,0,Math.PI*2);ctx.fill();ctx.fillStyle='#2f8a66';ctx.beginPath();ctx.arc(x,y-20,1.6,0,Math.PI*2);ctx.fill();}if(prop==='fan'){rect(x+9,y-31,7,9,'#f3efe2');rect(x+10,y-30,5,1,'#c9c2a8');rect(x+11,y-22,2,6,'#8a6a2a');}if(prop==='thorn'){rect(x-12,y-42,24,3,'#6b4a2a');for(let k=0;k<5;k++)rect(x-10+k*5,y-45,1,3,'#8a6a3a');}}
+function banner(x,y,char,color,w=26,h=58){rect(x+w/2-1,y-6,2,6,'#6b5a3c');rect(x,y,w,h,color);rect(x,y,w,3,'#e0bd62');rect(x,y+h-3,w,3,'#e0bd62');poly([[x,y+h],[x+w/2,y+h+8],[x+w,y+h]],color);ctx.font='bold 16px serif';ctx.fillStyle='#f3dd9c';ctx.textAlign='center';ctx.fillText(char,x+w/2,y+h/2+6);ctx.textAlign='left';}
+function lantern(x,y,t){const k=.6+.4*Math.sin(t*.004+x);ctx.fillStyle=`rgba(255,190,90,${.18*k})`;ctx.beginPath();ctx.arc(x,y+9,22,0,Math.PI*2);ctx.fill();rect(x-1,y-8,2,8,'#3a2a22');rect(x-6,y,12,17,'#d0402e');rect(x-7,y,14,2,'#e0bd62');rect(x-7,y+15,14,2,'#e0bd62');rect(x-3,y+3,6,11,'#ff9b5a');}
+function roofLine(x,y,w,col,trim,h=20){poly([[x-18,y+h],[x+w+18,y+h],[x+w-h*.9,y],[x+h*.9,y]],col);ctx.globalAlpha=.35;for(let k=x-10;k<x+w+12;k+=9)rect(k,y+4,2,h-4,'#000');ctx.globalAlpha=1;rect(x+h*.9-4,y-4,w-h*1.8+8,5,trim);rect(x-18,y+h,w+36,4,trim);poly([[x-18,y+h+4],[x-30,y+h-8],[x-12,y+h]],trim);poly([[x+w+18,y+h+4],[x+w+30,y+h-8],[x+w+12,y+h]],trim);poly([[x+h*.9-6,y+1],[x+h*.9-14,y-9],[x+h*.9,y-2]],trim);poly([[x+w-h*.9+6,y+1],[x+w-h*.9+14,y-9],[x+w-h*.9,y-2]],trim);}
+function clouds(t,col,y0=20){for(let j=0;j<5;j++){const x=((j*170+(prefs.reduced?0:t*.006))%820)-120,y=y0+(j%3)*16;rect(x,y,60,6,col);rect(x+12,y-6,34,6,col);rect(x+40,y+6,40,5,col);}}
+function mountains(cols,base){cols.forEach((c,k)=>{for(let j=0;j<7;j++){const x=j*110-60+k*45,h=50+((j*37+k*23)%40);poly([[x,base],[x+70,base-h],[x+150,base]],c);}});}
+function hall(theme,t){const q=theme==='wei',P=q?{wall:'#3d3549',wall2:'#2a2433',pil:'#221d29',pilHi:'#6a5a3a',gold:'#d2a84e',floor:'#5a5160',floor2:'#4a4250',rug:'#5a1a16',ban:'#141018',lat:'#1d1824'}:{wall:'#6e2a20',wall2:'#5a2219',pil:'#a3271f',pilHi:'#d04a3a',gold:'#e0bd62',floor:'#8a6a4a',floor2:'#7a5c3f',rug:'#8f2a22',ban:'#a3271f',lat:'#3a140f'};
+rect(0,0,640,210,P.wall);rect(0,0,640,30,P.wall2);rect(0,28,640,3,P.gold);for(let x=0;x<640;x+=40)rect(x+6,8,28,14,P.lat);
+for(const [x,w] of [[90,110],[440,110]]){rect(x,60,w,96,P.lat);for(let k=0;k<w;k+=12)rect(x+k,60,2,96,P.gold+'66');for(let k=0;k<96;k+=12)rect(x,60+k,w,2,P.gold+'66');rect(x-3,57,w+6,3,P.gold);rect(x-3,156,w+6,3,P.gold);}
+rect(250,70,140,100,'#1a1210');rect(254,74,132,92,q?'#3a3430':'#c9a14a');for(let k=0;k<5;k++){rect(262+k*26,82,18,76,q?'#2a2530':'#a3271f');rect(266+k*26,90,10,60,q?'#3a3440':'#d8b45a');}
+rect(0,206,640,154,P.floor);for(let y=214;y<360;y+=18){rect(0,y,640,1,P.floor2);for(let x=((y/18)%2)*32;x<640;x+=64)rect(x,y,1,18,P.floor2);}
+rect(240,170,160,14,P.gold);rect(232,184,176,12,P.floor2);rect(224,196,192,12,P.floor);rect(224,206,192,2,'#0004');
+poly([[285,208],[355,208],[420,360],[220,360]],P.rug);poly([[292,208],[348,208],[405,360],[235,360]],q?'#5e1a16':'#a83228');for(let y=230;y<360;y+=26)rect(252+(y-230)*.25,y,136-(y-230)*.5+((y-230)*.5),2,P.gold+'88');
+for(const x of [40,170,450,580]){rect(x,0,24,214,P.pil);rect(x+4,0,4,214,P.pilHi);rect(x-4,30,32,8,P.gold);rect(x-6,204,36,12,P.gold);rect(x-6,214,36,4,'#0006');}
+banner(120,40,q?'曹':'吳',P.ban);banner(496,40,q?'曹':'周',P.ban);lantern(130,170,t);lantern(510,170,t);}
+function river(y0,y1,c1,c2,t,ripple='#ffffff22'){const g=ctx.createLinearGradient(0,y0,0,y1);g.addColorStop(0,c1);g.addColorStop(1,c2);ctx.fillStyle=g;ctx.fillRect(0,y0,640,y1-y0);for(let j=0;j<26;j++){const x=(j*83+(prefs.reduced?0:t*.015))%680-20,y=y0+6+(j%7)*((y1-y0-10)/7);rect(x,y,12+(j%3)*9,2,ripple);}}
+function deck(y0,c='#7a5230',c2='#5e3e22'){rect(0,y0,640,360-y0,c);for(let y=y0+14;y<360;y+=16)rect(0,y,640,2,c2);for(let x=40;x<640;x+=120)rect(x,y0,2,360-y0,c2);rect(0,y0-10,640,10,'#4a2e18');for(let x=8;x<640;x+=40){rect(x,y0-30,6,22,'#4a2e18');}rect(0,y0-32,640,5,'#6b4424');}
+function straw(x,y,arrows=0){rect(x,y,14,22,'#d9c088');rect(x-2,y+4,18,3,'#b89a5a');rect(x-2,y+14,18,3,'#b89a5a');for(let k=0;k<arrows;k++){const ax=x+1+(k*5)%13,ay=y+2+(k*7)%16;rect(ax,ay-8,1,9,'#efe3c4');rect(ax-1,ay-9,3,2,'#c8392c');}}
+function farBoat(x,y,s=1,col='#1d2430'){poly([[x,y],[x+70*s,y],[x+60*s,y+10*s],[x+10*s,y+10*s]],col);rect(x+30*s,y-26*s,2*s,26*s,col);poly([[x+32*s,y-24*s],[x+50*s,y-10*s],[x+32*s,y-4*s]],col);}
+function fogLayer(t,d=.5){if(prefs.reduced){ctx.fillStyle=`rgba(220,228,236,${d*.45})`;ctx.fillRect(0,0,640,360);return;}for(let j=0;j<7;j++){const x=((j*190+t*.02*(1+j%3))%900)-260,y=40+j*46;ctx.fillStyle=`rgba(225,232,240,${d*(.18+.06*(j%3))})`;ctx.beginPath();ctx.ellipse(x,y,220,34,0,0,Math.PI*2);ctx.fill();}ctx.fillStyle=`rgba(210,220,232,${d*.22})`;ctx.fillRect(0,0,640,360);}
+function camp(y,t,near=false){rect(0,y,640,near?60:26,'#2a1e18');for(let x=0;x<640;x+=near?16:10){rect(x+2,y-(near?18:8),near?12:7,near?22:10,'#3a2a20');}for(const x of [90,330,560]){rect(x,y-(near?90:44),near?26:12,near?90:44,'#2a1e18');rect(x-6,y-(near?96:48),near?38:24,6,'#3a2a20');}for(const x of [60,200,420,600]){const k=.6+.4*Math.sin(t*.006+x);ctx.fillStyle=`rgba(255,170,80,${.25*k})`;ctx.beginPath();ctx.arc(x,y-(near?24:10),near?18:9,0,Math.PI*2);ctx.fill();rect(x-1,y-(near?28:12),3,near?8:4,'#ffb050');}banner(250,y-(near?80:40),'曹','#1e2a44',near?24:14,near?50:26);if(near)banner(470,y-80,'曹','#1e2a44',24,50);}
+function drawScene(scene,t){const i=state.i;
+if(scene==='tent'){hall('wu',t);rect(300,214,40,10,'#efe3c4');rect(304,216,32,2,'#8a6a2a');rect(304,220,24,2,'#8a6a2a');}
+else if(scene==='boat'){const g=ctx.createLinearGradient(0,0,0,130);g.addColorStop(0,'#86aac8');g.addColorStop(1,'#efd9b0');ctx.fillStyle=g;ctx.fillRect(0,0,640,130);clouds(t,'#ffffff66',24);mountains(['#7d93a0','#5f7a7a'],130);river(120,226,'#4f8aa0','#2f6478',t,'#bfe0e844');
+for(const [x,y,s] of [[60,150,.7],[520,140,.6]])farBoat(x,y,s,'#2d4a58');poly([[230,190],[430,190],[410,214],[250,214]],'#6b4424');rect(260,168,90,22,'#8a5a32');roofLine(262,150,86,'#2f5f4a','#d8b45a',16);rect(278,174,20,14,'#2a1a12');rect(312,174,20,14,'#2a1a12');rect(380,150,3,40,'#4a2e18');rect(372,188,16,4,'#4a2e18');
+rect(0,226,640,134,'#9a7a52');for(let y=236;y<360;y+=14){rect(0,y,640,2,'#7a5a3a');for(let x=(y%28);x<640;x+=56)rect(x,y,2,14,'#7a5a3a');}for(let x=20;x<640;x+=60){rect(x,222,8,18,'#5a3a22');}rect(250,214,140,14,'#7a5a3a');if(i===2){for(let k=0;k<4;k++)straw(470+k*26,250);}}
+else if(scene==='fog'||scene==='fogcamp'){ctx.fillStyle='#16202c';ctx.fillRect(0,0,640,360);const g=ctx.createLinearGradient(0,0,0,170);g.addColorStop(0,'#0e1622');g.addColorStop(1,'#33414e');ctx.fillStyle=g;ctx.fillRect(0,0,640,170);if(scene==='fogcamp')camp(132,t);river(150,214,'#24323e','#1c2832',t,'#8aa0b022');for(let k=0;k<5;k++){farBoat(30+k*130,182,.8,'#0f161e');}for(let k=0;k<4;k++)rect(100+k*130,186,70,1,'#5a4a36');
+deck(232);for(let k=0;k<9;k++)straw(16+k*72,206,scene==='fogcamp'&&answered(4)?3:0);if(scene==='fogcamp'){for(const x of [180,460]){rect(x-14,276,28,22,'#8a2a22');rect(x-16,272,32,6,'#c9a14a');ctx.fillStyle='#e8d8b8';ctx.beginPath();ctx.ellipse(x,274,13,4,0,0,Math.PI*2);ctx.fill();}rect(296,300,48,18,'#5a3a22');rect(304,294,8,8,'#c9a14a');rect(326,294,8,8,'#c9a14a');}}
+else if(scene==='camp'){ctx.fillStyle='#121a26';ctx.fillRect(0,0,640,360);const g=ctx.createLinearGradient(0,0,0,150);g.addColorStop(0,'#0c1220');g.addColorStop(1,'#3a4656');ctx.fillStyle=g;ctx.fillRect(0,0,640,150);river(110,190,'#26323e','#1e2a36',t,'#8aa0b022');if(!prefs.reduced&&answered(5)){for(let j=0;j<40;j++){const p=((t*.0012+j*.137)%1),x=640-p*700+(j*37)%120,y=200-p*120+(j*13)%40;ctx.strokeStyle='rgba(239,227,196,.7)';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+14,y+6);ctx.stroke();}}
+camp(214,t,true);rect(0,214,640,146,'#4a3a2c');for(let y=226;y<360;y+=16)rect(0,y,640,2,'#3a2c20');for(let x=0;x<640;x+=80)rect(x,214,2,146,'#3a2c20');for(let r=0;r<2;r++)for(let k=0;k<6;k++)sprite(40+k*100+r*50,248+r*14,'weisol',{flip:true});}
+else if(scene==='dawn'){const g=ctx.createLinearGradient(0,0,0,170);g.addColorStop(0,'#3a5a8a');g.addColorStop(.6,'#f0a868');g.addColorStop(1,'#f8d8a0');ctx.fillStyle=g;ctx.fillRect(0,0,640,170);ctx.fillStyle='#ffe2a0';ctx.beginPath();ctx.arc(520,150,34,0,Math.PI*2);ctx.fill();clouds(t,'#ffffff55',30);mountains(['#6a5a70','#4a4a60'],160);river(150,214,'#c88a5a','#6a6a7a',t,'#fff0c844');for(let k=0;k<5;k++){const x=20+k*130;farBoat(x,186,.8,'#3a2a22');for(let a=0;a<9;a++)rect(x+8+a*6,170+(a%3)*3,1,14,'#efe3c4');}
+deck(232,'#8a5a32','#6a4224');for(let k=0;k<9;k++)straw(16+k*72,206,9);}
+else if(scene==='shore'){const g=ctx.createLinearGradient(0,0,0,140);g.addColorStop(0,'#94b8d0');g.addColorStop(1,'#f2e2bc');ctx.fillStyle=g;ctx.fillRect(0,0,640,140);clouds(t,'#ffffff77',26);mountains(['#8a9aa8','#6a8a7a'],136);river(130,200,'#5a9ab0','#3a7a90',t,'#ffffff33');for(let k=0;k<4;k++){farBoat(40+k*90,160,.7,'#5a3a22');for(let a=0;a<7;a++)rect(48+k*90+a*6,148,1,12,'#efe3c4');}
+rect(0,196,640,164,'#cbb48a');for(let y=210;y<360;y+=13)for(let x=(y%26);x<640;x+=37)rect(x,y,4,2,'#b49c72');rect(450,120,170,100,'#a3271f');poly([[440,124],[535,84],[630,124]],'#7d1a14');rect(515,160,40,60,'#3a140f');banner(460,70,'吳','#a3271f',20,40);banner(590,70,'周','#a3271f',20,40);for(let k=0;k<5;k++){const x=150+k*48,y=300+(k%2)*10;rect(x,y,34,12,'#8a6a3a');for(let a=0;a<10;a++)rect(x+2+a*3,y-8,1,10,'#efe3c4');}}
+else{hall('wu',t);}}
+
+function tree(x,y,s=1){rect(x-3*s,y,6*s,26*s,'#5a4a36');for(let j=0;j<3;j++)poly([[x-22*s+j*3*s,y+j*8*s],[x,y-30*s+j*8*s],[x+22*s-j*3*s,y+j*8*s]],j%2?'#3b7261':'#2b5c51');rect(x-12*s,y-6*s,9*s,3*s,'#5a9a7a');}
+let vignette=null;function drawVignette(){if(!vignette){vignette=document.createElement('canvas');vignette.width=640;vignette.height=360;const g=vignette.getContext('2d'),gr=g.createRadialGradient(320,200,140,320,200,420);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.55)');g.fillStyle=gr;g.fillRect(0,0,640,360);}ctx.drawImage(vignette,0,0);}
+const NPCS=[[{who:'孔明',x:330,y:262},{who:'說書人',x:70,y:300}],[{who:'周瑜',x:320,y:226},{who:'魯肅',x:450,y:268},{who:'軍政司',x:200,y:262},{who:'說書人',x:70,y:312}],[{who:'孔明',x:330,y:262},{who:'說書人',x:70,y:300}],[{who:'孔明',x:360,y:280},{who:'軍士',x:520,y:300},{who:'說書人',x:60,y:322}],[{who:'孔明',x:360,y:280},{who:'軍士',x:180,y:310},{who:'說書人',x:60,y:330}],[{who:'毛玠',x:250,y:302},{who:'于禁',x:380,y:302},{who:'張遼',x:500,y:330},{who:'徐晃',x:570,y:312},{who:'說書人',x:60,y:330}],[{who:'孔明',x:360,y:280},{who:'軍士',x:520,y:300},{who:'說書人',x:60,y:322}],[{who:'周瑜',x:535,y:252},{who:'軍士',x:400,y:300},{who:'說書人',x:60,y:322}]];
+const CLUES=[[560,300],[120,250],[560,300],[300,252],[560,334],[120,250],[300,334],[300,252]];
+function sceneNPCs(){return NPCS[state.i]||[];}
+function nearestNPC(){if(!state.started)return null;let list=sceneNPCs().map(n=>({...n,d:Math.hypot(n.x-player.x,(n.y-player.y)*1.4)})).sort((a,b)=>a.d-b.d);return list[0]&&list[0].d<=95?list[0]:null;}
+let lastNear='';
+function draw(t){frame=t;const scene=state.started?N[state.i].scene:'fog';drawScene(scene,t);
+if(state.started&&!state.finished){const busy=!$('overlay').classList.contains('hidden')||talkOpen()||!$('cutin').classList.contains('hidden');let dx=0,dy=0;if(!busy){dx=(keys.ArrowRight||keys.d||keys.D?1:0)-(keys.ArrowLeft||keys.a||keys.A?1:0);dy=(keys.ArrowDown||keys.s||keys.S?1:0)-(keys.ArrowUp||keys.w||keys.W?1:0);if(target&&!dx&&!dy){const tx=target.x-player.x,ty=target.y-player.y,d=Math.hypot(tx,ty);if(d<2)target=null;else{dx=tx/d;dy=ty/d;}}}
+if(dx||dy){const len=Math.hypot(dx,dy);player.x=Math.max(24,Math.min(616,player.x+dx/len*2));player.y=Math.max(228,Math.min(348,player.y+dy/len*2));if(dx)player.face=dx>0?1:-1;walkT+=1;}player.moving=!!(dx||dy);
+const near=nearestNPC();const ents=sceneNPCs().map(n=>({...n,npc:true}));ents.push({who:'player',x:player.x,y:player.y});ents.sort((a,b)=>a.y-b.y);
+if(!state.clues.includes(state.i)){const [cx,cy]=CLUES[state.i],k=(Math.sin(t*.006)+1)/2;ctx.fillStyle=`rgba(255,240,170,${.25+k*.35})`;ctx.beginPath();ctx.arc(cx,cy,8+k*4,0,Math.PI*2);ctx.fill();rect(cx-1,cy-7,2,14,'#fff6d0');rect(cx-7,cy-1,14,2,'#fff6d0');}
+for(const e of ents){if(e.npc){const c=CAST[e.who]||{};sprite(e.x,e.y,c.sp||'servant',{flip:e.x>player.x,prop:e.who==='孔明'||e.who==='說書人'?'fan':null});const nm=e.who,w=nm.length*12+14,on=near&&near.who===nm;rect(e.x-w/2,e.y-70,w,17,on?'#e0bd62':'#170807e6');rect(e.x-w/2,e.y-70,w,1,'#e0bd62');rect(e.x-w/2,e.y-54,w,1,'#e0bd62');ctx.font='bold 12px sans-serif';ctx.fillStyle=on?'#2a120c':'#f3dd9c';ctx.textAlign='center';ctx.fillText(nm,e.x,e.y-57);ctx.textAlign='left';if(on){const b=Math.sin(t*.008)*2;rect(e.x-8,e.y-92+b,16,16,'#a3271f');rect(e.x-8,e.y-92+b,16,1,'#f3dd9c');ctx.font='bold 12px sans-serif';ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText('C',e.x,e.y-80+b);ctx.textAlign='left';}}else{const hero=heroOf(state.i),type=CAST[hero].sp;sprite(player.x,player.y,type,{flip:player.face<0,step:player.moving&&Math.floor(walkT/8)%2,prop:hero==='孔明'?'fan':null});poly([[player.x-5,player.y-62],[player.x+5,player.y-62],[player.x,player.y-56]],'#f3dd9c');}}
+const label=near?'與'+near.who+'對話':'走近角色';if(label!==lastNear){$('talkLabel').textContent=label;$('talkBtn').classList.toggle('near',!!near);lastNear=label;}}
+if(!prefs.reduced){const pc={tent:'#ffd98a',boat:'#fff0c0',fog:'#e8eef4',fogcamp:'#ffc880',camp:'#ffb070',dawn:'#ffe2a0',shore:'#fff0c0'}[scene]||'#fff';for(let j=0;j<14;j++){const x=(j*97+t*.01*(1+j%3))%660-10,y=(j*53+t*.018*(1+j%2))%360;ctx.globalAlpha=.35+.3*Math.sin(t*.003+j);rect(x,y,2,2,pc);}ctx.globalAlpha=1;}
+if(scene==='fog'||scene==='fogcamp')fogLayer(t,state.i===3&&!answered(3)?.35:.6);else if(scene==='camp')fogLayer(t,.5);else if(scene==='dawn')fogLayer(t,.12);drawVignette();requestAnimationFrame(draw);}
+let target=null;
+cv.addEventListener('click',e=>{if(!state.started||state.finished)return;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*640,y=(e.clientY-r.top)/r.height*360;const hit=sceneNPCs().find(n=>Math.abs(n.x-x)<20&&y>n.y-60&&y<n.y+6);if(hit&&Math.hypot(hit.x-player.x,(hit.y-player.y)*1.4)<=95){talkTo(hit.who);return;}target={x:Math.max(24,Math.min(616,x)),y:Math.max(228,Math.min(348,y))};sfx('tap');});
+
+/* ---------------- 小遊戲 ---------------- */
+let mini=null;function stopMini(){if(mini&&mini.raf)cancelAnimationFrame(mini.raf);if(mini&&mini.cleanup)mini.cleanup();mini=null;}
+function showMission(){if(!state.started){toast('先開始故事，探索就會開始。');return;}const q=sideQuest();if(q==='arrows')showArrows();else if(q==='plot')showPlot();else inspect();}
+function earn(key,msg){if(state[key])return;state[key]=true;save();renderSide();sfx('win');toast('◆ 成就解鎖：'+msg);}
+// 草船受箭：兩邊草束各可插滿六萬枝；要掉轉船頭才能受滿十萬；霧散前要船頭向東、順流收船。
+function showArrows(){openModal('小遊戲 · 草船受箭',`<p class="mini-intro">五更大霧，二十隻船已在曹營外一字排開。擂鼓吶喊，引曹軍放箭；一邊草束插滿了，就掉轉船頭用另一邊受箭。霧散之前，要讓船頭向東，順流收船急回！</p><canvas id="arrowCv" width="640" height="300" class="mini-canvas" aria-label="草船受箭小遊戲畫面"></canvas><div class="arrow-hud"><div><span>北面受箭的一邊</span><b id="arSide">右舷</b></div><div><span>左舷草束</span><b id="arL">0</b></div><div><span>右舷草束</span><b id="arR">0</b></div><div><span>合共</span><b id="arT">0</b></div><div><span>霧</span><b id="arF">100%</b></div></div><div class="tabs mini-ctrl"><button class="btn gold" id="arDrum">擂鼓吶喊（D）</button><button class="btn" id="arTurn">掉轉船頭（空白鍵）</button><button class="btn" id="arBack">收船急回（Enter）</button></div><p id="arMsg" class="mini-status" role="status">船頭向西、船尾向東：右舷朝北受箭。</p>`,'mini');
+const cv2=$('arrowCv'),g=cv2.getContext('2d');const M=mini={type:'arrows',raf:0,L:0,R:0,face:'W',turn:0,drum:0,fog:100,t0:performance.now(),last:performance.now(),done:false,arrows:[],msgT:0};
+const CAP=60000,GOAL=100000,DUR=45000;
+const say=(t)=>{$('arMsg').textContent=t;};
+M.key=k=>{if(M.done)return;if(k==='turn'){if(M.turn>0)return;M.turn=1.1;sfx('tap');say('掉轉船頭中……');}else if(k==='drum'){M.drum=Math.min(1,M.drum+.35);sfx('stamp');}else if(k==='back'){if(M.face!=='E'||M.turn>0){say('逆流難行！先掉轉船頭向東，才能順着江水收船。');sfx('low');return;}finish();}};
+$('arDrum').onclick=()=>M.key('drum');$('arTurn').onclick=()=>M.key('turn');$('arBack').onclick=()=>M.key('back');
+function finish(fail){M.done=true;const T=M.L+M.R,win=!fail&&T>=GOAL;sfx(win?'win':'low');const why='<div class="card"><h3>孔明為甚麼這樣安排？</h3><p>① 先「頭西尾東」，再「頭東尾西」：船兩邊的草束都插滿箭，得到的箭加倍，船身也不會因一邊太重而翻側。</p><p>② 中國地勢西高東低，長江向東流：最後船頭朝東便是順流，撤退快得多，曹軍「追之不及」。</p></div>';
+$('modalBody').insertAdjacentHTML('beforeend',`<div class="mini-result ${win?'win':''}"><h3>${win?'借得十萬餘箭！':fail?'霧已散盡……':'箭數未足'}</h3><p>${win?`二十隻船共插 ${T.toLocaleString()} 枝箭。軍士齊聲高叫：「謝丞相箭！」`:fail?'日高霧散，曹軍看清了虛實。下次留意霧氣，及早掉轉船頭、收船急回。':`只得 ${T.toLocaleString()} 枝箭。一邊草束最多插六萬枝——記得掉轉船頭，用另一邊受箭。`}</p><div class="tabs"><button class="btn gold" id="arAgain">${win?'再玩一次':'再試一次'}</button></div></div>${why}`);$('arAgain').onclick=showArrows;if(win)earn('arrows','草船受箭');}
+function frame(now){if(!mini||mini!==M)return;const dt=Math.min(.05,(now-M.last)/1000);M.last=now;if(!M.done){M.fog=Math.max(0,100-(now-M.t0)/DUR*100);M.drum=Math.max(0,M.drum-dt*.18);if(M.turn>0){M.turn-=dt;if(M.turn<=0){M.turn=0;M.face=M.face==='W'?'E':'W';say(M.face==='E'?'頭東尾西：左舷朝北受箭；船頭已向東，可以順流收船。':'頭西尾東：右舷朝北受箭。');}}
+const rate=(1800+M.drum*2400)*(M.turn>0?0:1),side=M.face==='W'?'R':'L',gain=rate*dt;if(gain>0){if(M[side]<CAP)M[side]=Math.min(CAP,M[side]+gain);else if(now-M.msgT>1800){M.msgT=now;say('這一邊的草束已插滿了！掉轉船頭，用另一邊受箭。');}}
+if(Math.random()<(.35+M.drum)*dt*30)M.arrows.push({x:60+Math.random()*520,y:40,vy:260+Math.random()*120});
+if(M.fog<=0)finish(true);else if(M.fog<22&&now-M.msgT>2500){M.msgT=now;say('霧快散了！船頭要向東，然後「收船急回」。');}}
+draw2();$('arL').textContent=Math.round(M.L).toLocaleString();$('arR').textContent=Math.round(M.R).toLocaleString();$('arT').textContent=Math.round(M.L+M.R).toLocaleString();$('arF').textContent=Math.round(M.fog)+'%';$('arSide').textContent=M.turn>0?'掉頭中':M.face==='W'?'右舷':'左舷';if(!M.done)M.raf=requestAnimationFrame(frame);}
+function draw2(){const W=640,H=300;g.fillStyle='#24364a';g.fillRect(0,0,W,H);for(let y=60;y<H;y+=14){g.fillStyle=y%28?'#2b4058':'#30475f';g.fillRect(0,y,W,2);}
+g.fillStyle='#3a2a22';g.fillRect(0,0,W,46);for(let x=6;x<W;x+=18){g.fillStyle='#5a4030';g.fillRect(x,8,10,38);}for(let x=30;x<W;x+=60){g.fillStyle='#1e2a44';g.fillRect(x,30,8,12);g.fillStyle='#c9b27a';g.fillRect(x+2,26,4,4);}
+M.arrows=M.arrows.filter(a=>{a.y+=a.vy/60;g.fillStyle='#e8dcc0';g.fillRect(a.x,a.y,2,10);return a.y<180;});
+const cx=320,cy=196,p=(1.1-M.turn)/1.1,ang=M.turn>0?(M.face==='W'?Math.PI*(1-p):Math.PI*p):(M.face==='W'?Math.PI:0);const tilt=Math.max(-.12,Math.min(.12,(M.L-M.R)/CAP*.12));
+g.save();g.translate(cx,cy);g.rotate(ang);g.scale(1,1+tilt);g.fillStyle='#6b4424';g.beginPath();g.moveTo(-160,-22);g.lineTo(130,-22);g.lineTo(170,0);g.lineTo(130,22);g.lineTo(-160,22);g.closePath();g.fill();g.fillStyle='#8a5a32';g.fillRect(-150,-14,270,28);g.fillStyle='#2f5f8a';g.fillRect(-60,-12,90,24);
+[-1,1].forEach(s=>{const amt=(s<0?M.L:M.R)/CAP;for(let k=0;k<12;k++){const x=-140+k*22;g.fillStyle='#d9c088';g.fillRect(x,s<0?-30:22,12,8);const n=Math.round(amt*6);g.fillStyle='#efe3c4';for(let j=0;j<n;j++)g.fillRect(x+1+j*2,s<0?-40:30,1,10);}});
+g.fillStyle='#f3dd9c';g.beginPath();g.moveTo(150,-8);g.lineTo(166,0);g.lineTo(150,8);g.closePath();g.fill();g.restore();g.fillStyle='#f3dd9c';g.font='bold 13px sans-serif';g.fillText(M.turn>0?'船頭：掉轉中':M.face==='W'?'船頭 ← 西':'船頭 → 東',cx-40,262);
+g.fillStyle='#f3dd9c';g.font='bold 13px sans-serif';g.fillText('北 · 曹操水寨',12,62);g.fillText(M.face==='E'&&!M.turn?'→ 東：順流':'← 西：逆流',M.face==='E'&&!M.turn?540:12,288);
+g.fillStyle=`rgba(225,232,240,${.08+M.fog/100*.38})`;g.fillRect(0,0,W,H);if(Math.abs(M.L-M.R)>40000){g.fillStyle='#c8392c';g.font='bold 16px sans-serif';g.fillText('船身傾側！',540,280);}}
+const onKey=e=>{if(modalType!=='mini'||!mini||mini.type!=='arrows')return;if(e.key===' '){e.preventDefault();M.key('turn');}else if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();M.key('back');}else if(e.key==='d'||e.key==='D')M.key('drum');};document.addEventListener('keydown',onKey);M.cleanup=()=>document.removeEventListener('keydown',onKey);
+M.raf=requestAnimationFrame(frame);}
+// 情節卷軸：把八段的情節概述放進開端、發展、高潮、結局。
+const PLOT=['孔明識破反間計，周瑜決意殺他。','周瑜設局，孔明立下軍令狀，三日交十萬枝箭。','孔明向魯肅借船，囑咐不可再讓周瑜知道。','第三日四更，孔明邀魯肅取箭，船隊在大霧中駛向北岸。','船近曹寨，擂鼓吶喊；孔明笑與魯肅酌酒。','曹操不敢出兵，令萬餘弓弩手放箭；孔明受箭而回。','孔明向魯肅解說借箭的策略。','周瑜得知取箭經過，自歎不如孔明。'];
+function showPlot(){const order=[3,0,6,1,5,2,7,4];let pick={};openModal('小遊戲 · 情節卷軸',`<p class="mini-intro">把八段情節放進四個階段。提示：開端交代矛盾；發展推進情節；高潮是最緊張的一刻；結局解開懸念。</p><div class="plot-list">${order.map(i=>`<div class="plot-row" data-p="${i}"><p>${PLOT[i]}</p><div class="tabs">${CHAPTERS.map((c,k)=>`<button class="btn small" data-st="${k}">${c}</button>`).join('')}</div></div>`).join('')}</div><div class="tabs"><button class="btn gold" id="plotCheck">核對</button></div><p id="plotMsg" class="mini-status" role="status"></p>`,'mini');
+document.querySelectorAll('.plot-row').forEach(r=>r.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{pick[r.dataset.p]=+b.dataset.st;r.querySelectorAll('[data-st]').forEach(x=>x.classList.toggle('gold',x===b));r.classList.remove('ok','bad');sfx('tap');}));
+$('plotCheck').onclick=()=>{let ok=0;document.querySelectorAll('.plot-row').forEach(r=>{const p=+r.dataset.p,good=pick[p]===N[p].c;r.classList.toggle('ok',good);r.classList.toggle('bad',pick[p]!==undefined&&!good);if(good)ok++;});if(ok===8){$('plotMsg').innerHTML='全對！開端第1段；發展第2至4段；高潮第5至6段；結局第7至8段。';earn('plot','情節卷軸');}else{$('plotMsg').textContent=`答對 ${ok} / 8。紅色的再想想：哪一段最緊張？哪一段解開懸念？`;sfx('low');}};}
+
+/* ---------------- 人物名鑑 ---------------- */
+let appearCache=null;
+function appearOf(who){if(!appearCache){appearCache={};const add=(w,i)=>{(appearCache[w]=appearCache[w]||new Set()).add(i);};SCRIPT.forEach((sc,i)=>sc.pre.concat(sc.post).forEach(l=>{if(l[0])add(l[0],i);}));NPCS.forEach((list,i)=>list.forEach(n=>add(n.who,i)));N.forEach((n,i)=>add(heroOf(i),i));}return [...(appearCache[who]||[])].sort((a,b)=>a-b);}
+function cardOpen(c){return teacherMode||appearOf(c.who).some(i=>state.seen.includes(i));}
+function cardCount(){return CARDS.filter(cardOpen).length;}
+const FAC_CLASS={吳:'zhao',曹:'qin',蜀:'shu',書:'shu'};
+function cardArt(c){const src=CARD_ART[c.k]||PORTRAIT[c.k];return src?`<img src="${src}" alt="${esc(c.who)}立繪">`:crestSVG(c.who,CAST[c.who]||{crest:c.who[0],fac:'wu',gear:'guan'});}
+function cardHTML(c,big=false){return `<div class="tcard ${FAC_CLASS[c.fac]||'zhao'} s${c.star}${big?' big':''}${CARD_ART[c.k]?'':' fallback'}"><div class="tc-art">${cardArt(c)}</div><div class="tc-sheen"></div><div class="tc-top"><span class="tc-seal">${c.fac}</span><span class="tc-star">${'★'.repeat(c.star)}</span></div><div class="tc-name"><b>${esc(c.who)}</b></div><div class="tc-foot"><div class="tc-role">${esc(c.role)}</div><div class="tc-stats">${['統','武','智'].map((t,j)=>`<span class="st${j}"><i>${t}</i><b>${c.st[j]}</b></span>`).join('')}</div><div class="tc-skill"><i>計略</i><b>${esc(c.sk)}</b></div></div></div>`;}
+function showCards(){const n=cardCount();openModal('人物名鑑',`<p class="muted">${teacherMode?'教師模式：全部 '+CARDS.length+' 張已解鎖（不計入學生收藏）。':'已收集 '+n+' / '+CARDS.length+' 張。讀完人物登場的那一段，便會收錄他的名鑑卡。'}</p><div class="card-grid">${CARDS.map((c,i)=>cardOpen(c)?`<button class="card-slot" data-card="${i}" aria-label="${esc(c.who)}名鑑卡">${cardHTML(c)}</button>`:`<div class="card-slot locked" aria-label="未收集"><div class="tcard locked"><span>？</span><small>第 ${N[appearOf(c.who)[0]||0].para} 段登場</small></div></div>`).join('')}</div>`,'cards');document.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>showCard(+b.dataset.card));}
+function showCard(i){const c=CARDS[i];openModal('人物名鑑 · '+c.who,`<div class="card-detail">${cardHTML(c,true)}<div class="card-back"><span class="eyebrow">${c.fac==='書'?'說書':c.fac+'方'} · ${esc(c.role)}</span><h3>計略「${esc(c.sk)}」</h3><blockquote class="quote">「${esc(c.yuan)}」</blockquote><p class="small muted">羅貫中《三國演義》第四十六回</p><div class="tag-row">${c.tags.map(t=>`<span class="badge">${esc(t)}</span>`).join('')}</div><p>${esc(c.bio)}</p><p class="small">登場：${appearOf(c.who).map(j=>`第 ${N[j].para} 段`).join('、')}</p><div class="tabs"><button class="btn" id="cardBack">◀ 返回名鑑</button>${i>0?'<button class="btn" id="cardPrev">上一張</button>':''}${i<CARDS.length-1?'<button class="btn" id="cardNext">下一張</button>':''}</div></div></div>`,'card');$('cardBack').onclick=showCards;const nav=d=>{let j=i+d;while(CARDS[j]&&!cardOpen(CARDS[j]))j+=d;if(CARDS[j])showCard(j);};if($('cardPrev'))$('cardPrev').onclick=()=>nav(-1);if($('cardNext'))$('cardNext').onclick=()=>nav(1);}
+
+/* ---------------- 工作紙 ---------------- */
+let wsReveal=false,wsProject=false;
+function wsOpen(it){return teacherMode||answered(it.need);}
+function wsText(it){const v=state.ws[it.id]||[];let k=0;return it.parts.map(p=>typeof p==='string'?p:`〔${(p.o[v[k++]]??'＿＿')}〕`).join('');}
+function showWorksheet(sec){const w=wsCounts();openModal('工作紙 · 孔明借箭（甲卷）',`<div class="ws-head"><p class="muted">${teacherMode?'教師模式：全部題目已解鎖。可按「顯示答案」帶領全班核對。':'空格會隨故事解鎖。選好答案後按「核對」；錯了可以再改。'}　答對 ${w.ok} / ${w.all} 個空格。</p><div class="tabs">${teacherMode?`<button class="btn small ${wsReveal?'gold':''}" id="wsReveal">${wsReveal?'隱藏答案':'顯示答案'}</button>`:''}<button class="btn small ${wsProject?'gold':''}" id="wsProject">投影模式</button><button class="btn small" id="wsPrint">列印／存為 PDF</button></div></div><div class="ws ${wsProject?'project':''}">${WORKSHEET.map(s=>`<section class="ws-sec" id="ws-${s.no}"><h3>${s.no}、${s.title}</h3><p class="ws-q">${s.q}</p>${s.items.map(it=>{const open=wsOpen(it),v=state.ws[it.id]||[];let k=0;return `<div class="ws-item ${open?'':'locked'}" data-it="${it.id}"><b class="ws-label">${it.label}</b>${it.quote?`<blockquote class="ws-quote">「${esc(it.quote)}」</blockquote>`:''}<p>${open?it.parts.map(p=>{if(typeof p==='string')return esc(p);const idx=k++,val=wsReveal?p.a:v[idx];return `<select data-k="${idx}" aria-label="${it.label}空格${idx+1}"><option value="">＿＿＿</option>${p.o.map((o,j)=>`<option value="${j}" ${val===j?'selected':''}>${esc(o)}</option>`).join('')}</select>`;}).join(''):`🔒 讀完第 ${N[it.need].para} 段後解鎖`}</p></div>`;}).join('')}${s.items.some(wsOpen)?`<div class="tabs"><button class="btn small gold" data-check="${s.no}">核對</button><span class="ws-msg" id="wsm-${s.no}"></span></div>`:''}</section>`).join('')}</div>`,'ws');
+document.querySelectorAll('.ws-item select').forEach(sel=>sel.onchange=()=>{const id=sel.closest('.ws-item').dataset.it;const v=state.ws[id]||(state.ws[id]=[]);v[+sel.dataset.k]=sel.value===''?undefined:+sel.value;sel.classList.remove('ok','bad');save();renderSide();});
+document.querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>{const s=WORKSHEET.find(x=>x.no===b.dataset.check);let ok=0,all=0;s.items.filter(wsOpen).forEach(it=>{const el=document.querySelector(`[data-it="${it.id}"]`),blanks=it.parts.filter(p=>typeof p==='object');el.querySelectorAll('select').forEach(sel=>{const p=blanks[+sel.dataset.k],good=sel.value!==''&&+sel.value===p.a;all++;if(good)ok++;sel.classList.toggle('ok',good);sel.classList.toggle('bad',!good);});});$('wsm-'+s.no).textContent=ok===all?'✓ 全對！':`答對 ${ok} / ${all}，紅色的再想想。`;sfx(ok===all?'win':'low');const t=wsCounts();if(!teacherMode&&t.ok===t.all)earn('wsdone','工作紙全對');});
+if($('wsReveal'))$('wsReveal').onclick=()=>{wsReveal=!wsReveal;showWorksheet();};$('wsProject').onclick=()=>{wsProject=!wsProject;showWorksheet();};$('wsPrint').onclick=()=>window.print();
+if(sec){const el=$('ws-'+sec);if(el)setTimeout(()=>el.scrollIntoView({block:'start'}),60);}}
+
+
+/* ---------------- 戰報 ---------------- */
+function reportData(){const key=endingKey(),entries=Object.entries(state.answers).filter(([i,a])=>N[i]&&Number.isInteger(a)),matched=entries.filter(([i,a])=>N[i].a===a).length;return {key,e:ENDINGS[key],answered:entries.length,matched,stats:STATS.map(([k,title,sub])=>({k,title,sub,value:score(k),max:N.filter(n=>n.stat===k).length})),endings:state.endings||[],name:state.reportName||'',group:state.reportClass||'',w:wsCounts()};}
+function collectLine(d){return `札記 ${state.seen.length}/${N.length} · 解讀 ${state.motives.length}/${MOTIVES.length} · 名鑑 ${cardCount()}/${CARDS.length} · 線索 ${state.clues.length}/${N.length} · 工作紙 ${d.w.ok}/${d.w.all} · 結局 ${d.endings.length}/4`;}
+function reportMarkup(modal=false){const d=reportData(),art=endArt(d.key);return `<article class="report-card" id="${modal?'modalResultCapture':'resultCapture'}"><div class="report-reminder"><span class="camera-icon">▣</span><div><b>${teacherMode?'教師示範戰報 · 非學生作業':'請截圖保存這份學習戰報'}</b><span>${teacherMode?'此為教師示範，請勿當作學生作業呈交':'按科任老師要求，呈交到 Google Classroom'}</span></div></div><div class="report-art">${art?`<img src="${art}" alt="${d.e.title}結局插畫">`:`<div class="art-fallback"><span>${d.e.symbol}</span></div>`}<div class="art-shade"></div><div class="report-art-title"><span>${d.e.en} · ${d.e.kind}</span><h2>${d.e.title}</h2><p>孔明借箭 · 《三國演義》第四十六回</p></div></div><div class="report-inner"><div class="report-identity"><b>${d.name?esc(d.name):'學習戰報'}${d.group?' · '+esc(d.group):''}</b><span>已作答 ${d.answered} / ${N.length} 段</span></div><div class="report-stats">${d.stats.map(x=>`<div class="report-stat ${x.k}"><span>${x.title} <small>${x.sub}</small></span><strong>${x.value}<small> / ${x.max}</small></strong><div class="stat-track"><i style="width:${x.value/x.max*100}%"></i></div></div>`).join('')}</div><div class="report-accuracy"><b>✓ 與課文相符 ${d.matched} 次</b><span>✕ 不同 ${d.answered-d.matched} 次${d.answered<N.length?' · 未作答 '+(N.length-d.answered)+' 段':''}</span></div><div class="unlock-heading"><b>學習收藏</b><span>${collectLine(d)}</span></div><div class="report-unlocks">${BADGES.map(b=>`<div class="unlock ${state[b.key]?'earned':'locked'}"><span>${b.icon}</span><div><b>${b.name}</b><small>${state[b.key]?'✓ 已解鎖':'尚未解鎖'}</small></div></div>`).join('')}</div><div class="ending-collection">${Object.entries(ENDINGS).map(([k,e])=>`<span class="${d.endings.includes(k)?'earned':''}">${d.endings.includes(k)?'◆':'◇'} ${e.title}</span>`).join('')}</div><section class="report-history"><b>下回分解 · ${d.e.period}</b><p>${d.e.story}</p></section><div class="report-foot"><span>點數依目前選擇計算，重選後會更新。</span></div><p class="report-source">原文出處：羅貫中《三國演義》第四十六回〈用奇謀孔明借箭　獻密計黃蓋受刑〉</p></div></article>`;}
+function settlementBlock(){return `<section><div class="settlement-tools"><div><span class="eyebrow">STORY COMPLETE</span><h2>這一回，說完了。</h2></div><div class="tabs"><button id="reportFocus" class="btn gold">▣ 截圖模式</button><button class="btn" id="reportSave">儲存結算圖</button><button class="btn" id="reportNameBtn">填寫署名（選填）</button></div></div>${reportMarkup()}</section>`;}
+function bindSettlement(){$('reportFocus').onclick=showReport;$('reportSave').onclick=saveReportImage;$('reportNameBtn').onclick=editReportIdentity;}
+function showReport(){openModal('學習戰報 · 截圖呈交',`<div class="capture-actions"><button id="focusSave" class="btn gold">儲存結算圖</button><span>也可直接使用裝置截圖。</span></div>${reportMarkup(true)}`,'report');$('overlay').classList.add('report-mode');$('focusSave').onclick=saveReportImage;}
+function editReportIdentity(){openModal('戰報署名 · 選填',`<p>只會儲存在這個瀏覽器並顯示於你的戰報，不會自動提交。</p><label class="identity-field">姓名或署名<input id="reportNameInput" maxlength="24" value="${esc(state.reportName||'')}" autocomplete="off"></label><label class="identity-field">班別／學號<input id="reportClassInput" maxlength="24" value="${esc(state.reportClass||'')}" autocomplete="off"></label><button id="identitySave" class="btn gold">更新戰報</button>`,'identity');$('identitySave').onclick=()=>{state.reportName=$('reportNameInput').value.trim();state.reportClass=$('reportClassInput').value.trim();save();closeModal();render();$('resultCapture').scrollIntoView({block:'start'});};}
+function wrapReport(g,text,x,y,maxWidth,lineHeight){let line='';for(const char of Array.from(text)){if(g.measureText(line+char).width>maxWidth&&line){g.fillText(line,x,y);y+=lineHeight;line=char;}else line+=char;}if(line){g.fillText(line,x,y);y+=lineHeight;}return y;}
+async function makeReportBlob(){const d=reportData(),c=document.createElement('canvas');c.width=1200;c.height=1960;const g=c.getContext('2d'),serif='"Songti TC","Noto Serif TC",serif',sans='"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif';g.fillStyle='#140a09';g.fillRect(0,0,1200,1960);g.strokeStyle='#d8b45a';g.lineWidth=6;g.strokeRect(18,18,1164,1924);g.lineWidth=2;g.strokeRect(30,30,1140,1900);
+const grd=g.createLinearGradient(0,40,0,150);grd.addColorStop(0,'#f6e3a1');grd.addColorStop(1,'#d8b45a');g.fillStyle=grd;g.fillRect(40,40,1120,112);g.fillStyle='#2a120c';g.font='bold 36px '+sans;g.fillText(teacherMode?'教師示範戰報 · 非學生作業':'▣ 請截圖保存學習戰報',70,88);g.font='27px '+sans;g.fillText(teacherMode?'此為教師示範，請勿當作學生作業呈交':'按科任老師要求，呈交到 Google Classroom',70,130);
+const art=endArt(d.key);let drawn=false;if(art){try{const img=new Image();img.src=art;await new Promise((resolve,reject)=>{if(img.complete&&img.naturalWidth)resolve();else{img.onload=resolve;img.onerror=reject;}});const ar=img.width/img.height,tg=1120/480;let sx=0,sy=0,sw=img.width,sh=img.height;if(ar>tg){sw=img.height*tg;sx=(img.width-sw)/2;}else{sh=img.width/tg;sy=(img.height-sh)*.22;}g.drawImage(img,sx,sy,sw,sh,40,168,1120,480);drawn=true;}catch(e){}}
+if(!drawn){const bg=g.createLinearGradient(0,168,0,648);bg.addColorStop(0,'#33424f');bg.addColorStop(1,'#141a22');g.fillStyle=bg;g.fillRect(40,168,1120,480);g.fillStyle='#e8dcc022';g.font='900 380px '+serif;g.textAlign='center';g.fillText(d.e.symbol,860,560);g.textAlign='left';}
+const sh2=g.createLinearGradient(0,400,0,648);sh2.addColorStop(0,'#140a0900');sh2.addColorStop(1,'#140a09f0');g.fillStyle=sh2;g.fillRect(40,400,1120,248);g.fillStyle='#f3dd9c';g.font='bold 25px '+sans;g.fillText(d.e.en+' · '+d.e.kind,70,512);g.font='900 70px '+serif;g.fillStyle='#fff3c9';g.fillText(d.e.title,66,598);
+g.fillStyle='#f3e8cf';g.font='bold 27px '+sans;g.fillText((d.name||'學習戰報')+(d.group?' · '+d.group:''),70,706);g.font='24px '+sans;g.textAlign='right';g.fillText('已作答 '+d.answered+' / '+N.length+' 段',1130,706);g.textAlign='left';const cols=['#8fe0bb','#f0c35a','#9fb7f0'];d.stats.forEach((s,i)=>{const x=70+i*362;g.fillStyle='#00000088';g.fillRect(x,740,336,194);g.fillStyle=cols[i];g.fillRect(x,740,336,4);g.font='bold 33px '+serif;g.fillText(s.title+' · '+s.sub,x+24,790);g.font='bold 70px '+sans;g.fillText(String(s.value),x+23,874);g.font='27px '+sans;g.fillStyle='#b9a88a';g.fillText('/ '+s.max,x+120,872);g.fillStyle='#0008';g.fillRect(x+24,900,288,8);g.fillStyle=cols[i];g.fillRect(x+24,900,288*s.value/s.max,8);});
+g.fillStyle='#8fe0bb';g.font='bold 30px '+sans;g.fillText('✓ 與課文相符 '+d.matched+' 次',70,992);g.fillStyle='#e79a86';g.fillText('✕ 不同 '+(d.answered-d.matched)+' 次',610,992);g.fillStyle='#f3dd9c';g.fillText('學習收藏',70,1070);g.fillStyle='#b9a88a';g.font='20px '+sans;g.fillText(collectLine(d),210,1070);
+BADGES.forEach((b,i)=>{const x=70+i*362,on=state[b.key];g.fillStyle=on?'#d8b45a26':'#00000066';g.fillRect(x,1100,336,130);g.strokeStyle=on?'#d8b45a':'#4a3a30';g.lineWidth=2;g.strokeRect(x,1100,336,130);g.fillStyle=on?'#f3dd9c':'#7a6e5c';g.font='bold 30px '+serif;g.fillText(b.name,x+22,1150);g.font='22px '+sans;g.fillStyle=on?'#8fe0bb':'#7a6e5c';g.fillText(on?'✓ 已解鎖':'尚未解鎖',x+22,1196);});
+g.font='25px '+sans;Object.entries(ENDINGS).forEach(([k,e],i)=>{g.fillStyle=d.endings.includes(k)?'#f3dd9c':'#7a6e5c';g.fillText((d.endings.includes(k)?'◆ ':'◇ ')+e.title,70+(i%2)*540,1282+Math.floor(i/2)*44);});g.fillStyle='#f3dd9c';g.font='bold 26px '+sans;g.fillText('下回分解 · '+d.e.period,70,1400);g.fillStyle='#f3e8cf';g.font='28px '+sans;wrapReport(g,d.e.story,70,1450,1050,42);g.fillStyle='#8a7d68';g.font='22px '+sans;wrapReport(g,'原文出處：羅貫中《三國演義》第四十六回〈用奇謀孔明借箭　獻密計黃蓋受刑〉',70,1830,1050,34);g.fillStyle='#d8b45a';g.font='bold 24px '+serif;g.fillText('孔明借箭 · 霧江十萬箭',70,1900);return new Promise(resolve=>c.toBlob(resolve,'image/png'));}
+let lastReportURL=null;
+async function saveReportImage(){toast('正在製作可呈交的結算圖……');try{const blob=await makeReportBlob();if(!blob)throw new Error('未能建立圖片');if(lastReportURL)URL.revokeObjectURL(lastReportURL);lastReportURL=URL.createObjectURL(blob);const file=new File([blob],'孔明借箭_'+ENDINGS[endingKey()].title+'_戰報.png',{type:'image/png'});openModal('結算圖已備妥',`<p>手機／平板可長按圖片儲存，或按下載。請按科任老師要求，自行呈交到 Google Classroom。</p><div class="tabs"><a class="btn gold" href="${lastReportURL}" download="${file.name}">下載 PNG 結算圖</a><button class="btn hidden" id="shareReport">分享／儲存到裝置</button></div><img class="saved-report-image" src="${lastReportURL}" alt="包含結局、點數及解鎖內容的完整結算圖">`,'report-image');if(navigator.canShare&&navigator.canShare({files:[file]})){$('shareReport').classList.remove('hidden');$('shareReport').onclick=async()=>{try{await navigator.share({files:[file],title:'孔明借箭 學習戰報'});}catch(e){if(e.name!=='AbortError')toast('未能開啟分享選單，可長按圖片儲存。');}};}toast('結算圖已備妥。');}catch(e){toast('未能製作圖片，請使用「截圖模式」及裝置截圖。');}}
+
+
+/* ---------------- 教師模式 ---------------- */
+function syncCounts(){$('cardCount').textContent=cardCount();}
+function syncTeacherToggle(){$('teacherToggle').setAttribute('aria-checked',String(teacherMode));$('teacherLabel').textContent=teacherMode?'教師模式：開':'教師模式';$('teacherBanner').classList.toggle('hidden',!teacherMode);$('bookCount').textContent=teacherMode?N.length:state.seen.length;syncCounts();}
+function resetPrologue(){$('speaker').textContent='第四十六回 · 用奇謀孔明借箭';$('prompt').textContent='曹操八十萬大軍壓境，孫劉聯手抗曹。江東大都督周瑜，卻在暗中盤算怎樣除掉劉備的軍師孔明……三日之內，十萬枝箭從何而來？';$('choices').innerHTML='';$('feedback').innerHTML='';$('translation').classList.add('hidden');$('replayBtn').classList.add('hidden');}
+function toggleTeacherMode(){
+ if(teacherMode){wsReveal=false;state=teacherSnapshot;saved=teacherSaved;teacherSnapshot=null;teacherMode=false;keys={};stopVoice();syncTeacherToggle();render();if(!state.started)resetPrologue();toast('教師模式已關閉，已還原原有學生進度。');return;}
+ openModal('開啟教師模式',`<p>輸入通行碼，解鎖全部 8 段、人物札記及工作紙，並可在工作紙「顯示答案」帶領全班核對。示範中的作答不會改動原有學生進度；關閉模式或重新載入頁面後結束。</p><form id="teacherForm"><label class="identity-field">教師通行碼<input id="teacherPasscode" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required aria-describedby="teacherError"></label><p id="teacherError" role="alert"></p><button class="btn gold" type="submit">解鎖關卡與札記</button></form>`,'teacher');
+ $('teacherPasscode').focus();$('teacherForm').onsubmit=e=>{e.preventDefault();if($('teacherPasscode').value.toLowerCase()!==atob('bGYyLm5ldA==')){$('teacherError').textContent='通行碼不正確，請再試一次。';$('teacherPasscode').setAttribute('aria-invalid','true');$('teacherPasscode').focus();sfx('low');return;}teacherSnapshot=JSON.parse(JSON.stringify(state));teacherSaved=saved;teacherMode=true;closeModal();syncTeacherToggle();sfx('win');showMap();};
+}
+
+
+/* ---------------- 事件 ---------------- */
+$('startBtn').onclick=()=>{if(saved){openModal('開始新的旅程','<p>目前已有本機進度。新旅程將取代原有進度及筆記。</p><button id="freshConfirm" class="btn gold">開始新旅程</button>');$('freshConfirm').onclick=()=>{closeModal();start(true);};}else start(true);};
+$('resumeBtn').onclick=()=>start(false);$('bookBtn').onclick=()=>showBook();$('cardsBtn').onclick=showCards;$('wsBtn').onclick=()=>showWorksheet();$('mapBtn').onclick=showMap;$('settingsBtn').onclick=showSettings;$('missionBtn').onclick=showMission;$('inspectBtn').onclick=inspect;$('talkBtn').onclick=talkNearby;$('soundBtn').onclick=toggleSound;$('readBtn').onclick=read;$('replayBtn').onclick=sceneTalk;
+$('translateBtn').onclick=()=>{if(!state.started||state.finished){showParagraph(0);return;}showParagraph(state.i);};
+$('closeModal').onclick=closeModal;$('overlay').onclick=e=>{if(e.target===$('overlay'))closeModal();};
+$('fullBtn').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch(e){toast('此瀏覽器未能啟用全螢幕，請使用瀏覽器的全螢幕選項。');}};
+$('talkNext').onclick=advanceTalk;$('talkText').onclick=advanceTalk;$('talkSkip').onclick=closeTalk;$('talkLog').onclick=toggleLog;$('talkMotive').onclick=showMotive;$('talkListen').onclick=()=>speakText(talk.lines[talk.i][1]);$('talkAuto').onclick=()=>{talk.auto=!talk.auto;$('talkAuto').classList.toggle('on',talk.auto);$('talkAuto').setAttribute('aria-pressed',talk.auto);if(talk.auto&&!talk.timer)finishLine();else clearTimeout(talk.autoTimer);};
+$('talk').addEventListener('click',e=>{if(e.target===$('talk'))advanceTalk();});
+$('teacherToggle').onclick=toggleTeacherMode;$('teacherMap').onclick=showMap;
+document.addEventListener('keydown',e=>{
+ if(talkOpen()){if(['c','C','Enter',' '].includes(e.key)&&!(e.target.tagName==='BUTTON'&&e.target!==$('talkNext')&&e.key!=='c'&&e.key!=='C')){e.preventDefault();if(!e.repeat)advanceTalk();}else if(e.key==='Escape'){e.preventDefault();closeTalk();}else if(e.key==='l'||e.key==='L')toggleLog();else if((e.key==='m'||e.key==='M')&&talk.motive)showMotive();return;}
+ const modalOpen=!$('overlay').classList.contains('hidden');
+ if(modalOpen){if(e.key==='Escape'){closeModal();return;}if(mini&&mini.type==='arrows'&&[' ','Enter','d','D'].includes(e.key))return;if(e.key==='Tab'){let f=[...$('overlay').querySelectorAll('button,input,select,textarea,a[href]')].filter(x=>!x.disabled&&x.offsetParent),first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}return;}
+ if(!$('cutin').classList.contains('hidden'))return;
+ if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;if(e.target.tagName==='BUTTON'&&['Enter',' '].includes(e.key))return;
+ keys[e.key]=true;if(e.key.startsWith('Arrow')&&state.started&&!state.finished){e.preventDefault();target=null;}if(/^[wasdWASD]$/.test(e.key))target=null;if(e.repeat)return;
+ if(/^[123]$/.test(e.key))choose(+e.key-1);if(e.key==='e'||e.key==='E')inspect();if(e.key==='c'||e.key==='C')talkNearby();if(e.key==='Enter'&&selected!==null&&!state.finished&&state.started)nextStep();});
+document.addEventListener('keyup',e=>keys[e.key]=false);window.addEventListener('blur',()=>keys={});document.addEventListener('visibilitychange',()=>{if(document.hidden){keys={};stopVoice();if(audioCtx)audioCtx.suspend();}else if(audioCtx&&sound)audioCtx.resume();});
+function setupTouchControls(){document.querySelectorAll('[data-walk]').forEach(b=>{const k=b.dataset.walk;const release=()=>{keys[k]=false;b.classList.remove('held');};b.addEventListener('pointerdown',e=>{e.preventDefault();if(!state.started||state.finished)return;target=null;keys[k]=true;b.classList.add('held');try{b.setPointerCapture(e.pointerId);}catch(_){}});b.addEventListener('pointerup',release);b.addEventListener('pointercancel',release);b.addEventListener('lostpointercapture',release);});$('touchTalk').onclick=talkNearby;$('touchInspect').onclick=inspect;}
+document.addEventListener('click',e=>{const b=e.target.closest('.bag-item');document.querySelectorAll('.bag-item.show').forEach(x=>{if(x!==b)x.classList.remove('show');});if(b)b.classList.toggle('show');});
+setupTouchControls();applyPrefs();syncTeacherToggle();
+if(COVER_ART)$('cover').style.backgroundImage=`url(${COVER_ART})`;else $('cover').classList.add('no-art');
+if(saved){state.started=false;}render();resetPrologue();requestAnimationFrame(draw);
+
+</script></body></html>
